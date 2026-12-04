@@ -1,0 +1,7 @@
+<template>
+    <div class="results">
+        <template for:each={rows} for:item="row"><article key={row.Id} class="result"><div class="heading"><h3>{row.Name}</h3><button type="button" data-id={row.Id} onclick={selectRow} disabled={row.actionDisabled}>{row.actionLabel}</button></div><p class="meta">{row.Code} · {row.Product_Status__c}</p><template lwc:if={row.hasPrice}><p><span class="meta"><template lwc:if={history}>Previously quoted</template><template lwc:else>Guide price</template></span> <lightning-formatted-number value={row.guidePrice} format-style="currency" currency-code="USD"></lightning-formatted-number></p></template><template lwc:if={history}><p class="meta"><lightning-formatted-date-time value={row.closeDate} month="short" day="numeric" year="numeric" time-zone="UTC"></lightning-formatted-date-time> · {row.stage}</p></template></article></template>
+        <template lwc:if={hasMore}><button class="more" type="button" onclick={showMore}>{moreLabel}</button></template>
+        <template lwc:if={hasRows}></template><template lwc:else><p class="empty">No product results to display.</p></template>
+    </div>
+</template>

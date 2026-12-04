@@ -1,0 +1,32 @@
+.prodBody{
+    height: 100%; 
+}
+
+.btnGroup{
+    margin-right: 44%;
+}
+.planner-create {position:relative;background:#fff;}
+.planner-step {
+    padding:14px 20px;background:#e2eee6;
+    border-bottom:2px solid #a9c4b2;
+    color:#286246;
+    font-weight:600;
+    display: flex;
+}
+    .planner-create-body {padding:20px;overflow-x:auto;}.planner-create-footer {display:flex;justify-content:flex-end;gap:10px;background:#f3f6f4;border-top:1px solid #d9e2dc;padding:16px 20px;}.planner-loading {position:relative;min-height:100px;}.planner-error {padding:12px;color:#8e2922;background:#fbe9e7;}
+
+.compact .planner-create-body {padding:16px;overflow:visible;}
+.compact .planner-create-footer {position:sticky;bottom:0;z-index:4;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:#fff;}
+.compact .planner-create-footer lightning-button {--slds-c-button-line-height:2.75rem;}
+
+
+.planner-header-save {
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 1px;
+    margin-left: 8px; 
+}
+.planner-header-save lightning-button {
+    --slds-c-button-brand-color-background: #286246;
+    --slds-c-button-brand-color-border: #286246;
+}

@@ -1,0 +1,76 @@
+<template>
+    
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large" 
+        aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container">
+              <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeMe}>
+                  <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+                  <span class="slds-assistive-text slds-button__icon slds-button__icon_large slds-button_icon-inverse">Close</span>
+                </button>
+                <h5 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Select Applications</h5>
+              </header>
+<!--this is the search info for products. Needs moved to appProductList comp-->
+              <div class="slds-modal__content slds-p-around_medium  prodBody" id="modal-content-id-1">
+                <template if:true={loaded}>
+                  <div class="slds-grid">
+                    <div class="slds-col slds-size_2-of-3">
+                        <lightning-datatable
+                        key-field="Id"
+                        data={data}
+                        columns={columns}
+                        sorted-by={sortBy}
+                        sorted-direction={sortDirection}
+                        onsort={handleSortdata}
+                        selected-rows={selectedRowIds}
+                        onrowselection={getSelectedApp}>
+                        </lightning-datatable>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-m-left_small slds-text-heading_small">
+                       Total Selected Price: <lightning-formatted-number value={totalprice} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                    </div>
+                  </div>
+                </template>
+                <template if:false={loaded}>
+                  <template if:false={softLoad}>
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_1-of-4">
+                            <!-- <p>It can take a couple of minutes to convert depending the on the size of the program. We will give you a link once we are done!</p> -->
+                            <p><b>Building Opportunity:  Currently I am working on {msg}</b></p>
+                        </div>
+                        <!-- <div class="slds-col slds-size_2-of-4 loader">Loading...</div> -->
+                        <div class="slds-col slds-size_2-of-4">
+                          <lightning-progress-ring
+                          value={sliderValue}
+                          direction='fill'
+                          variant="base-autocomplete"
+                      ></lightning-progress-ring>
+                        </div>
+                    </div>
+                  </template>
+                  <template if:true={softLoad}>
+                    <ul>
+                      <li class="slds-text-heading_large">Successfully saved opportunity.</li>
+                      <li class="slds-text-heading_small slds-m-top_small"><b>Please check your qtys on the opportunity. This is designed to add your required amount then round up to the next whole unit</b></li>
+                      <li class="slds-text-body_regular slds-m-top_small"><b>Example:</b>Print out says you need 4.14 bags of fertilizer for application. Qty on order will be 5.</li>
+                      <li class="slds-text-body_regular slds-m-top_small">To view opportunity. Click =><a href={link} target='_blank' rel='noopener noreferrer'><b>Link to new opportunity</b></a> Note will open in a new tab.</li>
+                    </ul>
+                  </template>
+                </template>
+            </div>
+              <footer class="slds-modal__footer ">
+                <div class="btnGroup">
+                  <button class="slds-button slds-button_neutral" onclick={closeMe}>Cancel</button>
+                  <button class="slds-button slds-button_brand" onclick={convert} disabled={convertDisabled}>Create Opportunity</button>
+                </div>
+              </footer>
+            </div>
+          </section>
+          <div class="slds-backdrop slds-backdrop_open"></div>
+    <!-- <lightning-card  variant="Narrow"  title="Products" icon-name="standard:account">
+        <lightning-input type="text" variant="standard" name="search" 
+        label="Product" placeholder="type here..."
+        onchange={searchProd}
+        value={searchKey}></lightning-input>
+    </lightning-card> -->
+</template>

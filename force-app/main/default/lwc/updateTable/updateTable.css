@@ -1,0 +1,12 @@
+.prodBody{
+    height: 100%
+}
+
+.btnGroup{
+    margin-right: 44%;
+}
+
+.datePicker{
+    width:50% !important; 
+    border: 2px solid #ccc;
+}

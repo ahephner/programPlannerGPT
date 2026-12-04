@@ -1,0 +1,11 @@
+{
+  "name": "program-planner-validation",
+  "private": true,
+  "version": "2.9.0",
+  "scripts": {
+    "test": "node tests/validate.cjs && node tests/validate-ornamental.cjs"
+  },
+  "devDependencies": {
+    "@lwc/compiler": "8.28.2"
+  }
+}

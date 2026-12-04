@@ -1,0 +1,57 @@
+<template>
+    <section class={sectionClass} aria-label="Program Planner">
+        <header class="program-header">
+            <div><p class="eyebrow">PROGRAM BUILDER</p><h1>{programName}</h1><p class="muted">Prepared for {customerName}</p></div>
+            <div class="program-summary"><div><p class="muted">Program total</p><p class="program-total"><lightning-formatted-number value={totalPrice} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number></p></div><button class="button" onclick={cloneProgram} disabled={actionsDisabled}>Clone Program</button></div>
+        </header>
+        <div class="toolbar">
+            <button class="button primary add-application" onclick={newApplication} disabled={actionsDisabled}>+ Add Application</button>
+            <button class="button filter-toggle mobile-only" onclick={toggleFilters} aria-expanded={filtersExpanded} aria-controls="workspace-filters">{filtersLabel}</button>
+            <div id="workspace-filters" class={filterClass}>
+                <template lwc:if={isCompact}>
+                    <label class="native-field">Area<select value={areaId} onchange={handleArea} disabled={actionsDisabled}><template for:each={mobileAreaOptions} for:item="option"><option key={option.value} value={option.value} selected={option.selected}>{option.label}</option></template></select></label>
+                    <label class="native-field">Product<select value={productId} onchange={handleProduct} disabled={actionsDisabled}><template for:each={mobileProductOptions} for:item="option"><option key={option.value} value={option.value} selected={option.selected}>{option.label}</option></template></select></label>
+                </template>
+                <template lwc:else>
+                    <lightning-combobox label="Area" value={areaId} options={areaOptions} onchange={handleArea} disabled={actionsDisabled}></lightning-combobox>
+                    <lightning-combobox label="Product" value={productId} options={productOptions} onchange={handleProduct} disabled={actionsDisabled}></lightning-combobox>
+                </template>
+            </div>
+            <div class="workspace-actions"><button class="button" onclick={manageAreas} disabled={actionsDisabled}>Manage Areas</button><button class="button" onclick={addArea} disabled={actionsDisabled}>+ Add Area</button><button class="button" onclick={makeOrder} disabled={orderDisabled}>Make Order</button></div>
+        </div>
+        <template lwc:if={hasErrors}><div class="error" role="alert">{errorText}<button class="button" onclick={retry}>Retry</button></div></template>
+        <div class={workspaceClass}>
+            <aside class="application-list" id="applications">
+                <div class="list-heading"><h2>Applications</h2><span class="muted">{countLabel}</span></div>
+                <div class="application-scroll">
+                    <template for:each={applicationRows} for:item="app">
+                        <button key={app.Id} class={app.rowClass} data-id={app.Id} onclick={selectApplication} aria-pressed={app.selected} disabled={loading}>
+                            <span class="application-top"><span>{app.Name}</span><lightning-formatted-number value={app.Total_Price_ap__c} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number></span>
+                            <span class="application-meta"><span>{app.Area_Name__c}</span><lightning-formatted-date-time value={app.Date__c} month="short" day="numeric" time-zone="UTC"></lightning-formatted-date-time></span>
+                            <template lwc:if={app.hasStatus}><span class="statuses"><template lwc:if={app.Converted__c}><span class="badge converted">Converted</span></template><template lwc:if={app.hasFloorViolation}><span class="badge warning">Below floor</span></template></span></template>
+                        </button>
+                    </template>
+                    <template lwc:if={hasApplications}></template><template lwc:else><p class="empty-list">No applications match these filters.</p></template>
+                </div>
+            </aside>
+            <button class="collapse-rail" onclick={toggleSidebar} aria-expanded={sidebarExpanded} aria-controls="applications" aria-label={sidebarLabel}><lightning-icon icon-name={sidebarIcon} size="xx-small"></lightning-icon><span>APPLICATIONS</span></button>
+            <main class="editor">
+                <template for:each={editorRows} for:item="app">
+                    <div key={app.editorKey} class="editor-instance">
+                        <div class="editor-title"><button class="button back-button mobile-only" onclick={backToApplications}>← Applications</button><div><h2>{selectedName}</h2><p class="muted">{app.Area_Name__c}</p></div><div class="editor-actions"><button class="button" onclick={copyApplication} disabled={loading}>Copy Application</button><button class="button danger" onclick={deleteApplication} disabled={loading}>Delete</button></div></div>
+                        <c-update-table record-id={recordId} compact={isCompact} inline app-id={app.Id} onclose={handleEditorClose} onsaved={handleEditorSaved}></c-update-table>
+                    </div>
+                </template>
+                <template for:each={creationRows} for:item="area">
+                    <div key={area.Id}><div class="editor-title"><button class="button back-button mobile-only" onclick={backToApplications}>← Applications</button><div><h2>New application</h2><p class="muted">{area.Name}</p></div></div><c-product-table compact={isCompact} inline planner-area-id={area.Id} planner-area-name={area.Name} planner-account-id={accountId} onclose={creationClosed} onsaved={creationSaved}></c-product-table></div>
+                </template>
+                <template lwc:if={showEmptyEditor}><div class="empty-editor"><lightning-icon icon-name="utility:edit" size="medium"></lightning-icon><h2>Select an application</h2><p>Choose an application on the left to edit its products, rates and pricing, or add a new application.</p></div></template>
+            </main>
+        </div>
+        <template lwc:if={loading}><div class="loading-indicator"><lightning-spinner alternative-text="Loading program" size="small"></lightning-spinner></div></template>
+    </section>
+    <c-app-modal rec-id={recordId} onnewarea={areaAdded}></c-app-modal>
+    <template lwc:if={showOrder}><c-make-order compact={isCompact} record-id={recordId} apps={visibleApps} onclose={closeOrder}></c-make-order></template>
+    <template lwc:if={showCopy}><c-date-modal compact={isCompact} selectedareaid={selectedApplication.Area__c} areas={copyAreas} onclose={closeCopy} onsavedate={saveCopy}></c-date-modal></template>
+    <template lwc:if={showAreaPicker}><div class="dialog-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="area-dialog-title" class="small-dialog"><h2 id="area-dialog-title">Add application</h2><label class="native-field"><span><abbr class="required-mark" title="required">*</abbr> Application area</span><select onchange={chooseNewArea} required><option value="">Select an area</option><template for:each={nativeNewAreaOptions} for:item="option"><option key={option.value} value={option.value} selected={option.selected}>{option.label}</option></template></select></label><div class="dialog-actions"><button class="button" onclick={closeAreaPicker}>Cancel</button><button class="button primary" onclick={startApplication} disabled={createDisabled}>Continue</button></div></section></div></template>
+</template>

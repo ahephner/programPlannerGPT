@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>addApp</members>
+        <members>appProduct</members>
+        <members>cpqProgramClone</members>
+        <members>getPriceBooks</members>
+        <members>lwcHelper</members>
+        <members>programToOpportunity</members>
+        <members>quickPriceSearchTag</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>appModal</members>
+        <members>appProductList</members>
+        <members>helper</members>
+        <members>helperOMS</members>
+        <members>internHelper</members>
+        <members>programBuilderHelper</members>
+        <members>tagHelper</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>Program_Builder__c</members>
+        <name>LightningMessageChannel</name>
+    </types>
+    <version>63.0</version>
+</Package>

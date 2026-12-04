@@ -1,0 +1,127 @@
+.pName {
+    margin-top: 1.65rem;
+    margin-right: 0;
+}
+
+.hover {
+    cursor: pointer;
+}
+
+.fs {
+    font-size: large;
+}
+
+.btnOptions {
+    background-color: #cc0000;
+    color: black;
+}
+
+.line {
+    border-bottom: solid 1px black;
+}
+
+.lineUp {
+    margin-bottom: 1%;
+}
+
+.manLineName {
+    margin-right: 0;
+}
+
+.lowVolume {
+    display: -webkit-inline-box;
+}
+
+.updateAll {
+    border: 1px solid black;
+    width: 63%;
+    height: 49%;
+    margin-left: 19%;
+    padding: 4% 3.5% 6%;
+    box-shadow: 2px 2px 5px #333;
+    position: absolute;
+    top: 14.5%;
+    background: white;
+    border-radius: 25px;
+}
+
+.inLine {
+    display: inline-flex;
+    background-color: lightgray;
+}
+
+/* Prevent the product section from expanding over Cost Info */
+.slds-size_9-of-12 {
+    min-width: 0;
+}
+
+/* Product row layout */
+.productLine {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+    width: 100%;
+    min-width: 0;
+}
+
+.menuCol {
+    flex: 0 0 32px;
+    margin-top: 1.65rem;
+}
+
+.productNameCol {
+    flex: 0 1 240px;
+    min-width: 140px;
+    max-width: 240px;
+}
+
+.smallInput {
+    flex: 1 1 68px;
+    min-width: 62px;
+}
+
+.unitAreaCol {
+    flex: 1 1 112px;
+    min-width: 105px;
+}
+
+.priceCol {
+    flex: 1 1 105px;
+    min-width: 98px;
+}
+
+.noteCol {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 0;
+}
+
+.productLine lightning-input,
+.productLine lightning-combobox {
+    width: 100%;
+}
+
+/* Allow product rows to wrap on narrower screens */
+@media screen and (max-width: 1200px) {
+    .productLine {
+        flex-wrap: wrap;
+    }
+
+    .productNameCol {
+        flex: 1 1 100%;
+        min-width: 100%;
+        max-width: 100%;
+        margin-top: 0;
+    }
+
+    .menuCol {
+        margin-top: 0;
+    }
+
+    .smallInput,
+    .unitAreaCol,
+    .priceCol {
+        flex-grow: 1;
+    }
+}

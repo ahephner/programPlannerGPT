@@ -1,0 +1,30 @@
+.prodBody{
+    height: 100%
+}
+
+.btnGroup{
+    margin-right: 44%;
+}
+
+.datePicker{
+    width:50% !important; 
+    border: 2px solid #ccc;
+}
+/* Scoped to the opt-in workspace template. Legacy modal styles above remain available. */
+.planner-editor {position:relative;min-height:160px;background:#fff;}
+.planner-actions {display:flex;justify-content:flex-end;padding:8px 20px;background:#e2eee6;}
+.planner-footer {display:flex;justify-content:flex-end;gap:10px;padding:16px 20px;background:#f3f6f4;border-top:1px solid #d9e2dc;}
+.planner-loading {position:relative;min-height:160px;}
+.planner-error {padding:12px 20px;color:#8e2922;background:#fbe9e7;}
+.planner-notice {padding:12px 20px;color:#80520b;background:#fff3db;}
+
+.planner-footer {padding:10px 16px;}
+
+.mobile-totals {display:none;}
+.planner-editor.compact {overflow:visible;}
+.compact .planner-footer {position:sticky;bottom:0;z-index:4;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 16px max(12px,env(safe-area-inset-bottom));gap:10px;box-shadow:0 -3px 12px #24362d0d;}
+.compact .mobile-totals {display:grid;gap:3px;color:#607468;font-size:12px;min-width:0;}
+.compact .mobile-totals strong {font-size:20px;font-weight:600;color:#24362d;font-variant-numeric:tabular-nums;}
+.compact .planner-cancel {display:none;}
+.compact .planner-footer lightning-button {--slds-c-button-line-height:2.75rem;--slds-c-button-brand-spacing-inline-start:16px;--slds-c-button-brand-spacing-inline-end:16px;}
+.compact .planner-notice {margin:0;}

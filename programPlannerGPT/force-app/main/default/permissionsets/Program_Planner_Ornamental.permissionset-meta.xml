@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata"><description>Read and edit application-specific ornamental spray volume. Existing Program Builder access is also required.</description><fieldPermissions><editable>true</editable><field>Application__c.Finished_Spray_Gallons__c</field><readable>true</readable></fieldPermissions><label>Program Planner Ornamental</label></PermissionSet>

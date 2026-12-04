@@ -1,0 +1,16 @@
+<template>
+    <section class={editorClass}>
+        <template lwc:if={loadError}><p class="planner-error" role="alert">{loadError}</p></template>
+        <template lwc:elseif={loaded}>
+            <template lwc:if={ornamental}>
+                <c-update-ornamental-rate-price app-id={appId} compact={compact} oncancel={closeModal} onprice={badPrice} onupdate={tellTable} onbusychange={handleBusy} onsearchclosed={searchClosed} onsearchopened={searchOpened}></c-update-ornamental-rate-price>
+            </template>
+            <template lwc:else>
+                <c-update-rate-price compact={compact} inline app-id={appId} oncancel={closeModal} onprice={badPrice} onupdate={tellTable} ontotalschange={handleTotals} onbusychange={handleBusy} onsearchclosed={searchClosed} onsearchopened={searchOpened}></c-update-rate-price>
+            </template>
+            <template lwc:if={disableBtn}><p class="planner-error" role="alert">One or more products is below floor. Review the highlighted pricing before saving.</p></template>
+            <footer class="planner-footer"><template lwc:if={hasTotals}><div class="mobile-totals"><span>Application total</span><strong><lightning-formatted-number value={appTotal} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number></strong><span><lightning-formatted-number value={costPerThousand} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number> / 1,000 sq ft</span></div></template><lightning-button class="planner-cancel" label="Cancel" onclick={closeModal} disabled={saving}></lightning-button><lightning-button label={saveLabel} variant="brand" disabled={saveDisabled} onclick={handleNext}></lightning-button></footer>
+        </template>
+        <template lwc:else><div class="planner-loading"><lightning-spinner alternative-text="Loading application" size="small"></lightning-spinner></div></template>
+    </section>
+</template>

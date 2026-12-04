@@ -1,0 +1,126 @@
+<template>
+    <section class="compare-panel">
+        <header class="compare-heading">
+            <h2>Rate Compare</h2>
+            <p>Using Priority Pricing · Compare rates, nutrients and cost</p>
+        </header>
+        <template lwc:if={loaded}>
+            <div class="compare-body">
+                <template lwc:if={recordId}>
+                    <lightning-combobox name="box" lwc:ref="prodBox"
+                        class="areaBox" label="Filter by Product" value={showValue}
+                        options={productList} onchange={filterProd}>
+                    </lightning-combobox>
+                </template>
+                <div class="compare-toolbar">
+                            <template lwc:if={showCompareBtn}>
+                                <lightning-button
+                                    label="Compare"
+                                    name={btnName}
+                                    class="planner-action"
+                                    onclick={handleAddToCompare}
+                                    variant="brand">
+                                </lightning-button>
+                            </template>
+
+                            <template lwc:elseif={searchProd}>
+                                <c-product2-look-up onnewproduct={handleProductSelect}></c-product2-look-up>
+                            </template>
+
+                            <template lwc:elseif={maxPick}>
+                                <p class="compare-limit">Comparison limit reached</p>
+                            </template>
+                </div>
+                <p class="compare-hint">Compare products side by side. The current product stays visible when scrolling horizontally.</p>
+                    <div class="grid-container" tabindex="0" role="region" aria-label="Product comparison">
+                        <div class="grid-table">
+                            <div class="cell header">Product Name</div>
+                            <div class="cell header">Rate</div>
+                            <div class="cell header">Unit Area</div>
+                            <div class="cell header">Price</div>
+                            <div class="cell header">N</div>
+                            <div class="cell header">P</div>
+                            <div class="cell header">K</div>
+                            <div class="cell header">Cost per 1,000</div>
+                            <div class="cell header">Cost per Acre</div>
+                            <div class="cell header">Replace</div>
+
+                            <template for:each={tableProduct} for:item="x" for:index="i">
+                                <div key={x.id} class="cell product-heading">
+                                    <template lwc:if={x.firstItem}><span class="product-tag">Current product</span></template>
+                                    <template lwc:else><span class="product-tag alternative">Alternative</span></template>
+                                    <strong>{x.label}</strong>
+                                </div>
+
+                                <div key={x.id} class="cell">
+                                    <lightning-input
+                                        type="number"
+                                        value={x.rate2}
+                                        label="Rate"
+                                        variant="label-hidden"
+                                        onchange={handleRate}
+                                        name={x.Product__c}
+                                        step="0.01">
+                                    </lightning-input>
+                                </div>
+
+                                <div key={x.id} class="cell">
+                                    <lightning-combobox
+                                        name={x.Product__c}
+                                        value={x.unitMeasure}
+                                        label="Unit area"
+                                        variant="label-hidden"
+                                        options={unitArea}
+                                        onchange={handleUnitArea}>
+                                    </lightning-combobox>
+                                </div>
+
+                                <div key={x.id} class="cell">
+                                    <lightning-input
+                                        type="number"
+                                        formatter="currency"
+                                        label="Price"
+                                        variant="label-hidden"
+                                        step="0.01"
+                                        disabled={x.Agency_Pricing__c}
+                                        value={x.Unit_Price__c}
+                                        onchange={handlePrice}
+                                        name={x.Product__c}>
+                                    </lightning-input>
+                                </div>
+
+                                <div key={x.id} class="cell nutrient">{x.N__c}</div>
+                                <div key={x.id} class="cell nutrient">{x.P__c}</div>
+                                <div key={x.id} class="cell nutrient">{x.K__c}</div>
+                                <div key={x.id} class="cell cost">${x.Cost_per_M__c}</div>
+                                <div key={x.id} class="cell cost">${x.Cost_per_Acre__c}</div>
+
+                                <template lwc:if={x.firstItem}>
+                                    <div key={x.id} class="cell"></div>
+                                </template>
+
+                                <template lwc:else>
+                                    <div key={x.id} class="cell">
+                                        <lightning-button
+                                            variant="brand"
+                                            label="Replace"
+                                            title="Replace product"
+                                            data-label={x.label}
+                                            name={x.Product__c}
+                                            onclick={handleReplacement}
+                                            class="planner-action">
+                                        </lightning-button>
+                                    </div>
+                                </template>
+                            </template>
+
+                        </div>
+                    </div>
+                <p class="compare-note">Product replacement is under development.</p>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="spinnerWrap"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div>
+        </template>
+    </section>
+</template>

@@ -1,0 +1,70 @@
+<template>
+    <template if:false={loaded}>
+        <lightning-spinner 
+            alternative-text="Loading" 
+            size="large"></lightning-spinner>
+    </template>
+    <template if:true={loaded}>
+        <template if:true={viewSearch}>
+        <div class="slds-grid slds-gutters_none">
+            <div class="slds-col slds-size_3-of-12 slds-p-right_xxx-small">
+                <lightning-input 
+                    type="text" 
+                    variant="standard" 
+                    name="name" 
+                    label="Product" 
+                    placeholder="Search for products.."
+                    onchange={nameChange}
+                    onkeydown={watchKeyDown}
+                    data-value="searchInput"></lightning-input>
+            </div>
+            <!-- <div class="slds-col slds-size_3-of-12 slds-p-right_xxx-small">
+                <lightning-combobox
+                    name="prodFamily"
+                    label="Product Family"
+                    value={pf}
+                    placeholder="Select Progress"
+                    options={pfOptions}
+                    onchange={pfChange} ></lightning-combobox>
+            </div> 
+            <div class="slds-col slds-size_3-of-12 slds-p-right_xxx-small">
+                <lightning-combobox
+                    name="cat"
+                    label="Category"
+                    value={cat}
+                    placeholder="Select Progress"
+                    options={catOptions}
+                    onchange={catChange} ></lightning-combobox>
+            </div> -->
+            <div class="slds-col slds-size_3-of-12 slds-align-bottom">
+                <lightning-button 
+                    variant="brand" 
+                    label="Search" 
+                    title="Search" 
+                    onclick={advancedSearch}
+                    class="slds-m-left_x-small"></lightning-button>
+                    <lightning-button  class='slds-m-left_small' variant="destructive" label="View Historic" title="View Historic" onclick={viewHistoric}></lightning-button>
+            </div>
+        </div>
+    </template>
+        <div class="slds-grid">
+            <template if:true={viewSearch}>
+                <div class="slds-col slds-size_3-of-3">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={prod}
+                        hide-checkbox-column
+                        columns={columns}
+                        onrowaction={addLineItem}>
+                    </lightning-datatable>
+                </div>
+        </template>
+            <template if:false={viewSearch}>
+                <c-opp-historic onclose={handleHistoricData}
+                                onhisproduct={addHistory}
+                                date={apdate}
+                                acc={accid}></c-opp-historic>
+            </template>
+        </div>
+    </template>
+</template>

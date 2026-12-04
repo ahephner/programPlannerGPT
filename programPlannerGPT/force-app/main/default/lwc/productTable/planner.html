@@ -1,0 +1,15 @@
+<template>
+    <section class={createClass}>
+        <template lwc:if={loadError}><p class="planner-error" role="alert">{loadError}</p></template>
+        <template lwc:if={loading}><div class="planner-loading"><lightning-spinner alternative-text="Loading application setup" size="small"></lightning-spinner></div></template>
+        <div class="planner-step">{stepLabel}</div>
+        <div class="planner-create-body">
+            <template lwc:if={dateName}><c-app-name-date compact={compact} oncancel={closeModal} onnamedate={setNameDate}></c-app-name-date></template>
+            <template lwc:if={productList}><c-app-select-prod compact={compact} pricebookids={pbIds} appdate={appDate} custid={accId} onclose={closeModal} onmove={gatherProducts}></c-app-select-prod></template>
+            <template lwc:if={productRates}><template lwc:if={ornamental}><c-orn-app-rate-price compact={compact} selection={selectedProducts} area-size={areaSQft} onprice={badPrice} onsave={save} oncancel={closeModal}></c-orn-app-rate-price></template><template lwc:else><c-app-rate-price compact={compact} selection={selectedProducts} area-size={areaSQft} onprice={badPrice} onsave={save} oncancel={closeModal}></c-app-rate-price></template></template>
+            <template lwc:if={disableBtn}><p class="planner-error" role="alert">One or more products is below floor. Review the highlighted pricing before saving.</p></template>
+        </div>
+        <footer class="planner-create-footer"><lightning-button label="Cancel" disabled={saving} onclick={closeModal}></lightning-button><lightning-button label={nextLabel} variant="brand" disabled={nextDisabled} onclick={move}></lightning-button></footer>
+        <template lwc:if={saving}><div class="planner-loading"><lightning-spinner alternative-text="Saving application" size="small"></lightning-spinner></div></template>
+    </section>
+</template>

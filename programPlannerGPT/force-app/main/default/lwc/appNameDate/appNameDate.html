@@ -1,0 +1,86 @@
+<template>
+    <lightning-card  variant="Narrow"  title="Application Name and Date" icon-name="utility:event">
+        <div class='slds-grid'>
+            <lightning-input type="text" variant="standard" class='slds-size_2-of-6'
+                name="appName" label="Application Name" onchange={setName} value={appName}
+                required placeholder="type here..."></lightning-input>
+
+            <lightning-input type="date" name="appDate" class='slds-size_2-of-6 slds-m-left_small'
+                label="Application Date" required onchange={setDate} value={appDate}></lightning-input>
+        </div>
+
+        <lightning-card variant='Narrow' title="Occurences">
+            <div class="slds-grid slds-m-left_small">
+                <div class='slds-col slds-size_2-of-3 slds-m-around_x-small"'>
+                    <lightning-combobox
+                        name='clone'
+                        label='Repeats'
+                        value={interval}
+                        placeholder="Does Not Repeat"
+                        options={numOptions}
+                        onchange={handleNumchange}>
+                        </lightning-combobox>
+                </div>
+                <template if:true={hiddenNumberBox}>
+                    <div class="slds-size_1-of-3 slds-m-left_x-small">
+                        <lightning-input type="number" name="input2" label="Additional Number of apps" value={numbApps} onchange={handleNewNumbApps}></lightning-input>
+                    </div>
+                </template>
+            </div>
+                <!--Custom Insert-->
+                <template if:true={customInsert}>
+                    <div class="slds-p-around_medium slds-m-left_small slds-grid slds-wrap">
+                        <lightning-input class="slds-col slds-size_1-of-3" 
+                        type="number" 
+                        name="input1" 
+                        label="Repeats Every" 
+                        step="0.1"
+                        onchange={number}></lightning-input>
+                        <lightning-combobox
+                         class='slds-col slds-m-left_xx-small slds-size_1-of-3'
+                         name='dropOptions'
+                         label="Time Between"
+                         value={value}
+                         options={custOptions}
+                         onchange={handleOption}>
+                        </lightning-combobox>
+                     
+                     
+                         <lightning-input 
+                         class="slds-col slds-m-right_xx-small slds-size_1-of-3 " 
+                         type="number" name='weeksApart' 
+                         label="Total Additional Occurences"
+                         onchange={totalApps}></lightning-input>
+
+                         <lightning-button class="slds-col slds-m-right_xx-small slds-m-top_large slds-size_1-of-3 "
+                          label="Preview" title="Non-primary action" 
+                          onclick={handlePreview} ></lightning-button>
+
+                          <template if:true={showPreview}>
+                            <div class='slds-col slds-m-top_medium slds-size_2-of-4'>
+                              <p>
+                                  <b>The first app is on <lightning-formatted-date-time value={appDate} time-zone="UTC"></lightning-formatted-date-time>. &nbsp;
+                                     The next app will be {nxt} days after the first. You can see a preview of the dates of the applications on the right. 
+                                    You will be inserting {total} amount of apps. Note! -> You can always adjust the individual dates after inserting. </b>
+                              </p>
+                            </div>
+                            <div class='slds-col slds-m-top_medium slds-m-left_medium slds-size_1-of-4'>
+                                <h5>App Date Preview</h5>
+                                <template if:true={dateRange} for:each={dateRange} for:item="date" >
+                                   <li key={date.id}>
+                                        <lightning-formatted-date-time value={date.name} time-zone="UTC"></lightning-formatted-date-time>
+                                   </li>
+                                </template>
+                              </div>  
+                          </template>
+                    </div>
+            
+                </template>
+        </lightning-card>
+    </lightning-card>
+           <!-- footer on the top card here -->
+                            <!-- <div slot="footer" class="slds-docked-form-footer">
+                                <button type="button" onclick={cancel} class="slds-button slds-button_neutral">Cancel</button>
+                                <button type="button" onclick={next} class="slds-button slds-button_brand">Next</button>
+                            </div> -->
+</template>

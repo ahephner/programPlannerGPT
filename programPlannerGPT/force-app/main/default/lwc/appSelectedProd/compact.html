@@ -1,0 +1,1 @@
+<template><section class="selected"><h3>Selected products</h3><template for:each={selection} for:item="product"><div key={product.Id} class="row"><span>{product.Name}</span><lightning-button-icon icon-name="utility:close" alternative-text="Remove selected product" data-id={product.Id} onclick={removeProd}></lightning-button-icon></div></template></section></template>

@@ -1,0 +1,370 @@
+<template>
+    <section class="insert-rates">
+        <h2 class="insert-title">Rates &amp; pricing</h2>                            
+        <template lwc:if={loaded}>
+            <div class={insertWorkspaceClass}>
+                <div class="insert-main"><div class="insert-scroll" role="region" aria-label="Application products" tabindex="0">                    
+                    <template for:each={data} for:item="sp" for:index="index">
+                        <div
+                            key={sp.Id}
+                            class="slds-m-horizontal_xx-small slds-m-bottom_x-small productLine"
+                            data-code={index}
+                            onmouseenter={hiMouse}
+                            onfocusin={hiMouse}
+                            onmouseleave={byeMouse}>
+
+                    <div class="insert-row-heading">
+                        <div class="insert-row-name">                            
+                            <div class="menuCol">
+                                <lightning-button-menu
+                                    alternative-text="Show menu"
+                                    icon-size="x-small"
+                                    name={sp.Product__c}
+                                    onselect={handleOnselect}>
+                                    <lightning-menu-item value={sp.btnValue} label={sp.btnLabel}></lightning-menu-item>
+                                    <lightning-menu-item value="Delete" label="Delete" class="btnOptions"></lightning-menu-item>
+                                </lightning-button-menu>
+                            </div>
+
+                            <template lwc:if={sp.manCharge}>
+                                <div class="productNameCol" data-margin={sp.Id}>
+                                    <lightning-input
+                                        type="text"
+                                        label="Non-Stock Name"
+                                        name={sp.Id}
+                                        value={sp.Note_Other__c}
+                                        onchange={manName}>
+                                    </lightning-input>
+                                </div>
+                            </template>
+
+                            <template lwc:else>
+                                <div class="productNameCol pName">
+                                    <a href={sp.url} target="_blank">{sp.Product_Name__c}</a>
+                                </div>
+                            </template>
+
+</div>
+<button class="insert-detail-button" type="button" data-code={index} onclick={openInsertDetails}>Product details</button>
+</div>
+<div class="insert-fields">                            
+    <template if:false={sp.showNote}>
+
+                                <template if:true={sp.manCharge}>
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            step="0.01"
+                                            label="Pkg Size"
+                                            name={sp.Id}
+                                            value={sp.size}
+                                            data-calculation="package" onblur={commitNumberChange} onchange={manSize}>
+                                        </lightning-input>
+                                    </div>
+
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            step="0.001"
+                                            label="Rate"
+                                            name={sp.Id}
+                                            value={sp.Rate2__c}
+                                            data-calculation="rate" onblur={commitNumberChange} oncommit={commitRateChange}>
+                                        </lightning-input>
+                                    </div>
+
+                                    <div class="unitAreaCol">
+                                        <lightning-combobox
+                                            name={sp.Id}
+                                            label="Unit Area"
+                                            value={sp.Unit_Area__c}
+                                            placeholder="Select"
+                                            options={unitArea}
+                                            onchange={handleUnitArea}
+                                            required>
+                                        </lightning-combobox>
+
+                                        <template if:true={sp.isLowVol__c}>
+                                            <lightning-input
+                                                type="number"
+                                                step="0.001"
+                                                label="Gal per 1000"
+                                                name={sp.Id}
+                                                value={sp.Spray_Vol_M__c}
+                                                data-calculation="spray" onblur={commitNumberChange} onchange={handleLowVol}>
+                                            </lightning-input>
+                                        </template>
+                                    </div>
+
+                                    <div class="priceCol">
+                                        <div data-id={sp.Id}>
+                                            <lightning-input
+                                                class="liquid"
+                                                type="number"
+                                                label={sp.title}
+                                                name={sp.Id}
+                                                value={sp.Unit_Price__c}
+                                                data-calculation="price" onblur={commitNumberChange} onchange={newPrice}
+                                                formatter="currency"
+                                                step="0.01"
+                                                read-only={sp.allowEdit}>
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            label="Area%"
+                                            name={sp.Id}
+                                            value={sp.Apply_Percent__c}
+                                            min="0"
+                                            max="100"
+                                            step="0.01"
+                                            data-calculation="area" onblur={commitNumberChange} onchange={newApplyPercent}>
+                                        </lightning-input>
+                                    </div>
+
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            name="input4"
+                                            class="reqUnits"
+                                            readonly
+                                            value={sp.Units_Required__c}
+                                            label="Units Req.">
+                                        </lightning-input>
+                                    </div>
+
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            name="input4"
+                                            formatter="currency"
+                                            readonly
+                                            value={sp.Total_Price__c}
+                                            label="Total">
+                                        </lightning-input>
+                                    </div>
+                                </template>
+
+                                <template if:false={sp.manCharge}>
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            step="0.001"
+                                            label="Rate"
+                                            name={sp.Id}
+                                            value={sp.Rate2__c}
+                                            data-calculation="rate" onblur={commitNumberChange} oncommit={commitRateChange}>
+                                        </lightning-input>
+                                    </div>
+
+                                    <div class="unitAreaCol">
+                                        <lightning-combobox
+                                            name={sp.Id}
+                                            label="Unit Area"
+                                            value={sp.Unit_Area__c}
+                                            placeholder="Select"
+                                            options={unitArea}
+                                            onchange={handleUnitArea}
+                                            required>
+                                        </lightning-combobox>
+
+                                        <template if:true={sp.isLowVol__c}>
+                                            <lightning-input
+                                                type="number"
+                                                step="0.001"
+                                                label="Gal per 1000"
+                                                name={sp.Id}
+                                                value={sp.Spray_Vol_M__c}
+                                                data-calculation="spray" onblur={commitNumberChange} onchange={handleLowVol}>
+                                            </lightning-input>
+                                        </template>
+                                    </div>
+
+                                    <div class="priceCol">
+                                        <div data-id={sp.Id}>
+                                            <lightning-input
+                                                class="liquid"
+                                                type="number"
+                                                label={sp.title}
+                                                name={sp.Id}
+                                                value={sp.Unit_Price__c}
+                                                data-calculation="price" onblur={commitNumberChange} onchange={newPrice}
+                                                formatter="currency"
+                                                step="0.01"
+                                                read-only={sp.allowEdit}>
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+
+                                    <div class="smallInput">
+                                        <div data-margin={sp.Id}>
+                                            <lightning-input
+                                                class="liquid"
+                                                type="number"
+                                                label="Margin%"
+                                                name={sp.Id}
+                                                value={sp.Margin__c}
+                                                data-calculation="margin" onblur={commitNumberChange} onchange={newMargin}
+                                                step="0.01"
+                                                read-only={sp.allowEdit}>
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            label="Area%"
+                                            name={sp.Id}
+                                            value={sp.Apply_Percent__c}
+                                            min="0"
+                                            max="100"
+                                            step="0.01"
+                                            data-calculation="area" onblur={commitNumberChange} onchange={newApplyPercent}>
+                                        </lightning-input>
+                                    </div>
+
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            name="input4"
+                                            class="reqUnits"
+                                            readonly
+                                            value={sp.Units_Required__c}
+                                            label="Units Req.">
+                                        </lightning-input>
+                                    </div>
+
+                                    <div class="smallInput">
+                                        <lightning-input
+                                            type="number"
+                                            name="input4"
+                                            formatter="currency"
+                                            readonly
+                                            value={sp.Total_Price__c}
+                                            label="Total">
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                            </template>
+
+                            <template if:true={sp.showNote}>
+                                <div class="noteCol">
+                                    <lightning-combobox
+                                        name={sp.Product2Id}
+                                        label="App Note"
+                                        value={sp.Note__c}
+                                        placeholder="Notes"
+                                        options={noteOps.data.values}
+                                        onchange={prodNote}>
+                                    </lightning-combobox>
+                                </div>
+                            </template>
+                            </div>
+                        </div>
+                    </template></div><div class="insert-totals"><div><span>Application total</span><strong><lightning-formatted-number value={appTotalPrice} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number></strong></div><div><span>Cost / 1,000 sq ft</span><strong><lightning-formatted-number value={insertCostPerM} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number></strong></div></div><section class="insert-equipment"><details><summary>Equipment &amp; application settings</summary><p class="insert-hint">Optional settings for calculating the amount to add to a spray tank.</p><div class="insert-equipment-fields">                <lightning-input type="number" name="input8" label="Spray Tank Size" value={tankSize} step="0.01" onchange={setTankSize}></lightning-input>
+
+                <lightning-input type="number" name="input7" label="Finished Spray Vol" value={sprayVol} step="0.01" onchange={setVolume}></lightning-input>
+
+                <lightning-combobox
+                    name="UoM"
+                    label="Unit Of Measure"
+                    value={uMValue}
+                    options={options}
+                    onchange={setUoM}>
+                </lightning-combobox></div><lightning-input type="toggle" label="Direct Ship" name="input1" checked={isDropShip} onchange={handleDropShip}></lightning-input></details></section></div><aside class="insert-information" aria-label="Pricing, fertility and application notes"><button type="button" class="insert-information-toggle" onclick={toggleInsertInformation} aria-expanded={insertInfoExpanded}>{insertInfoLabel}</button><template lwc:if={insertInfoExpanded}><div class="insert-information-content">                    <lightning-tabset>
+                        <lightning-tab label="Cost Info:">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <h1>
+                                        App Total:
+                                        <lightning-formatted-number value={appTotalPrice} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                                    </h1>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-1 slds-m-top_x-small lineUp">
+                                    Total Cost Per M: ${insertCostPerM}
+                                </div>
+
+                                <div lwc:if={showProdInfo} class="slds-col slds-size_1-of-1">
+                                    <div class="slds-text-heading_small slds-m-top_small">Product Info:</div>
+
+                                    <p class="slds-m-top_x-small">Product Name: {productName}</p>
+                                    <p class="slds-m-top_x-small">prod per M: ${prodCostM}</p>
+                                    <p class="slds-m-top_x-small">One unit will cover: {treatedAcreage} acres @ current rate</p>
+
+                                    <div class="slds-text-heading_small slds-m-top_small slds-align_absolute-center line">
+                                        Pricing Guide
+                                    </div>
+
+                                    <p class="slds-m-top_x-small">Product Cost: ${productCost}</p>
+                                    <p class="slds-m-top_x-small">Product Floor: ${prodFloor}</p>
+                                    <p class="slds-m-top_x-small">Price Book: {priceBookName}</p>
+                                </div>
+
+                                <div lwc:else>
+                                    <div class="slds-text-heading_small slds-m-top_small">Mouse over products to see info</div>
+                                </div>
+                            </div>
+                        </lightning-tab>
+
+                        <lightning-tab label="Fertility Info:">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 line lineUp">
+                                    <div class="slds-text-heading_small slds-m-top_small">App Total NPK:</div>
+                                    <p class="slds-m-top_small slds-m-left_small">
+                                        <i>Note all based on per 1,000ft<sup>2</sup></i>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="slds-col slds-m-top_small slds-size_1-of-1">
+                                <ul>
+                                    <li>N:{appTotalN}</li>
+                                    <li>P:{appTotalP}</li>
+                                    <li>K:{appTotalK}</li>
+                                </ul>
+                            </div>
+
+                            <div lwc:if={showProdInfo}>
+                                <div class="slds-text-heading_small slds-m-top_small">Product Info:</div>
+                                <p class="slds-m-top_x-small">Product Name: {productName}</p>
+
+                                <ul class="slds-m-top_small slds-size_1-of-1">
+                                    <li>N:{prodN}</li>
+                                    <li>P:{prodP}</li>
+                                    <li>K:{prodK}</li>
+                                    <li>Total Treated area: {treatedAcreage} acres</li>
+                                </ul>
+                            </div>
+                        </lightning-tab>
+
+                        <lightning-tab label="Note">
+                            <lightning-textarea
+                                data-note="appNote"
+                                label="Application Notes"
+                                value={oppNote}
+                                maxlength="255"
+                                message-when-too-long="A maximum of 255 characters are allowed in a note."
+                                onchange={newAppNote}>
+                            </lightning-textarea>
+                        </lightning-tab>
+                    </lightning-tabset>
+                </div>
+            </template>
+        </aside>
+    </div>
+</template>
+<!--spinner-->
+<template lwc:else>
+    <div class="insert-loading">
+        <lightning-spinner alternative-text="Loading" size="small">
+
+        </lightning-spinner>
+    </div>
+</template>
+</section>
+</template>

@@ -1,0 +1,94 @@
+:host { display:block; --planner-green:#286246; --planner-border:#d9e2dc; --planner-muted:#607468; --planner-background:#f3f6f4; --planner-header:#e2eee6; --slds-c-button-brand-color-background:#286246; --slds-c-button-brand-color-border:#286246; --slds-c-button-brand-color-background-hover:#1e4d36; }
+* { box-sizing:border-box; }
+.planner { position:relative; color:#24362d; background:var(--planner-background); border:1px solid var(--planner-border); border-radius:10px; overflow:hidden; font-size:14px; }
+h1 { font-size:24px; font-weight:600; margin:4px 0 7px; } h2 {font-size:16px;font-weight:600;}
+.eyebrow,.muted {color:var(--planner-muted);font-size:12px;} .eyebrow {letter-spacing:.08em;}
+.program-header {display:flex;justify-content:space-between;gap:20px;padding:22px 20px 16px;} .program-summary {display:flex;gap:18px;align-items:center;} .program-total {font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;}
+.toolbar {display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;padding:0 20px 20px;} .toolbar lightning-combobox {flex:1 1 180px;min-width:150px;}
+.button {border:1px solid var(--planner-border);background:#fff;color:#24362d;border-radius:6px;padding:8px 12px;min-height:36px;font:inherit;cursor:pointer;white-space:nowrap;}
+.button:hover {background:#edf4ef;} .button:focus-visible,.collapse-rail:focus-visible,.application:focus-visible {outline:2px solid var(--planner-green);outline-offset:-3px;} .button.primary {background:var(--planner-green);border-color:var(--planner-green);color:#fff;} .button.primary:hover {background:#1e4d36;} .button:disabled {opacity:.55;cursor:default;} .danger {color:#a23932;}
+.workspace {display:grid;grid-template-columns:250px 26px minmax(0,1fr);border-top:1px solid var(--planner-border);background:#fff;} .workspace.collapsed {grid-template-columns:26px minmax(0,1fr);} .collapsed .application-list {display:none;}
+.application-list {min-width:0;padding:16px 12px;background:#fff;} .list-heading {display:grid;gap:6px;padding:0 7px 15px;} .application-scroll {max-height:850px;overflow-y:auto;}
+.application {display:grid;gap:10px;width:100%;text-align:left;padding:14px 12px;margin:0 0 7px;border:1px solid transparent;border-radius:6px;background:#fff;color:#24362d;cursor:pointer;} .application:hover {background:#f3f6f4;} .application.selected {background:#eaf4ee;border-color:var(--planner-border);box-shadow:inset 3px 0 var(--planner-green);}
+.application-top,.application-meta {display:flex;justify-content:space-between;gap:10px;} .application-top {font-weight:600;} .application-top lightning-formatted-number {white-space:nowrap;} .application-meta {color:var(--planner-muted);font-size:12px;} .statuses {display:flex;gap:5px;flex-wrap:wrap;} .badge {font-size:11px;padding:3px 6px;border-radius:4px;} .converted {background:#e0eee4;color:#24523a;} .warning {background:#fff0d2;color:#80520b;}
+.collapse-rail {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:0;padding:0;background:#e6ede8;border:1px solid var(--planner-border);border-top:0;border-bottom:0;cursor:pointer;}.collapse-rail span {writing-mode:vertical-rl;letter-spacing:.05em;font-size:11px;color:var(--planner-green);}.collapse-rail:hover {background:#d2e2d8;}
+.editor {min-width:0;background:#fff;} .editor-title {display:flex;justify-content:space-between;gap:14px;align-items:center;padding:17px 20px 12px;background:var(--planner-header);} .editor-actions {display:flex;gap:7px;flex-wrap:wrap;} .empty-editor {padding:90px 30px;text-align:center;max-width:580px;margin:auto;display:grid;justify-items:center;gap:16px;color:var(--planner-muted);}.empty-editor h2 {color:#24362d;}.empty-list {padding:20px 8px;color:var(--planner-muted);}
+.error {padding:14px 20px;background:#fbe9e7;color:#8e2922;display:flex;gap:15px;align-items:center;justify-content:space-between;}.loading-indicator {position:absolute;top:20px;right:20px;width:32px;height:32px;}
+.dialog-backdrop {position:fixed;inset:0;background:rgba(20,35,26,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px;}.small-dialog {background:#fff;padding:24px;border-radius:10px;width:min(520px,100%);max-height:85vh;overflow-y:auto;box-shadow:0 8px 30px #0003;}.small-dialog h2 {margin-bottom:16px;}.dialog-actions {display:flex;justify-content:flex-end;gap:10px;margin-top:24px;}
+@media(max-width:900px) {.workspace {grid-template-columns:210px 26px minmax(0,1fr);}.program-header {flex-wrap:wrap;}.editor-title {flex-wrap:wrap;}}
+/* Basic overflow protection only. Dedicated phone design is the next milestone. */
+@media(max-width:650px) {.workspace,.workspace.collapsed {grid-template-columns:minmax(0,1fr);}.collapse-rail {min-height:36px;flex-direction:row;border-top:1px solid var(--planner-border);}.collapse-rail span {writing-mode:horizontal-tb;}.application-scroll {max-height:240px;}.program-summary {flex-wrap:wrap;}.toolbar .button {white-space:normal;}}
+
+/* Desktop fit pass: size to the actual Lightning content region, not monitor width. */
+.planner {container-type:inline-size;}
+.program-header {padding:12px 16px 8px;gap:12px;}
+h1 {font-size:20px;margin:2px 0 3px;}
+.program-total {font-size:21px;}
+.toolbar {gap:8px;padding:0 16px 12px;}
+.toolbar lightning-combobox {flex:1 1 180px;max-width:320px;}
+.workspace {grid-template-columns:220px 24px minmax(0,1fr);}
+.workspace.collapsed {grid-template-columns:24px minmax(0,1fr);}
+.application-list {padding:12px 10px;}
+.application-scroll {max-height:clamp(220px,calc(100vh - 300px),720px);}
+.editor-title {padding:10px 16px 8px;}
+@container(max-width:1100px) {
+    .workspace {grid-template-columns:200px 24px minmax(0,1fr);}
+    .workspace.collapsed {grid-template-columns:24px minmax(0,1fr);}
+    .toolbar lightning-combobox {flex:1 1 220px;max-width:none;}
+    .toolbar {row-gap:8px;}
+}
+@container(max-width:700px) {
+    .workspace,.workspace.collapsed {grid-template-columns:minmax(0,1fr);}
+    .collapse-rail {min-height:32px;flex-direction:row;}
+    .collapse-rail span {writing-mode:horizontal-tb;}
+    .application-scroll {max-height:200px;}
+}
+
+/* Shared desktop and compact navigation; a single editor instance survives layout changes. */
+.mobile-only {display:none;}
+.filter-controls,.workspace-actions {display:contents;}
+.filters-hidden {display:none;}
+.toolbar .add-application {order:2;}
+.workspace-actions button {order:1;}
+.workspace-actions button:last-child {order:3;}
+.compact {overflow:visible;border-radius:10px;font-size:15px;}
+.compact .mobile-only {display:flex;}
+.compact .program-header {padding:18px 16px 12px;display:block;}
+.compact h1 {font-size:23px;overflow-wrap:anywhere;}
+.compact .program-summary {margin-top:14px;justify-content:space-between;}
+.compact .toolbar {display:flex;flex-direction:column;align-items:stretch;padding:0 16px 16px;gap:12px;}
+.compact .toolbar .add-application {order:0;min-height:46px;}
+.compact .filter-toggle {order:1;justify-content:space-between;text-align:left;background:transparent;border-width:0 0 1px;border-radius:0;}
+.compact .filter-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;order:2;}
+.compact .filters-hidden {display:none;}
+.compact .workspace-actions {display:flex;gap:8px;flex-wrap:wrap;order:3;}
+.compact .workspace-actions button {flex:1 1 auto;order:0;}
+.native-field {display:grid;gap:6px;font-size:12px;color:#607468;min-width:0;}
+.native-field select {display:block;width:100%;min-width:0;min-height:44px;padding:10px 7px;font-size:16px;background:#fff;color:#24362d;border:1px solid #d9e2dc;border-radius:6px;}
+.compact .workspace,.compact .workspace.collapsed {display:block;}
+.compact .collapse-rail {display:none;}
+.compact .application-list,.compact .collapsed .application-list {display:block;padding:16px;background:#f3f6f4;}
+.compact .application-scroll {max-height:none;overflow:visible;}
+.compact .application {padding:16px;margin-bottom:12px;border-color:#d9e2dc;background:#fff;min-height:98px;}
+.compact .application-top {font-size:16px;line-height:1.4;}
+.compact .application-top>span {min-width:0;overflow-wrap:anywhere;}
+.compact .application-meta {font-size:13px;}
+.compact .editor {display:none;}
+.compact.is-editing .application-list {display:none;}
+.compact.is-editing .editor {display:block;}
+.compact.is-editing .program-header,.compact.is-editing .toolbar {display:none;}
+.compact.is-editing .workspace {border-top:0;}
+.compact .editor-title {display:flex;flex-wrap:wrap;padding:8px 16px 12px;gap:8px;background:#e2eee6;}
+.compact .editor-title>div:first-of-type {flex:1 1 100%;}
+.compact .editor-title h2 {font-size:21px;overflow-wrap:anywhere;}
+.compact .back-button {flex:1 1 100%;border:0;background:transparent;padding-left:0;color:#286246;align-items:center;text-align:left;}
+.compact .editor-actions {width:100%;justify-content:flex-end;}
+.compact .button {min-height:44px;white-space:normal;}
+.compact .error {flex-wrap:wrap;}
+.compact .loading-indicator {top:8px;right:8px;}
+@media(pointer:coarse) {.button {min-height:44px;}}
+@media(max-width:480px) {.dialog-backdrop {padding:12px;}.small-dialog {padding:18px;max-height:90dvh;}.dialog-actions .button {min-height:44px;}}
+
+/* The area picker uses a native select on every form factor so its option menu is not clipped by the modal scroll container. */
+.small-dialog {box-sizing:border-box;}
+.required-mark {color:#ba0517;text-decoration:none;border:0;}

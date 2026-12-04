@@ -1,0 +1,76 @@
+<template>
+    <template if:true={updateExposed}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large" 
+        aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container">
+              <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                  <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+                  <span class="slds-assistive-text slds-button__icon slds-button__icon_large slds-button_icon-inverse">Close</span>
+                </button>
+                <h5 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Updates</h5>
+              </header>
+
+              <template if:true={loaded}>
+                <div class="slds-modal__content slds-p-around_medium  prodBody" id="modal-content-id-1">
+                  <template if:true={upProdTable}>
+                    <div class="slds-align_absolute-center">
+                      <template if:true={showButton}>
+                        <lightning-button-group>
+                            <lightning-button label="Add Product" onclick={addProducts} variant="success"></lightning-button>
+                            <lightning-button label="Quick Copy" class="slds-m-left_x-small" onclick={copyApp} ></lightning-button>
+                        </lightning-button-group>
+                      </template>
+                  </div>
+                  <!-- Control if ornamenatl app show ornamental measurement screen -->
+                  <template if:false={ornamental}>
+                    <c-update-rate-price app-id={appId}
+                    oncancel={closeModal}
+                    onprice={badPrice}
+                    onupdate={tellTable}
+                    ></c-update-rate-price>
+                  </template>
+                  <template if:true={ornamental}>
+                    <c-update-ornamental-rate-price app-id={appId}
+                    oncancel={closeModal}
+                    onprice={badPrice}
+                    onupdate={tellTable}></c-update-ornamental-rate-price>
+                  </template>
+<!-- Copy app -->
+<template if:true={showCopyDate}>
+  <div class="datePicker">
+    <c-date-modal selectedareaid={areaId}
+    areas={areaOptions}
+    onclose={closeDatePicker}
+    onsavedate={copyProgram}>
+    </c-date-modal>
+ </div>
+
+</template>
+                  </template>
+                  <template if:true={disableBtn}>
+                    <div class='slds-align_absolute-center'>
+                        <p>One or more items is below floor. Look for the price in <span style='color:red'>red</span></p>     
+                    </div>
+                </template>
+              </div>
+              <footer class="slds-modal__footer ">
+                <div class="btnGroup">
+                  <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                  <button class="slds-button slds-button_brand" disabled={disableBtn} onclick={handleNext}>{buttonText}</button>
+                </div>
+              </footer>
+             </template>
+             <template if:false={loaded}>
+              <lightning-spinner 
+              alternative-text="Loading" 
+              size="large"></lightning-spinner>
+             </template> 
+            </div>
+          </section>
+          <div class="slds-backdrop slds-backdrop_open"></div>
+
+                    
+    </template>
+
+</template>

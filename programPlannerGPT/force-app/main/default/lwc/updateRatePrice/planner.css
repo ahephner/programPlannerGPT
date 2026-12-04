@@ -1,0 +1,234 @@
+.pName {
+    margin-top: 1.65rem;
+    margin-right: 0;
+}
+
+.hover {
+    cursor: pointer;
+}
+
+.fs {
+    font-size: large;
+}
+
+.btnOptions {
+    background-color: #cc0000;
+    color: black;
+}
+
+.line {
+    border-bottom: solid 1px black;
+}
+
+.lineUp {
+    margin-bottom: 1%;
+}
+
+.manLineName {
+    margin-right: 0;
+}
+
+.lowVolume {
+    display: -webkit-inline-box;
+}
+
+.updateAll {
+    border: 1px solid black;
+    width: 63%;
+    height: 49%;
+    margin-left: 19%;
+    padding: 4% 3.5% 6%;
+    box-shadow: 2px 2px 5px #333;
+    position: absolute;
+    top: 14.5%;
+    background: white;
+    border-radius: 25px;
+}
+
+.inLine {
+    display: inline-flex;
+    background-color: lightgray;
+}
+
+/* Prevent the product section from expanding over Cost Info */
+.slds-size_9-of-12 {
+    min-width: 0;
+}
+
+/* Product row layout */
+.productLine {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+    width: 100%;
+    min-width: 0;
+}
+
+.menuCol {
+    flex: 0 0 32px;
+    margin-top: 1.65rem;
+}
+
+.productNameCol {
+    flex: 0 1 240px;
+    min-width: 140px;
+    max-width: 240px;
+}
+
+.smallInput {
+    flex: 1 1 68px;
+    min-width: 62px;
+}
+
+.unitAreaCol {
+    flex: 1 1 112px;
+    min-width: 105px;
+}
+
+.priceCol {
+    flex: 1 1 105px;
+    min-width: 98px;
+}
+
+.noteCol {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 0;
+}
+
+.productLine lightning-input,
+.productLine lightning-combobox {
+    width: 100%;
+}
+
+/* Allow product rows to wrap on narrower screens */
+@media screen and (max-width: 1200px) {
+    .productLine {
+        flex-wrap: wrap;
+    }
+
+    .productNameCol {
+        flex: 1 1 100%;
+        min-width: 100%;
+        max-width: 100%;
+        margin-top: 0;
+    }
+
+    .menuCol {
+        margin-top: 0;
+    }
+
+    .smallInput,
+    .unitAreaCol,
+    .priceCol {
+        flex-grow: 1;
+    }
+}
+/* Desktop workspace: only the alternate planner template uses these selectors. */
+.planner-rate-editor {background:#fff;color:#24362d;position:relative;}
+.planner-rate-editor h2 {font-size:14px;font-weight:600;}
+.planner-details {background:#e2eee6;border-bottom:2px solid #a9c4b2;padding:10px 20px 18px;}
+.planner-details-title {display:flex;justify-content:space-between;gap:12px;align-items:center;color:#286246;}
+.planner-quiet-button {font:inherit;font-size:12px;border:1px solid #a9c4b2;background:transparent;color:#286246;padding:7px 10px;border-radius:5px;cursor:pointer;}
+.planner-header-fields {display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:10px;}.planner-area {grid-column:1/-1;color:#607468;font-size:12px;}
+.planner-products-section {padding:18px 20px 16px;}
+.planner-limits {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f3f1e9;border:1px dashed #b8b9a2;border-radius:6px;padding:10px 12px;margin-top:12px;font-size:12px;color:#656b58;}
+.planner-products-scroll {height:390px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;margin-top:12px;padding-right:12px;}
+.planner-products-scroll:focus-visible {outline:2px solid #286246;outline-offset:2px;}
+.planner-rate-editor .productLine {position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:20px 0;border-bottom:1px solid #d9e2dc;width:auto;align-items:start;}
+.planner-rate-editor .productNameCol {grid-column:1/-1;min-width:0;max-width:none;margin:0;padding-right:140px;font-weight:600;overflow-wrap:anywhere;}
+.planner-rate-editor .menuCol {position:absolute;right:0;top:17px;margin:0;}
+.planner-product-details {position:absolute;right:34px;top:21px;border:0;background:transparent;color:#286246;font-size:12px;cursor:pointer;}
+.planner-rate-editor .smallInput,.planner-rate-editor .unitAreaCol,.planner-rate-editor .priceCol,.planner-rate-editor .noteCol {min-width:0;margin:0;}.planner-rate-editor .noteCol {grid-column:1/-1;}
+.planner-output-label {display:block;color:#607468;font-size:12px;margin-bottom:9px;}.planner-rate-editor .smallInput lightning-formatted-number {font-variant-numeric:tabular-nums;}
+.planner-totals {display:flex;justify-content:space-between;gap:20px;padding-top:17px;border-top:1px solid #d9e2dc;}.planner-totals>div {display:grid;gap:5px;}.planner-totals span {font-size:12px;color:#607468;}.planner-totals strong {font-size:20px;font-weight:600;}
+.planner-equipment,.planner-information {padding:16px 20px;border-top:1px solid #d9e2dc;}.planner-equipment summary {color:#286246;cursor:pointer;}.planner-equipment-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0;}
+.planner-loading {position:relative;min-height:200px;}.planner-load-error {padding:20px;background:#fbe9e7;color:#8e2922;display:grid;gap:15px;}.planner-empty {padding:40px 0;color:#607468;}
+.planner-search,.planner-update-options {padding:20px;}.planner-update-options p {margin:12px 0;}.planner-option-actions {display:flex;gap:10px;margin-top:20px;}
+@media(max-width:800px) {.planner-rate-editor .productLine {grid-template-columns:repeat(2,minmax(0,1fr));}.planner-equipment-fields {grid-template-columns:1fr;}}
+
+.planner-rate-editor lightning-input,.planner-rate-editor lightning-combobox {width:100%;}
+
+/* Compact desktop editor; short programs no longer reserve 390px of empty space. */
+.planner-rate-editor {container-type:inline-size;}
+.planner-details {padding:8px 16px 10px;}
+.planner-details-title {gap:8px;flex-wrap:wrap;}
+.planner-heading-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.planner-header-fields {grid-template-columns:minmax(180px,420px) minmax(160px,240px);gap:8px 12px;margin-top:6px;}
+.planner-area {margin-top:0;}
+.planner-products-section {padding:12px 16px 10px;}
+.planner-limits {margin-top:8px;padding:6px 10px;}
+.planner-products-scroll {height:auto;max-height:var(--planner-scroll-height,clamp(120px,calc(100vh - 560px),360px));margin-top:8px;padding-right:8px;}
+.planner-rate-editor .productLine {grid-template-columns:repeat(4,minmax(90px,155px));gap:8px 12px;padding:12px 0;}
+.planner-rate-editor .productNameCol {padding-right:150px;min-height:24px;}
+.planner-rate-editor .menuCol {top:9px;}
+.planner-product-details {top:13px;}
+.planner-output-label {margin-bottom:5px;}
+.planner-totals {padding-top:9px;}
+.planner-totals strong {font-size:18px;}
+.planner-equipment,.planner-information {padding:10px 16px;}
+.planner-information summary {color:#286246;cursor:pointer;font-size:13px;}
+@container(min-width:1100px) {
+    .planner-rate-editor .productLine {grid-template-columns:minmax(90px,130px) minmax(105px,150px) minmax(130px,170px) minmax(85px,110px) minmax(85px,110px) minmax(90px,120px) minmax(100px,130px);}
+}
+@container(max-width:560px) {
+    .planner-header-fields {grid-template-columns:minmax(0,1fr);}
+    .planner-rate-editor .productLine {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .planner-heading-actions {width:100%;}
+}
+
+/* Direct row actions stay in the header flow; no clipped action popover. */
+.planner-products-scroll {max-height:var(--planner-scroll-height,420px);overflow-x:hidden;}
+.planner-rate-editor .productLine {grid-template-columns:repeat(4,minmax(0,1fr));max-width:100%;box-sizing:border-box;}
+.planner-row-heading {grid-column:1/-1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0;flex-wrap:wrap;}
+.planner-rate-editor .planner-row-heading .productNameCol {flex:1 1 240px;grid-column:auto;padding:0;min-width:0;max-width:none;min-height:0;}
+.planner-row-actions {display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto;}
+.planner-details-action {border:0;background:transparent;color:#286246;font-size:12px;padding:6px 2px;cursor:pointer;}
+.planner-delete-icon {--slds-c-icon-color-foreground-default:#a23932;}
+.planner-note-editor {grid-column:1/-1;background:#f3f6f4;padding:10px;border-radius:5px;}
+.planner-note-editor label {display:grid;gap:5px;color:#607468;font-size:12px;max-width:460px;}
+.planner-note-editor select {display:block;width:100%;min-width:0;min-height:34px;padding:6px 9px;border:1px solid #b7c8bc;border-radius:4px;color:#24362d;background:#fff;font:inherit;}
+@container(min-width:1100px) {
+    .planner-rate-editor .productLine {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.85fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,1fr);}
+}
+@container(max-width:560px) {
+    .planner-rate-editor .productLine {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* Phone / narrow tablet: page scrolling and stacked cards, without a nested product viewport. */
+.planner-rate-editor.compact {background:#f3f6f4;}
+.compact .planner-details {padding:8px 16px 14px;}
+.compact .planner-details-title {align-items:center;gap:10px;}
+.compact .planner-details-title h2 {font-size:15px;}
+.compact .planner-heading-actions {width:auto;margin-left:auto;gap:8px;}
+.compact .planner-heading-actions lightning-button {--slds-c-button-line-height:2.75rem;}
+.compact .planner-quiet-button {min-height:44px;}
+.compact .planner-header-fields {grid-template-columns:minmax(0,1fr);gap:12px;}
+.compact .planner-header-fields lightning-input {font-size:16px;}
+.compact .planner-products-section {padding:16px;}
+.compact .planner-products-section>h2 {font-size:16px;}
+.compact .planner-limits {font-size:11px;line-height:1.5;margin-bottom:12px;}
+.compact .planner-products-scroll {height:auto;max-height:none;overflow:visible;padding:0;margin:0;scrollbar-gutter:auto;}
+.compact .productLine {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;margin:0 0 14px;border:1px solid #d9e2dc;border-radius:9px;background:#fff;max-width:100%;}
+.compact .planner-row-heading {grid-column:1/-1;flex-wrap:nowrap;gap:6px;align-items:flex-start;}
+.compact .planner-row-heading .productNameCol {flex:1 1 auto;font-size:15px;line-height:1.4;overflow-wrap:anywhere;}
+.compact .planner-row-actions {flex-wrap:wrap;justify-content:flex-end;max-width:112px;gap:4px;}
+.compact .planner-details-action {order:2;flex:1 1 100%;min-height:36px;text-align:right;}
+.compact .planner-row-actions lightning-button-icon {--slds-c-button-sizing-border:40px;}
+.compact .smallInput,.compact .unitAreaCol,.compact .priceCol {min-width:0;}
+.compact .productLine lightning-input {font-size:16px;--slds-c-input-font-size:16px;--slds-c-input-sizing-min-height:44px;}
+.planner-native-field {display:grid;gap:6px;color:#607468;font-size:12px;min-width:0;}
+.planner-native-field select {width:100%;min-width:0;min-height:44px;font-size:16px;padding:9px 7px;color:#24362d;background:#fff;border:1px solid #d9e2dc;border-radius:5px;}
+.compact .smallInput lightning-formatted-number {display:block;margin-top:6px;font-size:16px;}
+.compact .planner-totals {display:none;}
+.compact .planner-note-editor {padding:10px;grid-column:1/-1;}
+.compact .planner-note-editor select {min-height:44px;font-size:16px;}
+.compact .planner-equipment,.compact .planner-information {padding:0 16px 12px;background:#f3f6f4;border-top:0;}
+.compact .planner-equipment summary,.compact .planner-information summary {padding:13px 0;border-top:1px solid #d9e2dc;min-height:44px;}
+.compact .planner-equipment-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.compact .planner-equipment-fields>lightning-combobox {grid-column:1/-1;}
+.compact .planner-information .slds-size_1-of-2 {width:100%;}
+.compact .planner-search {padding:16px;}
+.compact .planner-update-options {padding:16px;background:#fff;}
+.compact .planner-option-actions {flex-wrap:wrap;}

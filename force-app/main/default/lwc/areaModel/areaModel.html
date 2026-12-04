@@ -1,0 +1,42 @@
+<template>
+    <lightning-modal-header label="Manage Areas"></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="area-manager">
+            <template lwc:if={busy}><div class="loading"><lightning-spinner alternative-text="Loading or saving areas" size="small"></lightning-spinner></div></template>
+            <template lwc:if={error}><div class="error" role="alert">{error}</div></template>
+            <label class="area-label" for="area-picker">Area</label>
+            <select id="area-picker" class="slds-select" disabled={busy} onchange={selectChange}>
+                <template for:each={areaOptions} for:item="option"><option key={option.value} value={option.value} selected={option.selected}>{option.label}</option></template>
+            </select>
+            <template lwc:if={newArea}>
+                <div class="fields">
+                    <lightning-input class="validate" label="Area name" value={areaName} onchange={newName} required disabled={busy}></lightning-input>
+                    <lightning-combobox class="validate" label="Preferred unit of measure" value={prefUM} options={setSize} onchange={newUM} required disabled={busy}></lightning-combobox>
+                    <template lwc:if={ornamentalArea}>
+                        <lightning-input class="validate" type="number" label="Finished spray gallons" value={finishSpray} onchange={setFinishSpray} min="0.01" step="0.01" required disabled={busy}></lightning-input>
+                    </template>
+                    <template lwc:else>
+                        <lightning-input class="validate" type="number" label="Area square feet" value={feet} onchange={newFeet} min="0.01" step="0.01" required disabled={busy}></lightning-input>
+                        <lightning-input class="validate" type="number" label="Area acres" value={areaAcres} onchange={newAcre} min="0" step="0.01" required disabled={busy}></lightning-input>
+                        <lightning-combobox class="validate" label="Turf type" value={stand} options={typeOptions} onchange={setType} required disabled={busy}></lightning-combobox>
+                    </template>
+                    <lightning-combobox label="Type" value={note} options={categoryOptions} onchange={newType} disabled={busy}></lightning-combobox>
+                </div>
+            </template>
+            <template lwc:elseif={existingSelected}>
+                <template lwc:if={existingOrnamental}><p class="notice">Ornamental area sizing will be addressed in the ornamental update. This area is not edited by the acreage controls.</p></template>
+                <template lwc:else>
+                    <div class="fields">
+                        <lightning-input class="validate" type="number" label="Area square feet" value={sqFt} onchange={handleThousands} min="0.01" step="0.01" required disabled={busy}></lightning-input>
+                        <lightning-input class="validate" type="number" label="Area acres" value={acreSize} onchange={handleAcre} min="0" step="0.01" required disabled={busy}></lightning-input>
+                    </div>
+                    <p class="hint">1 acre = 43,560 square feet. Changing either field updates the other.</p>
+                    <p class="notice">Review quantities and totals on affected applications after changing an area's size.</p>
+                </template>
+            </template>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <div class="actions"><lightning-button label="Cancel" onclick={cancel} disabled={busy}></lightning-button><template lwc:if={newArea}><lightning-button variant="brand" label="Save Area" onclick={saveArea} disabled={saveDisabled}></lightning-button></template><template lwc:else><lightning-button variant="brand" label="Save Changes" onclick={handleSave} disabled={saveDisabled}></lightning-button></template></div>
+    </lightning-modal-footer>
+</template>
