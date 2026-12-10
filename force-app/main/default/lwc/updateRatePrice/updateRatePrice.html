@@ -127,7 +127,7 @@
                             type="number"
                             step="0.001"
                             label="Gal per 1000"
-                            name={sp.Id}
+                            name={sp.Product_Code__c}
                             value={sp.Spray_Vol_M__c}
                             data-calculation="spray" onblur={commitNumberChange} onchange={handleLowVol}>
                         </lightning-input>
@@ -291,6 +291,25 @@
                     onchange={prodNote}>
                 </lightning-combobox>
             </div>
+        </template>
+        <template lwc:if={sp.chemicalRateDisplay}>
+            <template lwc:if={sp.chemicalRateDisplay.length}>
+                <details class="chemical-rates">
+                    <summary>Active ingredient (treated area)</summary>
+                    <template for:each={sp.chemicalRateDisplay} for:item="chem">
+                        <div key={chem.chemLoadId} class="slds-m-top_x-small">
+                            <strong>{chem.chemicalName}</strong>
+                            <template lwc:if={chem.calculationValid}>
+                                <div>lb A.I. / 1,000 sq ft: <lightning-formatted-number value={chem.aiPerM} maximum-fraction-digits="6"></lightning-formatted-number></div>
+                                <div>lb A.I. / acre: <lightning-formatted-number value={chem.aiPerAcre} maximum-fraction-digits="6"></lightning-formatted-number></div>
+                            </template>
+                            <template lwc:else>
+                                <div class="slds-text-color_error">{chem.calculationError}</div>
+                            </template>
+                        </div>
+                    </template>
+                </details>
+            </template>
         </template>
     </div>
 </template>

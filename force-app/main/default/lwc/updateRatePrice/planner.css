@@ -253,3 +253,7 @@
 }
 /* Compact layout is intentionally single-column. */
 .compact .planner-header-fields { grid-template-columns: minmax(0, 1fr); }
+
+.chemical-rates {grid-column:1 / -1; flex-basis:100%; min-width:0; margin-top:8px; color:#286246;}
+.chemical-rates summary {cursor:pointer; font-weight:600;}
+.chemical-rates > div {color:#24362d;}

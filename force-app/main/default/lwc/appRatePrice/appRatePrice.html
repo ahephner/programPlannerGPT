@@ -264,6 +264,24 @@
                                 </div>
                             </template>
                             </div>
+<template lwc:if={sp.chemicalLoads}>
+<template lwc:if={sp.chemicalLoads.length}>
+<details class="slds-m-top_small"><summary>Active ingredient (treated area)</summary>
+    <template for:each={sp.chemicalLoads} for:item="chem">
+        <div key={chem.chemLoadId} class="slds-m-top_x-small">
+            <strong>{chem.chemicalName}</strong>
+            <template lwc:if={chem.calculationValid}>
+                <div>lb A.I. / 1,000 sq ft: <lightning-formatted-number value={chem.aiPerM} maximum-fraction-digits="6"></lightning-formatted-number></div>
+                <div>lb A.I. / acre: <lightning-formatted-number value={chem.aiPerAcre} maximum-fraction-digits="6"></lightning-formatted-number></div>
+            </template>
+            <template lwc:else>
+                <div class="slds-text-color_error">{chem.calculationError}</div>
+            </template>
+        </div>
+    </template>
+</details>
+</template>
+</template>
                         </div>
                     </template></div><div class="insert-totals"><div><span>Application total</span><strong><lightning-formatted-number value={appTotalPrice} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number></strong></div><div><span>Cost / 1,000 sq ft</span><strong><lightning-formatted-number value={insertCostPerM} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number></strong></div></div><section class="insert-equipment"><details><summary>Equipment &amp; application settings</summary><p class="insert-hint">Optional settings for calculating the amount to add to a spray tank.</p><div class="insert-equipment-fields">                <lightning-input type="number" name="input8" label="Spray Tank Size" value={tankSize} step="0.01" onchange={setTankSize}></lightning-input>
 

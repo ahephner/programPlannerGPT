@@ -392,7 +392,115 @@ const getMonth = (x)=>{
 
 
 
-export{hold, 
+// Calculate pounds of active ingredient per treated M and acre.
+// aiPerLB is already a fraction (0.38% is 0.0038), not a percentage.
+// Options allow callers to pass their actual component field names explicitly.
+const calculateChemicalRates = (product, options = {}) => {
+  const loads = product?.chemicalLoads;
+  if (!Array.isArray(loads)) return [];
+
+  const numeric = value => {
+    if (value == null || (typeof value !== 'number' && typeof value !== 'string')
+        || String(value).trim() === '') return null;
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : null;
+  };
+
+  const rate = numeric(options.rate ?? product.Rate2__c);
+  const unit = String(options.unitArea ?? product.Unit_Area__c ?? '').trim();
+  const type = String(options.productType ?? product.Product_Type__c ?? '').trim().toLowerCase();
+  const galWeight = numeric(options.galWeight ?? product.galLb ?? product.galWeight);
+  const sprayVol = numeric(options.sprayVol);
+  let productLbPerM = null;
+  let reason = null;
+
+  // OZ is weight for dry products and fluid ounces for liquids.
+  const ouncesToLb = oz => {
+    if (type === 'dry') return oz / 16;
+    if (type === 'liquid' && galWeight > 0) return oz * galWeight / 128;
+    return null;
+  };
+
+  if (rate === null) {
+    reason = 'Missing or invalid rate';
+  } else {
+    switch (unit) {
+      case 'LB/M':
+        productLbPerM = rate;
+        break;
+      case 'LB/Acre':
+        productLbPerM = rate / 43.56;
+        break;
+      case 'OZ/M':
+        productLbPerM = ouncesToLb(rate);
+        break;
+      case 'OZ/Acre':
+        productLbPerM = ouncesToLb(rate / 43.56);
+        break;
+      case '100 Gal': // Existing low-volume helper uses ounces per 100 gallons.
+      case 'OZ/100 Gal':
+      case 'LB/100 Gal':
+        if (!(sprayVol > 0)) {
+          reason = 'Missing or invalid gallons per M';
+        } else {
+          const amountPerM = (rate / 100) * sprayVol;
+          productLbPerM = unit === 'LB/100 Gal' ? amountPerM : ouncesToLb(amountPerM);
+        }
+        break;
+      default:
+        reason = 'Unsupported unit area';
+    }
+  }
+
+  if (productLbPerM === null && !reason) {
+    reason = 'Missing product type or liquid gallon weight';
+  }
+
+  return loads.map(chem => {
+    const aiPerLB = numeric(chem?.aiPerLB);
+    const valid = productLbPerM !== null && aiPerLB !== null && aiPerLB <= 1
+      && Boolean(chem?.chemicalId);
+    const aiPerM = valid ? productLbPerM * aiPerLB : null;
+    const aiPerAcre = valid ? aiPerM * 43.56 : null;
+    const calculationValid = valid && Number.isFinite(aiPerM) && Number.isFinite(aiPerAcre);
+    return {
+      ...chem,
+      aiPerM: calculationValid ? aiPerM : null,
+      aiPerAcre: calculationValid ? aiPerAcre : null,
+      calculationValid,
+      calculationError: calculationValid ? null : (reason ||
+        (!chem?.chemicalId ? 'Missing chemical ID' : 'Missing or invalid aiPerLB or calculated amount'))
+    };
+  });
+};
+
+// Flatten the calculated chemical array into App_Product__c snapshot fields.
+// Empty slots are cleared explicitly; an invalid calculation is not a zero rate.
+const mapChemicalFields = (chemicalLoads = []) => {
+  const fieldMap = [
+    ['A_I_Chemical__c', 'A_I_Name__c', 'A_I_lbs_acre__c'],
+    ['Second_A_I_Chemical__c', 'Second_A_I__c', 'Second_A_I_lbs_acre__c'],
+    ['Third_A_I_Chemical__c', 'Third_A_I__c', 'Third_A_I_lbs_acre__c'],
+    ['Fourth_A_I_Chemical__c', 'Fourth_A_I__c', 'Fourth_A_I_lbs_acre__c']
+  ];
+
+  return Object.fromEntries(
+    fieldMap.flatMap(([idField, nameField, rateField], index) => {
+      const chem = chemicalLoads?.[index];
+      return [
+        [idField, chem?.chemicalId ?? null],
+        [nameField, chem?.chemicalName ?? null],
+        [rateField, chem?.calculationValid === true &&
+          Number.isFinite(chem.aiPerAcre) && chem.aiPerAcre >= 0
+          ? chem.aiPerAcre : null]
+      ];
+    })
+  );
+};
+
+export{hold,
+      mapChemicalFields,
+      calculateChemicalRates, 
       appTotal, 
       alreadyAdded, 
       pref, 

@@ -14,7 +14,7 @@ import { priorityPricing} from 'c/helperOMS';
 //priority pricing
 import priorityPrice from '@salesforce/apex/getPriceBooks.priorityBestPrice'; 
 // New imports
-import { spellCheck, programBuilderSearchString, uniqVals, addSingleKey } from 'c/tagHelper';
+import { spellCheck, programBuilderSearchString, uniqVals, addSingleKey, getChemicalLoads } from 'c/tagHelper';
 import { mergePricing } from 'c/internHelper';
 import searchTag from '@salesforce/apex/quickPriceSearchTag.cpqSearchTag';
 
@@ -219,7 +219,8 @@ export default class UpdateAddProduct extends LightningElement {
                 pVal: item.Product__r.P__c,
                 kVal: item.Product__r.K__c,
                 isFert: item.Product__r.hasFertilizer__c,
-                galWeight: item.Product__r.X1_Gallon_Weight__c
+                galWeight: item.Product__r.X1_Gallon_Weight__c,
+                chemicalLoads: getChemicalLoads(item.Product__r)
             }));
     
             if (backUpSearchUsed) {
@@ -247,6 +248,7 @@ export default class UpdateAddProduct extends LightningElement {
         let {
             Id, Name, Product__c, ProductCode, Product_Type__c, floorPrice, unitCost, agency, 
             nVal, pVal, kVal, Product_Size__c, isFert, galWeight, goodPrice, labelURL}= e.detail
+            const chemicalLoads = e.detail.chemicalLoads ?? e.detail.rowChemicalLoads ?? e.detail.chemLoad;
             let priceInfo = await priorityPrice({priceBookIds: this.pbids, productId: Product__c})
 
             
@@ -272,6 +274,7 @@ export default class UpdateAddProduct extends LightningElement {
                     Product_Size__c: Product_Size__c,
                     isFert: isFert,
                     galWeight: galWeight,
+                    chemicalLoads: chemicalLoads,
                     goodPrice: priceInfo[0].UnitPrice >= priceInfo[0].Floor_Price__c ? true:false,
                     title: `Unit Price - Flr $${priceInfo[0].Floor_Price__c}`,
                     labelURL: labelURL
@@ -299,6 +302,7 @@ export default class UpdateAddProduct extends LightningElement {
                     Product_Size__c: Product_Size__c,
                     isFert: isFert,
                     galWeight: galWeight,
+                    chemicalLoads: chemicalLoads,
                     goodPrice: priceInfo[0].UnitPrice >= priceInfo[0].Floor_Price__c ? true:false,
                     title: `Unit Price - Flr $${priceInfo[0].Floor_Price__c}`,
                     labelURL: labelURL
@@ -331,6 +335,7 @@ export default class UpdateAddProduct extends LightningElement {
                     rowK: e.detail.row.kVal,
                     isFert: e.detail.row.isFert,
                     galWeight: e.detail.row.galWeight,
+                    rowChemicalLoads: e.detail.row.chemicalLoads,
                     rowWebSiteLabel: e.detail.row.Website_Label__c
                 };
 

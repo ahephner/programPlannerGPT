@@ -1,6 +1,6 @@
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { LightningElement, api, track, wire } from 'lwc';
-import {appTotal, calcDryFert, calcLiqFert, unitsRequired, roundNum, perProduct,pricePerUnit, areaTreated, sumFert,lowVolume, lvUnits} from 'c/programBuilderHelper';
+import {appTotal, calcDryFert, calcLiqFert, unitsRequired, roundNum, perProduct,pricePerUnit, areaTreated, sumFert,lowVolume, lvUnits, calculateChemicalRates, mapChemicalFields} from 'c/programBuilderHelper';
 import {checkPricing} from 'c/helper';
 import { getObjectInfo, getPicklistValues} from 'lightning/uiObjectInfoApi';
 import PRODUCT_OBJ from '@salesforce/schema/App_Product__c';
@@ -10,6 +10,19 @@ import legacyView from './appRatePrice.html';
 export default class AppRatePrice extends LightningElement {
     @api compact = false;
     render() { return this.compact ? compactView : legacyView; }
+
+    // A.I. is based on the rate over the treated area, not the area percentage.
+    updateChemicalRates(line, overrides = {}) {
+        // An omitted array is unknown data; do not erase an existing snapshot.
+        if (!Array.isArray(line?.chemicalLoads)) return;
+        line.chemicalLoads = calculateChemicalRates(line, {
+            sprayVol: line.Spray_Vol_M__c,
+            ...overrides,
+            ...(this.invalidNumericKeys.has(`rate:${line.Id}`) ? { rate: '' } : {}),
+            ...(this.invalidNumericKeys.has(`spray:${line.Id}`) ? { sprayVol: '' } : {})
+        });
+        Object.assign(line, mapChemicalFields(line.chemicalLoads));
+    }
 
     pendingCalculations = new Map();
     invalidNumericKeys = new Set();
@@ -124,7 +137,8 @@ export default class AppRatePrice extends LightningElement {
            }
            //need to make this private so we can edit this
            set selection(value){
-               this.data = JSON.parse(JSON.stringify(value));     
+               this.data = JSON.parse(JSON.stringify(value));
+               this.data.forEach(line => this.updateChemicalRates(line));
                this.appTotalPrice = appTotal(this.data); 
            }
 
@@ -142,7 +156,11 @@ export default class AppRatePrice extends LightningElement {
 //user changes the rate for the product
            newRate(e){
             const value = this.prepareNumericChange(e, 'rate');
-            if (value === undefined) return;
+            if (value === undefined) {
+                const line = this.data.find(prod => prod.Id === e.target.name);
+                this.updateChemicalRates(line, { rate: '' });
+                return;
+            }
             const key = this.numericKey('rate', e.target);
             let index = this.data.findIndex(prod => prod.Id === e.target.name);
             
@@ -151,6 +169,7 @@ export default class AppRatePrice extends LightningElement {
             this.queueCalculation(()=>{
                 if (index < 0 || !this.data[index]) return;
                 this.data[index].Rate2__c = value;
+                this.updateChemicalRates(this.data[index]);
                 
                 if(this.data[index].Unit_Area__c != '' && this.data[index].Unit_Area__c != null && this.data[index].Unit_Area__c != '100 Gal' ){
                     //console.log('uofm',this.data[index].Unit_Area__c,'rate', this.data[index].Rate2__c,'area size', this.areaSize,'product size', this.data[index].size)
@@ -211,7 +230,9 @@ export default class AppRatePrice extends LightningElement {
                let index = this.data.findIndex(prod => prod.Id === e.target.name);
                //console.log('index ' +index + ' detail '+e.detail.value );
                
+               if (index < 0) return;
                this.data[index].Unit_Area__c = e.detail.value;
+               this.updateChemicalRates(this.data[index]);
                this.data[index].isLowVol__c = e.detail.value!= '100 Gal'? false: true;
                this.data[index].unitAreaStyles = e.detail.value!= '100 Gal' ?'slds-col slds-size_2-of-12': 'slds-col slds-size_2-of-12 lowVolume'
                if(this.data[index].Rate2__c > 0 && e.detail.value!= '100 Gal'){
@@ -269,11 +290,15 @@ export default class AppRatePrice extends LightningElement {
            }
            handleLowVol(e){
             const value = this.prepareNumericChange(e, 'spray');
-            if (value === undefined) return;
+            if (value === undefined) {
+                const line = this.data.find(prod => prod.Id === e.target.name);
+                this.updateChemicalRates(line, { sprayVol: '' });
+                return;
+            }
             const key = this.numericKey('spray', e.target);
             let index = this.data.findIndex(prod => prod.Id === e.target.name);
             
-            if(this.data[index].Rate2__c === undefined || this.data[index].Rate2__c<0){
+            if(index < 0 || this.data[index].Rate2__c === undefined || this.data[index].Rate2__c<0){
                 return;
             }else{
                 
@@ -281,8 +306,9 @@ export default class AppRatePrice extends LightningElement {
                 this.queueCalculation(()=>{
                 if (index < 0 || !this.data[index]) return;
                 
-                this.data[index].Spray_Vol_M__c = value; 
-                 let {Rate2__c, Product_Size__c, Unit_Price__c, Cost_per_M__c, Cost_per_Acre__c, Apply_Percent__c} = this.data[index];
+                this.data[index].Spray_Vol_M__c = value;
+                this.updateChemicalRates(this.data[index]);
+                 let {Rate2__c, Product_Size__c, Unit_Price__c, Spray_Vol_M__c, Cost_per_M__c, Cost_per_Acre__c, Apply_Percent__c} = this.data[index];
                  let finished = lowVolume(Rate2__c, Product_Size__c, Spray_Vol_M__c, Unit_Price__c) 
                  
                  //updateValues

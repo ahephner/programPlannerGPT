@@ -1,0 +1,208 @@
+<template>
+    <template lwc:if={loaded}>
+        <section class={layoutClass} aria-label="Product intelligence">
+            <header class="tool-heading">
+                <div>
+                    <h2>Product intelligence</h2>
+                    <p>Manage rates and pricing across applications for a selected product.</p>
+                </div>
+            </header>
+            <section class="product-picker">
+                <template lwc:if={isMobile}>
+                    <label class="native-label">
+                        <span>Product to edit</span>
+                        <select class="native-select" name="box" data-current-value={prodFilterValue} onchange={filterProd}>
+                            
+                            <template for:each={mobileProductList} for:item="opt">
+                                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                            </template>
+                        </select>
+                    </label>
+                </template>
+                <template lwc:else>
+                    <lightning-combobox name="box" lwc:ref="prodBox" label="Product to edit"
+                    value={prodFilterValue} options={productList} onchange={filterProd}>
+                </lightning-combobox>
+                </template>
+            </section>
+
+            <template lwc:if={hasSelectedProduct}>
+                <section class="bulk-card" aria-label="Bulk update">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">01 · Bulk update</span>
+                            <h3>Apply to all applications</h3>
+                            <p class="product-name">{headName}</p>
+                        </div>
+                        <span class="scope-pill">{applicationCount} product lines</span>
+                    </div>
+                    <p class="section-description">Starting values are averages (unit area and spray volume come from the first line). Updating all copies the rate, unit area and pricing to every listed line.</p>
+                    <div class="bulk-fields">
+                        <lightning-input type="number" step="0.001" label="Rate" name="place"
+                            value={headRate} onchange={allRate}></lightning-input>
+                        <div class="unit-field">
+                            <template lwc:if={isMobile}>
+                    <label class="native-label">
+                        <span>Unit area</span>
+                        <select class="native-select" name="name" data-current-value={headUOM} onchange={allUnitArea} required>
+                            <option value="" disabled>Select measure</option>
+                            <template for:each={unitArea} for:item="opt">
+                                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                            </template>
+                        </select>
+                    </label>
+                </template>
+                <template lwc:else>
+                    <lightning-combobox name="name" label="Unit area" value={headUOM}
+                                placeholder="Select measure" options={unitArea} onchange={allUnitArea} required>
+                            </lightning-combobox>
+                </template>
+                            <template lwc:if={headLowVol}>
+                                <lightning-input type="number" step="0.001" label="Gal per 1,000"
+                                    name={headLowVol} value={headLowMix} onchange={handleHeadLowVol}>
+                                </lightning-input>
+                            </template>
+                        </div>
+                        <lightning-input type="number" name="input7" label="Unit price"
+                            value={headUnitPrice} formatter="currency" step="0.01" onchange={handleAllPrice}>
+                        </lightning-input>
+                        <lightning-input type="number" label="Margin %" name="sp"
+                            value={headMargin} onchange={allMargin} step="0.01" read-only={headAgency}>
+                        </lightning-input>
+                    </div>
+                    <div class="bulk-bottom">
+                        <div class="metrics">
+                            <div><span>Floor price</span><strong>{headFloorLabel}</strong></div>
+                            <div><span>Product cost</span><strong><lightning-formatted-number value={headCost} format-style="currency" currency-code="USD"></lightning-formatted-number></strong></div>
+                            <div><span>Total units</span><strong>{headAllUnits}</strong></div>
+                            <div><span>Avg. cost / acre</span><strong><lightning-formatted-number value={headAvgAcre} format-style="currency" currency-code="USD"></lightning-formatted-number></strong></div>
+                        </div>
+                        <div class="bulk-actions">
+                            <lightning-button variant="destructive-text" label="Fix floor" onclick={fixFloor}></lightning-button>
+                            <lightning-button variant="brand" label="Update all now" disabled={allAboveFloorPrice}
+                                onclick={handleUpdateAll}></lightning-button>
+                            <p class="action-note">Update all saves immediately.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="individual-section" aria-label="Individual application edits">
+                    <div class="section-heading individual-heading">
+                        <div>
+                            <span class="section-kicker">02 · Individual updates</span>
+                            <h3>Edit specific applications</h3>
+                            <p class="section-description">Adjust only the rows you need. Save individual edits when finished.</p>
+                        </div>
+                        <span class="scope-pill">{applicationCount} product lines</span>
+                    </div>
+                    <template lwc:if={isMobile}>
+                    <footer class="individual-footer">
+                        <div>
+                            <strong>Individual application edits</strong>
+                            <p>{editedCount} edited product lines</p>
+                        </div>
+                        <lightning-button variant="brand" label="Save individual edits"
+                            onclick={handleSingleUpdates} disabled={aboveFloorPrice}></lightning-button>
+                    </footer>
+                    </template>
+                    <div class="application-scroll" role="region" aria-label="Application product rows" tabindex="0">
+                        <template for:each={displayProds} for:item="sp">
+                            <article key={sp.Id} class="application-card">
+                                <header class="application-heading">
+                                    <div>
+                                        <h4>{sp.appNameDate}</h4>
+                                        <p>{sp.areaName}</p>
+                                    </div>
+                                    <template lwc:if={sp.flag}>
+                                        <span class="edit-pill">Edited</span>
+                                    </template>
+                                </header>
+                                <div class="application-fields">
+                                    <lightning-input type="number" step="0.001" label="Rate" name={sp.Id}
+                                        value={sp.Rate2__c} onchange={newRate}></lightning-input>
+                                    <div class="unit-field">
+                                        <template lwc:if={isMobile}>
+                    <label class="native-label">
+                        <span>Unit area</span>
+                        <select class="native-select" name={sp.Id} data-current-value={sp.Unit_Area__c} onchange={handleUnitArea} required>
+                            <option value="" disabled>Select measure</option>
+                            <template for:each={unitArea} for:item="opt">
+                                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                            </template>
+                        </select>
+                    </label>
+                </template>
+                <template lwc:else>
+                    <lightning-combobox name={sp.Id} label="Unit area"
+                                            value={sp.Unit_Area__c} placeholder="Select measure" options={unitArea}
+                                            onchange={handleUnitArea} required></lightning-combobox>
+                </template>
+                                        <template lwc:if={sp.isLowVol__c}>
+                                            <lightning-input type="number" step="0.001" label="Gal per 1,000"
+                                                name={sp.Id} value={sp.Spray_Vol_M__c} onchange={handleLowVol}>
+                                            </lightning-input>
+                                        </template>
+                                    </div>
+                                    <div data-id={sp.Id}>
+                                        <lightning-input type="number" name={sp.Id} label="Unit price"
+                                            value={sp.Unit_Price__c} formatter="currency" step="0.01"
+                                            onchange={handleUnitPrice}></lightning-input>
+                                    </div>
+                                    <div data-margin={sp.Id}>
+                                        <lightning-input type="number" label="Margin %" name={sp.Id}
+                                            value={sp.Margin__c} onchange={newMargin} step="0.01" read-only={sp.allowEdit}>
+                                        </lightning-input>
+                                    </div>
+                                    <div class="line-total">
+                                        <span>Line total</span>
+                                        <strong><lightning-formatted-number value={sp.Total_Price__c}
+                                            format-style="currency" currency-code="USD"></lightning-formatted-number></strong>
+                                    </div>
+                                </div>
+                                <template lwc:if={sp.chemicalRateDisplay}>
+                                    <template lwc:if={sp.chemicalRateDisplay.length}>
+                                        <details class="chemical-rates">
+                                            <summary>Active ingredient (treated area)</summary>
+                                            <template for:each={sp.chemicalRateDisplay} for:item="chem">
+                                                <div class="chemical-line" key={chem.chemLoadId}>
+                                                    <strong>{chem.chemicalName}</strong>
+                                                    <template lwc:if={chem.calculationValid}>
+                                                        <span><lightning-formatted-number value={chem.aiPerM} maximum-fraction-digits="6"></lightning-formatted-number> lb A.I. / M</span>
+                                                        <span><lightning-formatted-number value={chem.aiPerAcre} maximum-fraction-digits="6"></lightning-formatted-number> lb A.I. / acre</span>
+                                                    </template>
+                                                    <template lwc:else><span class="slds-text-color_error">{chem.calculationError}</span></template>
+                                                </div>
+                                            </template>
+                                        </details>
+                                    </template>
+                                </template>
+                            </article>
+                        </template>
+                    </div>
+                    <template lwc:if={isDesktop}>
+                    <footer class="individual-footer">
+                        <div>
+                            <strong>Individual application edits</strong>
+                            <p>{editedCount} edited product lines</p>
+                        </div>
+                        <lightning-button variant="brand" label="Save individual edits"
+                            onclick={handleSingleUpdates} disabled={aboveFloorPrice}></lightning-button>
+                    </footer>
+                    </template>
+                </section>
+            </template>
+            <template lwc:else>
+                <div class="empty-state">
+                    <lightning-icon icon-name="utility:filterList" size="small" alternative-text=""></lightning-icon>
+                    <h3>Select a product to begin</h3>
+                    <p>Choose a product already used in this program to view its application lines.</p>
+                </div>
+            </template>
+        </section>
+    </template>
+    <template lwc:else>
+        <div class="loading-state">
+            <lightning-spinner alternative-text="Loading product intelligence" size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>

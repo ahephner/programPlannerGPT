@@ -14,7 +14,7 @@ import multiUpdateProd from '@salesforce/apex/addApp.multiUpdateProd';
 import { getObjectInfo, getPicklistValues} from 'lightning/uiObjectInfoApi';
 import PRODUCT_OBJ from '@salesforce/schema/App_Product__c';
 import NOTE from '@salesforce/schema/App_Product__c.Note__c';
-import { appTotal, alreadyAdded, pref,calcDryFert, calcLiqFert, unitsRequired, roundNum, pricePerUnit, perProduct, merge, areaTreated, sumFert, totalUsed,lowVolume, lvUnits } from 'c/programBuilderHelper';
+import { appTotal, alreadyAdded, pref,calcDryFert, calcLiqFert, unitsRequired, roundNum, pricePerUnit, perProduct, merge, areaTreated, sumFert, totalUsed,lowVolume, lvUnits, calculateChemicalRates, mapChemicalFields } from 'c/programBuilderHelper';
 import {checkPricing, sumByKey} from 'c/helper'
 export default class UpdateRatePrice extends LightningElement {
     @api inline = false;
@@ -28,6 +28,84 @@ export default class UpdateRatePrice extends LightningElement {
     saving = false;
     loadError;
     detailsExpanded = true;
+    // Keep the current formulation available for rate edits. Saved values are
+    // historical snapshots and are not overwritten by price-only edits.
+    getChemicalLoads(product) {
+        if (!product) return undefined;
+        return ['Chem_Load__r', 'Chem_Load_2__r', 'Chem_Load_3__r', 'Chem_Load_4__r']
+            .map(key => product[key])
+            .filter(chem => chem != null)
+            .map((chem, index) => ({
+                chemLoadId: chem.Id ?? chem.Chemical__c ?? `chem-${index}`,
+                chemicalId: chem.Chemical__c,
+                chemicalName: chem.Chemical_Name__c,
+                load: chem.Load__c,
+                aiPerLB: chem.AI_Per_LB__c
+            }));
+    }
+    savedChemicalRates(line) {
+        return [
+            ['A_I_Chemical__c', 'A_I_Name__c', 'A_I_lbs_acre__c'],
+            ['Second_A_I_Chemical__c', 'Second_A_I__c', 'Second_A_I_lbs_acre__c'],
+            ['Third_A_I_Chemical__c', 'Third_A_I__c', 'Third_A_I_lbs_acre__c'],
+            ['Fourth_A_I_Chemical__c', 'Fourth_A_I__c', 'Fourth_A_I_lbs_acre__c']
+        ].map(([id, name, rate], index) => {
+            const amount = line[rate];
+            const valid = amount != null && amount !== '' && Number.isFinite(Number(amount));
+            return {
+                chemLoadId: `saved-${index}`,
+                chemicalId: line[id],
+                chemicalName: line[name],
+                aiPerAcre: valid ? Number(amount) : null,
+                aiPerM: valid ? Number(amount) / 43.56 : null,
+                calculationValid: valid,
+                calculationError: valid ? null : 'Saved A.I. rate unavailable'
+            };
+        }).filter(chem => chem.chemicalId || chem.chemicalName);
+    }
+    initializeChemicalRates(line) {
+        const saved = this.savedChemicalRates(line);
+        if (saved.length) line.chemicalRateDisplay = saved;
+        else {
+            try { this.updateChemicalRates(line); }
+            catch (error) {
+                line.chemicalRateDisplay = [{ chemLoadId: 'incomplete', chemicalName: 'Active ingredient', calculationValid: false, calculationError: error.message }];
+            }
+        }
+        return line;
+    }
+    updateChemicalRates(line) {
+        if (!Array.isArray(line?.chemicalLoads)) return;
+        // Do not silently erase existing snapshots if formulation data is missing.
+        if (!line.chemicalLoads.length && this.savedChemicalRates(line).length) {
+            throw new Error('Current chemical formulation is unavailable for ' + line.Product_Name__c);
+        }
+        if (line.chemicalLoads.some(chem => !chem.chemicalId || !chem.chemicalName)) {
+            throw new Error('Incomplete chemical formulation for ' + line.Product_Name__c);
+        }
+        const calculated = calculateChemicalRates(line, { sprayVol: line.Spray_Vol_M__c });
+        line.chemicalRateDisplay = calculated;
+        Object.assign(line, mapChemicalFields(calculated));
+        this.calculationErrors.delete(`unit:${line.Product2Id}`);
+    }
+    // Accept the normalized selection array from either product-selection path.
+    selectedChemicalLoads(detail) {
+        return detail.rowChemicalLoads ?? detail.chemicalLoads ?? detail.chemLoad
+            ?? this.getChemicalLoads(detail.Product__r ?? detail.Product2);
+    }
+    productsForSave() {
+        return this.prodlist.map(line => {
+            const { chemicalLoads, chemLoad, chemicalRateDisplay, rowChemicalLoads, ...record } = line;
+            // The queried Product__r now contains extra nested relationship objects.
+            // Preserve the existing relationship payload, but remove chemical-only data.
+            if (record.Product__r) {
+                const { Chem_Load__r, Chem_Load_2__r, Chem_Load_3__r, Chem_Load_4__r, ...product } = record.Product__r;
+                record.Product__r = product;
+            }
+            return record;
+        });
+    }
+
     pendingCalculations = new Map();
     invalidNumericKeys = new Set();
     calculationErrors = new Map();
@@ -330,7 +408,7 @@ export default class UpdateRatePrice extends LightningElement {
                                 this.appTotalK += item.K__c;
                                 //used for updating. Pushing id to a list so when something is updated we check against it
                                 prodIds.add(item.Product__c);
-                                return {...item, allowEdit, nVal, pVal, kVal, Product_Type__c, isFert, title, galLb, costM,costA, goodPrice, showNote, unitAreaStyles, agencyProd, altPriceBookName__c, btnLabel,Product_SDS_Label__c, btnValue, totalUsed, manCharge, Note_Other__c, prevAppId}
+                                return this.initializeChemicalRates({...item, chemicalLoads: this.getChemicalLoads(item.Product__r), allowEdit, nVal, pVal, kVal, Product_Type__c, isFert, title, galLb, costM,costA, goodPrice, showNote, unitAreaStyles, agencyProd, altPriceBookName__c, btnLabel,Product_SDS_Label__c, btnValue, totalUsed, manCharge, Note_Other__c, prevAppId});
                             });
 
             const pricing = prodIds.size ? await getPricing({ ids: [...prodIds] }) : [];
@@ -400,6 +478,8 @@ export default class UpdateRatePrice extends LightningElement {
              // eslint-disable-next-line @lwc/lwc/no-async-operation
             this.scheduleCalculation(()=>{
                 this.prodlist[index].Rate2__c = value;
+                this.updateChemicalRates(this.prodlist[index]);
+                this.productIds.includes(this.prodlist[index].Product__c) || this.productIds.push(this.prodlist[index].Product__c);
                 //console.log('ua '+this.prodlist[index].Unit_Area__c);
                 
                 if(this.prodlist[index].Unit_Area__c != '' && this.prodlist[index].Unit_Area__c != null && this.prodlist[index].Unit_Area__c != '100 Gal' ){
@@ -470,15 +550,19 @@ export default class UpdateRatePrice extends LightningElement {
            handleLowVol(e){
             const value = this.prepareNumericChange(e, 'spray');
             if (value === undefined) return;
-            let index = this.prodlist.findIndex(prod => prod.Id === e.target.name);
+            let index = this.prodlist.findIndex(prod => prod.Product_Code__c === e.target.name);
             
-            if(this.prodlist[index].Rate2__c === undefined || this.prodlist[index].Rate2__c<=0){
+            if(index < 0){
                 return;
             }else{
                 
                 this.scheduleCalculation(()=>{
                     
-                 let sprayVolum = value; 
+                 let sprayVolum = value;
+                 this.prodlist[index].Spray_Vol_M__c = sprayVolum;
+                 this.updateChemicalRates(this.prodlist[index]);
+                 this.productIds.includes(this.prodlist[index].Product__c) || this.productIds.push(this.prodlist[index].Product__c);
+                 if (!(this.prodlist[index].Rate2__c > 0)) return; 
                  let {Rate2__c, Product_Size__c, Unit_Price__c, Apply_Percent__c} = this.prodlist[index];
                  let finished = lowVolume(Rate2__c, Product_Size__c, sprayVolum, Unit_Price__c) 
                  
@@ -507,7 +591,16 @@ export default class UpdateRatePrice extends LightningElement {
             this.flushCalculation();
             let index = this.prodlist.findIndex(prod => prod.Product2Id === e.target.name);
             
+            if (index < 0) return;
             this.prodlist[index].Unit_Area__c = e.detail.value;
+            try { this.updateChemicalRates(this.prodlist[index]); }
+            catch (error) { 
+                this.calculationErrors.set(`unit:${e.target.name}`, error);
+                this.showCalculationError(error);
+                return;
+            }
+            this.calculationErrors.delete(`unit:${e.target.name}`);
+            this.productIds.includes(this.prodlist[index].Product__c) || this.productIds.push(this.prodlist[index].Product__c);
             //show low volume or not
             this.prodlist[index].isLowVol__c = e.detail.value!= '100 Gal'? false: true;;
             this.prodlist[index].unitAreaStyles = e.detail.value!= '100 Gal' ?'slds-col slds-size_2-of-12': 'slds-col slds-size_2-of-12 lowVolume'
@@ -847,7 +940,8 @@ listenNewProd(x){
 handleNewProd(x){
     this.dirty = true;
     //let passed = x.detail.rowProduct;
-    this.prodlist = [...this.prodlist,{
+    this.prodlist = [...this.prodlist,this.initializeChemicalRates({
+        chemicalLoads: this.selectedChemicalLoads(x.detail),
         Id: '',
         Product__c: x.detail.rowProduct,
         Product_Name__c: x.detail.rowName,
@@ -897,12 +991,13 @@ handleNewProd(x){
         manCharge: x.detail.rowName.toLowerCase().includes('manual charge'),
         isLowVol__c: false,
         Spray_Vol_M__c: ''
-    }]
+    })]
     this.productIds.includes(x.detail.rowProduct) ? '': this.productIds.push(x.detail.rowProduct);
 }
 handleHistoric(x){
     this.dirty = true;
-    this.prodlist = [...this.prodlist,{
+    this.prodlist = [...this.prodlist,this.initializeChemicalRates({
+        chemicalLoads: this.selectedChemicalLoads(x.detail),
         Id: '',
         Product__c: x.detail.Product__c,
         Product_Name__c: x.detail.Name,
@@ -951,7 +1046,7 @@ handleHistoric(x){
         unitAreaStyles:'slds-col slds-size_2-of-12',
         isLowVol__c: false,
         Spray_Vol_M__c: ''
-    }]
+    })]
     this.productIds.includes(x.detail.Product__c) ? '': this.productIds.push(x.detail.Product__c);
 }
 
@@ -1064,7 +1159,7 @@ get radioOpts(){
                 measurement: this.sprayMeasure, volume: this.spraySize
             };
             await updateApplication({ wrapper: params, id: this.appId, newNote: this.wasNewNote });
-            await updateProducts({ products: this.prodlist });
+            await updateProducts({ products: this.productsForSave() });
             if (this.prodlist.length && this.productIds.length) {
                 const scope = {
                     prodIds: this.productIds, appDate: this.appDate,

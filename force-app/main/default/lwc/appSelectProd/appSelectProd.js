@@ -179,6 +179,7 @@ export default class AppSelectProd extends LightningElement {
         this.loaded = false;
     
         try {
+           //console.log(this.searchQuery)
             let data = await searchTag({ searchKey: this.searchQuery, searchWareHouse: searchRacks, backUpSearch: backUpQuery, warehouseKey: warehouseCode })
             let tags = data.tags !== undefined ? data.tags : [];
             let backUpSearchUsed = data.backUpSearchUsed;
@@ -224,6 +225,7 @@ export default class AppSelectProd extends LightningElement {
                 galWeight: item.Product__r.X1_Gallon_Weight__c,
                 Product_SDS_Label__c: item.Product__r.Website_Label__c, 
                 chemicalLoads: getChemicalLoads(item.Product__r)
+                //chemicalLoads: getChemicalLoads(product), 
             }));
     
             if (backUpSearchUsed) {
@@ -232,7 +234,11 @@ export default class AppSelectProd extends LightningElement {
             }
     
         } catch (error) {
-            console.error(error);
+                console.error('Error message:', error?.message);
+    console.error('Apex error:', error?.body?.message);
+    console.error('Apex stack trace:', error?.body?.stackTrace);
+    console.error('JS stack trace:', error?.stack);
+    console.error('Full error:', JSON.stringify(error, null, 2));
             this.error = error;
         } finally {
             this.loaded = true;

@@ -92,7 +92,6 @@ export default class ProductTable extends LightningElement {
 //then call get the area info for the product conversions 
         handleMessage(message){
             if (this.inline || !message.connector || !message.areaId) return;
-            //console.log('handling ' +message.connector);
             this.exposed = message.connector;
             this.areaSelected = message.message; 
             this.dateName = true;
@@ -130,7 +129,6 @@ export default class ProductTable extends LightningElement {
                         let ok = this.template.querySelector('c-app-select-prod').next();
                         
                         ok ? this.currentStage = 'ratePrice' :'';
-                        console.log(this.currentStage)
                         break;
                     case 'ratePrice':
                         let final = this.template.querySelector('c-app-rate-price').save();
@@ -149,7 +147,6 @@ export default class ProductTable extends LightningElement {
                         let ok = this.template.querySelector('c-app-select-prod').next();
                         
                         ok ? this.currentStage = 'ornRatePrice' :'';
-                        console.log(this.currentStage)
                         break;
                     case 'ornRatePrice':
                         let final = this.template.querySelector('c-orn-app-rate-price').save();
@@ -219,7 +216,10 @@ export default class ProductTable extends LightningElement {
         this.productRates = true; 
         
          this.selectedProducts = mess.detail.map(item=>{
-            
+            console.log(
+    'Incoming chemical loads:',
+    JSON.stringify(item.chemicalLoads)
+);
             return {...item,
                Product__c: item.Product__c,
                Product_Name__c: item.Name,   
@@ -260,7 +260,6 @@ export default class ProductTable extends LightningElement {
                manCharge: item.Name.toLowerCase().includes('manual charge')
             }
         } );
-       console.log(this.selectedProducts)
     }
     async save(prod) {
         if (this.saving) return;
@@ -271,13 +270,19 @@ export default class ProductTable extends LightningElement {
             appNote: note, parentApp: this.parApp, ds: directShip,
             tankSize, measurement, volume
         };
+        // Strip client-only chemical arrays; retain the flattened App_Product__c fields.
+        const productsToSave = products.map(item => {
+            const { chemicalLoads, chemLoad, ...appProduct } = item;
+            return appProduct;
+        });
         try {
             const header = await addApplication({ wrapper: params });
             this.appId = header.Id;
             if (this.ornamental && ornamentalGallons !== undefined) {
                 await updateRecord({fields: {Id: header.Id, Finished_Spray_Gallons__c: Number(ornamentalGallons)}});
             }
-            const lines = products.map(line => ({ ...line, Application__c: header.Id }));
+            //save products. 
+            const lines = productsToSave.map(line => ({ ...line, Application__c: header.Id }));
             await addProducts({ products: JSON.stringify(lines) });
             if (this.interval !== 'once') {
                 await multiInsert({ appId: header.Id, occurance: this.numbApps, daysBetween: this.interval });

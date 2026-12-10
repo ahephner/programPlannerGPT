@@ -78,21 +78,25 @@ const programBuilderSearchString = (term, stock, wh) => {
         'Product_Code__c',
 
         // Active ingredient information
+        'Product__r.Chem_Load__r.Id',
         'Product__r.Chem_Load__r.Chemical_Name__c',
         'Product__r.Chem_Load__r.Load__c',
         'Product__r.Chem_Load__r.Chemical__c',
         'Product__r.Chem_Load__r.AI_Per_LB__c',
-
+        
+        'Product__r.Chem_Load_2__r.Id',
         'Product__r.Chem_Load_2__r.Chemical_Name__c',
         'Product__r.Chem_Load_2__r.Load__c',
         'Product__r.Chem_Load_2__r.Chemical__c',
         'Product__r.Chem_Load_2__r.AI_Per_LB__c',
 
+        'Product__r.Chem_Load_3__r.Id',
         'Product__r.Chem_Load_3__r.Chemical_Name__c',
         'Product__r.Chem_Load_3__r.Load__c',
         'Product__r.Chem_Load_3__r.Chemical__c',
         'Product__r.Chem_Load_3__r.AI_Per_LB__c',
 
+        'Product__r.Chem_Load_4__r.Id',
         'Product__r.Chem_Load_4__r.Chemical_Name__c',
         'Product__r.Chem_Load_4__r.Load__c',
         'Product__r.Chem_Load_4__r.Chemical__c',
