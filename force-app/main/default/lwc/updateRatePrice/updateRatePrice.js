@@ -33,33 +33,48 @@ export default class UpdateRatePrice extends LightningElement {
     getChemicalLoads(product) {
         if (!product) return undefined;
         return ['Chem_Load__r', 'Chem_Load_2__r', 'Chem_Load_3__r', 'Chem_Load_4__r']
-            .map(key => product[key])
+            .map(key => product[key] ?? (product[key.replace('__r', '__c')] ? { Id: product[key.replace('__r', '__c')] } : null))
             .filter(chem => chem != null)
             .map((chem, index) => ({
                 chemLoadId: chem.Id ?? chem.Chemical__c ?? `chem-${index}`,
                 chemicalId: chem.Chemical__c,
                 chemicalName: chem.Chemical_Name__c,
                 load: chem.Load__c,
-                aiPerLB: chem.AI_Per_LB__c
+                aiPerLB: chem.AI_Per_LB__c,
+                measurementBasis: chem.Measurement_Basis__c || 'AI',
+                acidEquivalent: chem.Acid_Equivalent__c ?? null,
+                aePerLB: chem.AE_Per_LB__c ?? null,
+                aePerGallon: chem.AE_Per_Gallon__c ?? null
             }));
     }
     savedChemicalRates(line) {
+        const validAmount = value => value != null && value !== '' &&
+            Number.isFinite(Number(value)) && Number(value) >= 0;
         return [
-            ['A_I_Chemical__c', 'A_I_Name__c', 'A_I_lbs_acre__c'],
-            ['Second_A_I_Chemical__c', 'Second_A_I__c', 'Second_A_I_lbs_acre__c'],
-            ['Third_A_I_Chemical__c', 'Third_A_I__c', 'Third_A_I_lbs_acre__c'],
-            ['Fourth_A_I_Chemical__c', 'Fourth_A_I__c', 'Fourth_A_I_lbs_acre__c']
-        ].map(([id, name, rate], index) => {
-            const amount = line[rate];
-            const valid = amount != null && amount !== '' && Number.isFinite(Number(amount));
+            ['A_I_Chemical__c', 'A_I_Name__c', 'A_I_lbs_acre__c', 'A_E_lbs_acre__c', 'Measurement_Basis__c'],
+            ['Second_A_I_Chemical__c', 'Second_A_I__c', 'Second_A_I_lbs_acre__c', 'Second_A_E_lbs_acre__c', 'Second_Measurement_Basis__c'],
+            ['Third_A_I_Chemical__c', 'Third_A_I__c', 'Third_A_I_lbs_acre__c', 'Third_A_E_lbs_acre__c', 'Third_Measurement_Basis__c'],
+            ['Fourth_A_I_Chemical__c', 'Fourth_A_I__c', 'Fourth_A_I_lbs_acre__c', 'Fourth_A_E_lbs_acre__c', 'Fourth_Measurement_Basis__c']
+        ].map(([id, name, ai, ae, basis], index) => {
+            const aiValid = validAmount(line[ai]);
+            const aeValid = validAmount(line[ae]);
+            const measurementBasis = line[basis] || 'AI';
+            const reportingCalculationValid = measurementBasis === 'AE' ? aeValid : measurementBasis === 'AI' && aiValid;
             return {
                 chemLoadId: `saved-${index}`,
                 chemicalId: line[id],
                 chemicalName: line[name],
-                aiPerAcre: valid ? Number(amount) : null,
-                aiPerM: valid ? Number(amount) / 43.56 : null,
-                calculationValid: valid,
-                calculationError: valid ? null : 'Saved A.I. rate unavailable'
+                measurementBasis,
+                aiPerAcre: aiValid ? Number(line[ai]) : null,
+                aiPerM: aiValid ? Number(line[ai]) / 43.56 : null,
+                calculationValid: aiValid,
+                calculationError: aiValid ? null : 'Saved A.I. rate unavailable',
+                aePerAcre: aeValid ? Number(line[ae]) : null,
+                aePerM: aeValid ? Number(line[ae]) / 43.56 : null,
+                aeCalculationValid: aeValid,
+                aeCalculationError: !aeValid && measurementBasis === 'AE' ? 'Saved A.E. rate unavailable' : null,
+                reportingCalculationValid,
+                reportingPerAcre: reportingCalculationValid ? Number(line[measurementBasis === 'AE' ? ae : ai]) : null
             };
         }).filter(chem => chem.chemicalId || chem.chemicalName);
     }
@@ -85,6 +100,7 @@ export default class UpdateRatePrice extends LightningElement {
         }
         const calculated = calculateChemicalRates(line, { sprayVol: line.Spray_Vol_M__c });
         line.chemicalRateDisplay = calculated;
+        line.chemicalRatesRecalculated = true;
         Object.assign(line, mapChemicalFields(calculated));
         this.calculationErrors.delete(`unit:${line.Product2Id}`);
     }
@@ -95,7 +111,7 @@ export default class UpdateRatePrice extends LightningElement {
     }
     productsForSave() {
         return this.prodlist.map(line => {
-            const { chemicalLoads, chemLoad, chemicalRateDisplay, rowChemicalLoads, ...record } = line;
+            const { chemicalLoads, chemLoad, chemicalRateDisplay, rowChemicalLoads, chemicalRatesRecalculated, ...record } = line;
             // The queried Product__r now contains extra nested relationship objects.
             // Preserve the existing relationship payload, but remove chemical-only data.
             if (record.Product__r) {
@@ -217,6 +233,14 @@ export default class UpdateRatePrice extends LightningElement {
         this.flushCalculation();
         if (this.invalidNumericKeys.size) throw new Error('Complete the numeric fields you are editing before saving. A cleared field is not treated as zero.');
         if (this.calculationErrors.size) throw this.calculationErrors.values().next().value;
+        // Do not block untouched historical snapshots or require AE for AI-only products.
+        for (const line of this.prodlist || []) {
+            if (!line.chemicalRatesRecalculated) continue;
+            const invalid = (line.chemicalRateDisplay || []).find(chem =>
+                (chem.measurementBasis === 'AE' && !chem.aeCalculationValid) ||
+                (chem.measurementBasis !== 'AI' && chem.measurementBasis !== 'AE'));
+            if (invalid) throw new Error(`Complete the chemical calculation for ${line.Product_Name__c} — ${invalid.chemicalName}: ${invalid.aeCalculationError || 'Invalid measurement basis'}`);
+        }
     }
     disconnectedCallback() {
         if (this.resizeListening) window.removeEventListener('resize', this.fitProductScroll);
@@ -1159,7 +1183,8 @@ get radioOpts(){
                 measurement: this.sprayMeasure, volume: this.spraySize
             };
             await updateApplication({ wrapper: params, id: this.appId, newNote: this.wasNewNote });
-            await updateProducts({ products: this.productsForSave() });
+            const productResult = await updateProducts({ products: this.productsForSave() });
+            if (productResult !== 'success') throw new Error(productResult || 'Product update failed.');
             if (this.prodlist.length && this.productIds.length) {
                 const scope = {
                     prodIds: this.productIds, appDate: this.appDate,

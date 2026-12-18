@@ -295,16 +295,23 @@
         <template lwc:if={sp.chemicalRateDisplay}>
             <template lwc:if={sp.chemicalRateDisplay.length}>
                 <details class="chemical-rates">
-                    <summary>Active ingredient (treated area)</summary>
+                    <summary>Chemical loads (treated area)</summary>
                     <template for:each={sp.chemicalRateDisplay} for:item="chem">
                         <div key={chem.chemLoadId} class="slds-m-top_x-small">
-                            <strong>{chem.chemicalName}</strong>
+                            <strong>{chem.chemicalName}</strong> <span class="slds-text-color_weak">(Reporting: {chem.measurementBasis})</span>
                             <template lwc:if={chem.calculationValid}>
                                 <div>lb A.I. / 1,000 sq ft: <lightning-formatted-number value={chem.aiPerM} maximum-fraction-digits="6"></lightning-formatted-number></div>
                                 <div>lb A.I. / acre: <lightning-formatted-number value={chem.aiPerAcre} maximum-fraction-digits="6"></lightning-formatted-number></div>
                             </template>
                             <template lwc:else>
                                 <div class="slds-text-color_error">{chem.calculationError}</div>
+                            </template>
+                            <template lwc:if={chem.aeCalculationValid}>
+                                <div>lb A.E. / 1,000 sq ft: <lightning-formatted-number value={chem.aePerM} maximum-fraction-digits="6"></lightning-formatted-number></div>
+                                <div>lb A.E. / acre: <lightning-formatted-number value={chem.aePerAcre} maximum-fraction-digits="6"></lightning-formatted-number></div>
+                            </template>
+                            <template lwc:elseif={chem.aeCalculationError}>
+                                <div class="slds-text-color_error">{chem.aeCalculationError}</div>
                             </template>
                         </div>
                     </template>

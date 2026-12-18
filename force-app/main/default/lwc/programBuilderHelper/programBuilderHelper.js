@@ -412,12 +412,17 @@ const calculateChemicalRates = (product, options = {}) => {
   const galWeight = numeric(options.galWeight ?? product.galLb ?? product.galWeight);
   const sprayVol = numeric(options.sprayVol);
   let productLbPerM = null;
+  let productGalPerM = null;
   let reason = null;
 
   // OZ is weight for dry products and fluid ounces for liquids.
   const ouncesToLb = oz => {
     if (type === 'dry') return oz / 16;
-    if (type === 'liquid' && galWeight > 0) return oz * galWeight / 128;
+    if (type === 'liquid') {
+      // Volume-based AE does not require a formulation density.
+      productGalPerM = oz / 128;
+      if (galWeight > 0) return oz * galWeight / 128;
+    }
     return null;
   };
 
@@ -463,39 +468,135 @@ const calculateChemicalRates = (product, options = {}) => {
     const aiPerM = valid ? productLbPerM * aiPerLB : null;
     const aiPerAcre = valid ? aiPerM * 43.56 : null;
     const calculationValid = valid && Number.isFinite(aiPerM) && Number.isFinite(aiPerAcre);
+    const aiError = calculationValid ? null : (reason ||
+      (!chem?.chemicalId ? 'Missing chemical ID' : 'Missing or invalid aiPerLB or calculated amount'));
+
+    // Preserve AI independently; never write acid weight into AI fields.
+    const measurementBasis = String(chem?.measurementBasis ?? '').trim().toUpperCase() || 'AI';
+    const hasValue = value => value != null && String(value).trim() !== '';
+    const aeRequested = measurementBasis === 'AE' ||
+      hasValue(chem?.aePerLB) || hasValue(chem?.aePerGallon) || hasValue(chem?.acidEquivalent);
+    const aePerLB = numeric(chem?.aePerLB);
+    const aePerGallon = numeric(chem?.aePerGallon);
+    let aePerM = null;
+    let aeCalculationError = null;
+    let aeCalculationMethod = null;
+
+    if (aeRequested) {
+      if (!chem?.chemicalId) {
+        aeCalculationError = 'Missing chemical ID';
+      } else if (type === 'liquid' && productGalPerM !== null && hasValue(chem?.aePerGallon)) {
+        // Prefer label-declared pounds per gallon for volume-based rates.
+        if (aePerGallon > 0) {
+          aePerM = productGalPerM * aePerGallon;
+          aeCalculationMethod = 'AE_PER_GALLON';
+        } else aeCalculationError = 'Missing or invalid AE per gallon';
+      } else if (productLbPerM !== null && aePerLB > 0 && aePerLB <= 1) {
+        // Dry products, mass-based rates, or liquids without declared AE/gal.
+        aePerM = productLbPerM * aePerLB;
+        aeCalculationMethod = 'AE_PER_LB';
+      } else if (type === 'liquid' && productLbPerM !== null && galWeight > 0 && aePerGallon > 0) {
+        aePerM = productLbPerM / galWeight * aePerGallon;
+        aeCalculationMethod = 'AE_PER_GALLON';
+      } else {
+        aeCalculationError = reason || 'Missing or invalid acid equivalent concentration';
+      }
+    }
+
+    const aePerAcre = aePerM === null ? null : aePerM * 43.56;
+    const aeCalculationValid = aePerM !== null &&
+      Number.isFinite(aePerM) && Number.isFinite(aePerAcre);
+    if (aeRequested && !aeCalculationValid && !aeCalculationError) {
+      aeCalculationError = 'Invalid calculated acid equivalent amount';
+    }
+    const reportingCalculationValid = measurementBasis === 'AE' ? aeCalculationValid :
+      measurementBasis === 'AI' && calculationValid;
+
     return {
       ...chem,
+      measurementBasis,
       aiPerM: calculationValid ? aiPerM : null,
       aiPerAcre: calculationValid ? aiPerAcre : null,
-      calculationValid,
-      calculationError: calculationValid ? null : (reason ||
-        (!chem?.chemicalId ? 'Missing chemical ID' : 'Missing or invalid aiPerLB or calculated amount'))
+      calculationValid, // Existing AI-only validity contract, preserved.
+      calculationError: aiError,
+      aePerM: aeCalculationValid ? aePerM : null,
+      aePerAcre: aeCalculationValid ? aePerAcre : null,
+      aeCalculationValid,
+      aeCalculationError,
+      aeCalculationMethod: aeCalculationValid ? aeCalculationMethod : null,
+      reportingCalculationValid,
+      reportingPerAcre: reportingCalculationValid ?
+        (measurementBasis === 'AE' ? aePerAcre : aiPerAcre) : null
     };
   });
 };
 
 // Flatten the calculated chemical array into App_Product__c snapshot fields.
 // Empty slots are cleared explicitly; an invalid calculation is not a zero rate.
+// Flatten the calculated chemical array into App_Product__c snapshot fields.
+// Empty slots are cleared explicitly; an invalid calculation is not a zero rate.
 const mapChemicalFields = (chemicalLoads = []) => {
-  const fieldMap = [
-    ['A_I_Chemical__c', 'A_I_Name__c', 'A_I_lbs_acre__c'],
-    ['Second_A_I_Chemical__c', 'Second_A_I__c', 'Second_A_I_lbs_acre__c'],
-    ['Third_A_I_Chemical__c', 'Third_A_I__c', 'Third_A_I_lbs_acre__c'],
-    ['Fourth_A_I_Chemical__c', 'Fourth_A_I__c', 'Fourth_A_I_lbs_acre__c']
-  ];
+    const fieldMap = [
+        [
+            'A_I_Chemical__c',
+            'A_I_Name__c',
+            'A_I_lbs_acre__c',
+            'A_E_lbs_acre__c',
+            'Measurement_Basis__c'
+        ],
+        [
+            'Second_A_I_Chemical__c',
+            'Second_A_I__c',
+            'Second_A_I_lbs_acre__c',
+            'Second_A_E_lbs_acre__c',
+            'Second_Measurement_Basis__c'
+        ],
+        [
+            'Third_A_I_Chemical__c',
+            'Third_A_I__c',
+            'Third_A_I_lbs_acre__c',
+            'Third_A_E_lbs_acre__c',
+            'Third_Measurement_Basis__c'
+        ],
+        [
+            'Fourth_A_I_Chemical__c',
+            'Fourth_A_I__c',
+            'Fourth_A_I_lbs_acre__c',
+            'Fourth_A_E_lbs_acre__c',
+            'Fourth_Measurement_Basis__c'
+        ]
+    ];
 
-  return Object.fromEntries(
-    fieldMap.flatMap(([idField, nameField, rateField], index) => {
-      const chem = chemicalLoads?.[index];
-      return [
-        [idField, chem?.chemicalId ?? null],
-        [nameField, chem?.chemicalName ?? null],
-        [rateField, chem?.calculationValid === true &&
-          Number.isFinite(chem.aiPerAcre) && chem.aiPerAcre >= 0
-          ? chem.aiPerAcre : null]
-      ];
-    })
-  );
+    return Object.fromEntries(
+        fieldMap.flatMap(
+            ([idField, nameField, aiField, aeField, basisField], index) => {
+
+                const chem = chemicalLoads?.[index];
+
+                const basis = chem?.measurementBasis || 'AI';
+
+                return [
+                    [idField, chem?.chemicalId ?? null],
+
+                    [nameField, chem?.chemicalName ?? null],
+
+                    [aiField, chem?.calculationValid === true &&
+                        Number.isFinite(chem.aiPerAcre) &&
+                        chem.aiPerAcre >= 0
+                        ? chem.aiPerAcre : null],
+
+                    [aeField, chem?.aeCalculationValid === true &&
+                        Number.isFinite(chem.aePerAcre) &&
+                        chem.aePerAcre >= 0
+                        ? chem.aePerAcre : null],
+
+                    [basisField, chem?.chemicalId &&
+                        (basis === 'AI' || basis === 'AE')
+                        ? basis : null]
+                ];
+            }
+        )
+    );
 };
 
 export{hold,

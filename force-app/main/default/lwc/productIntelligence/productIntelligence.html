@@ -36,7 +36,7 @@
                         </div>
                         <span class="scope-pill">{applicationCount} product lines</span>
                     </div>
-                    <p class="section-description">Starting values are averages (unit area and spray volume come from the first line). Updating all copies the rate, unit area and pricing to every listed line.</p>
+                    <p class="section-description">Starting values are averages (unit area and spray volume come from the first line). Update all applies only the fields you change to every listed line.</p>
                     <div class="bulk-fields">
                         <lightning-input type="number" step="0.001" label="Rate" name="place"
                             value={headRate} onchange={allRate}></lightning-input>
@@ -81,7 +81,7 @@
                             <lightning-button variant="destructive-text" label="Fix floor" onclick={fixFloor}></lightning-button>
                             <lightning-button variant="brand" label="Update all now" disabled={allAboveFloorPrice}
                                 onclick={handleUpdateAll}></lightning-button>
-                            <p class="action-note">Update all saves immediately.</p>
+                            <p class="action-note">Update all saves immediately. Fix floor stages prices for individual save.</p>
                         </div>
                     </div>
                 </section>
@@ -162,15 +162,20 @@
                                 <template lwc:if={sp.chemicalRateDisplay}>
                                     <template lwc:if={sp.chemicalRateDisplay.length}>
                                         <details class="chemical-rates">
-                                            <summary>Active ingredient (treated area)</summary>
+                                            <summary>A.I. / A.E. (treated area)</summary>
                                             <template for:each={sp.chemicalRateDisplay} for:item="chem">
                                                 <div class="chemical-line" key={chem.chemLoadId}>
-                                                    <strong>{chem.chemicalName}</strong>
+                                                    <strong>{chem.chemicalName} ({chem.measurementBasis})</strong>
                                                     <template lwc:if={chem.calculationValid}>
                                                         <span><lightning-formatted-number value={chem.aiPerM} maximum-fraction-digits="6"></lightning-formatted-number> lb A.I. / M</span>
                                                         <span><lightning-formatted-number value={chem.aiPerAcre} maximum-fraction-digits="6"></lightning-formatted-number> lb A.I. / acre</span>
                                                     </template>
                                                     <template lwc:else><span class="slds-text-color_error">{chem.calculationError}</span></template>
+                                                    <template lwc:if={chem.aeCalculationValid}>
+                                                        <span><lightning-formatted-number value={chem.aePerM} maximum-fraction-digits="6"></lightning-formatted-number> lb A.E. / M</span>
+                                                        <span><lightning-formatted-number value={chem.aePerAcre} maximum-fraction-digits="6"></lightning-formatted-number> lb A.E. / acre</span>
+                                                    </template>
+                                                    <template lwc:elseif={chem.aeCalculationError}><span class="slds-text-color_error">{chem.aeCalculationError}</span></template>
                                                 </div>
                                             </template>
                                         </details>

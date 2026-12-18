@@ -41,6 +41,7 @@ export default class ProductIntelligence extends LightningElement {
     pendingEdits = new Map();
     invalidRateInputs = new Set();
     saving = false;
+    bulkChanges = new Set();
 
     // Keep each edit independent so a quick price change cannot cancel a rate edit.
     queueEdit(key, callback, delay) {
@@ -65,28 +66,51 @@ export default class ProductIntelligence extends LightningElement {
         this.invalidRateInputs.clear();
     }
     getChemicalLoads(product) {
+        if (!product) return undefined;
         return ['Chem_Load__r', 'Chem_Load_2__r', 'Chem_Load_3__r', 'Chem_Load_4__r']
-            .map(key => product?.[key] ?? (product?.[key.replace('__r', '__c')] ? { Id: product[key.replace('__r', '__c')] } : null)).filter(Boolean).map((chem, index) => ({
-                chemLoadId: chem.Id ?? `load-${index}`,
+            .map(key => product[key] ?? (product[key.replace('__r', '__c')] ? { Id: product[key.replace('__r', '__c')] } : null))
+            .filter(chem => chem != null)
+            .map((chem, index) => ({
+                chemLoadId: chem.Id ?? chem.Chemical__c ?? `chem-${index}`,
                 chemicalId: chem.Chemical__c,
                 chemicalName: chem.Chemical_Name__c,
                 load: chem.Load__c,
-                aiPerLB: chem.AI_Per_LB__c
+                aiPerLB: chem.AI_Per_LB__c,
+                measurementBasis: chem.Measurement_Basis__c || 'AI',
+                acidEquivalent: chem.Acid_Equivalent__c ?? null,
+                aePerLB: chem.AE_Per_LB__c ?? null,
+                aePerGallon: chem.AE_Per_Gallon__c ?? null
             }));
     }
     savedChemicalRates(line) {
-        const fields = [
-            ['A_I_Chemical__c', 'A_I_Name__c', 'A_I_lbs_acre__c'],
-            ['Second_A_I_Chemical__c', 'Second_A_I__c', 'Second_A_I_lbs_acre__c'],
-            ['Third_A_I_Chemical__c', 'Third_A_I__c', 'Third_A_I_lbs_acre__c'],
-            ['Fourth_A_I_Chemical__c', 'Fourth_A_I__c', 'Fourth_A_I_lbs_acre__c']
-        ];
-        return fields.map(([id, name, rate], i) => {
-            const value = line[rate];
-            const valid = value != null && value !== '' && Number.isFinite(Number(value));
-            return { chemLoadId: `saved-${i}`, chemicalId: line[id], chemicalName: line[name],
-                aiPerAcre: valid ? Number(value) : null, aiPerM: valid ? Number(value) / 43.56 : null,
-                calculationValid: valid, calculationError: valid ? null : 'Saved A.I. rate unavailable' };
+        const validAmount = value => value != null && value !== '' &&
+            Number.isFinite(Number(value)) && Number(value) >= 0;
+        return [
+            ['A_I_Chemical__c', 'A_I_Name__c', 'A_I_lbs_acre__c', 'A_E_lbs_acre__c', 'Measurement_Basis__c'],
+            ['Second_A_I_Chemical__c', 'Second_A_I__c', 'Second_A_I_lbs_acre__c', 'Second_A_E_lbs_acre__c', 'Second_Measurement_Basis__c'],
+            ['Third_A_I_Chemical__c', 'Third_A_I__c', 'Third_A_I_lbs_acre__c', 'Third_A_E_lbs_acre__c', 'Third_Measurement_Basis__c'],
+            ['Fourth_A_I_Chemical__c', 'Fourth_A_I__c', 'Fourth_A_I_lbs_acre__c', 'Fourth_A_E_lbs_acre__c', 'Fourth_Measurement_Basis__c']
+        ].map(([id, name, ai, ae, basis], index) => {
+            const aiValid = validAmount(line[ai]);
+            const aeValid = validAmount(line[ae]);
+            const measurementBasis = line[basis] || 'AI';
+            const reportingCalculationValid = measurementBasis === 'AE' ? aeValid : measurementBasis === 'AI' && aiValid;
+            return {
+                chemLoadId: `saved-${index}`,
+                chemicalId: line[id],
+                chemicalName: line[name],
+                measurementBasis,
+                aiPerAcre: aiValid ? Number(line[ai]) : null,
+                aiPerM: aiValid ? Number(line[ai]) / 43.56 : null,
+                calculationValid: aiValid,
+                calculationError: aiValid ? null : 'Saved A.I. rate unavailable',
+                aePerAcre: aeValid ? Number(line[ae]) : null,
+                aePerM: aeValid ? Number(line[ae]) / 43.56 : null,
+                aeCalculationValid: aeValid,
+                aeCalculationError: !aeValid && measurementBasis === 'AE' ? 'Saved A.E. rate unavailable' : null,
+                reportingCalculationValid,
+                reportingPerAcre: reportingCalculationValid ? Number(line[measurementBasis === 'AE' ? ae : ai]) : null
+            };
         }).filter(chem => chem.chemicalId || chem.chemicalName);
     }
     rowArea(line) { return Number(line.Application__r?.Area__r?.Area_Sq_Feet__c ?? this.areaSizeM); }
@@ -95,18 +119,18 @@ export default class ProductIntelligence extends LightningElement {
             line.Unit_Area__c, line.Unit_Area__c === '100 Gal' ? Number(line.Spray_Vol_M__c) : null]);
     }
     initializeChemicalRates(line) {
-        line.chemicalLoads = this.getChemicalLoads(line.Product__r);
+        line.chemicalLoads = this.getChemicalLoads(line.Product__r) ?? [];
         line.chemicalRateBasis = this.rateBasis(line);
         const saved = this.savedChemicalRates(line);
         line.chemicalRateDisplay = saved.length ? saved : this.calculateLineChemicals(line);
         line.chemicalOriginalDisplay = line.chemicalRateDisplay;
-        line.chemicalOriginalFields = Object.fromEntries(Object.keys(mapChemicalFields([])).map(key => [key, line[key]]));
+        line.chemicalOriginalFields = Object.fromEntries(Object.keys(mapChemicalFields([])).map(key => [key, line[key] ?? null]));
         return line;
     }
     calculateLineChemicals(line) {
         if (!line.chemicalLoads?.length && this.savedChemicalRates(line).length) {
             return [{ chemLoadId: 'missing', chemicalName: 'Active ingredient', calculationValid: false,
-                calculationError: 'Current formulation is unavailable' }];
+                calculationError: 'Current formulation is unavailable', reportingCalculationValid: false }];
         }
         return calculateChemicalRates(line, {
             sprayVol: line.Spray_Vol_M__c,
@@ -114,26 +138,35 @@ export default class ProductIntelligence extends LightningElement {
             galWeight: line.galLb
         });
     }
+    invalidChemical(chem) {
+        return !chem.chemicalId || !chem.chemicalName ||
+            chem.calculationValid !== true || chem.reportingCalculationValid !== true ||
+            (chem.measurementBasis === 'AE' && chem.aeCalculationValid !== true) ||
+            (chem.aeCalculationError != null && chem.aeCalculationValid !== true);
+    }
     refreshChemicalRates(line) {
         // Preserve snapshots unless application-rate inputs actually changed.
-        if (this.rateBasis(line) === line.chemicalRateBasis) {
+        if (!line.chemicalRefreshRequested && this.rateBasis(line) === line.chemicalRateBasis) {
             line.chemicalRateDisplay = line.chemicalOriginalDisplay;
             Object.assign(line, line.chemicalOriginalFields);
             return;
         }
         const calculated = this.calculateLineChemicals(line);
         line.chemicalRateDisplay = calculated;
-        if (calculated.some(chem => !chem.calculationValid || !chem.chemicalName)) return;
+        if (calculated.some(chem => this.invalidChemical(chem))) return;
         Object.assign(line, mapChemicalFields(calculated));
     }
     productForSave(line) {
         this.refreshChemicalRates(line);
-        if (this.rateBasis(line) !== line.chemicalRateBasis) {
-            if (line.chemicalRateDisplay.some(chem => !chem.calculationValid || !chem.chemicalName)) {
-                throw new Error('Complete the active ingredient calculation for ' + line.Product_Name__c + ' before saving.');
+        if (line.chemicalRefreshRequested || this.rateBasis(line) !== line.chemicalRateBasis) {
+            if (line.Unit_Area__c === '100 Gal' && !(Number(line.Spray_Vol_M__c) > 0)) {
+                throw new Error('Enter gallons per 1,000 for ' + line.Product_Name__c + ' before saving.');
+            }
+            if (line.chemicalRateDisplay.some(chem => this.invalidChemical(chem))) {
+                throw new Error('Complete the A.I./A.E. calculation for ' + line.Product_Name__c + ' before saving.');
             }
         }
-        const { chemicalLoads, chemLoad, rowChemicalLoads, chemicalRateDisplay, chemicalRateBasis, chemicalOriginalDisplay, chemicalOriginalFields, ...record } = line;
+        const { chemicalLoads, chemLoad, rowChemicalLoads, chemicalRateDisplay, chemicalRateBasis, chemicalOriginalDisplay, chemicalOriginalFields, chemicalRefreshRequested, ...record } = line;
         if (record.Product__r) {
             const { Chem_Load__r, Chem_Load_2__r, Chem_Load_3__r, Chem_Load_4__r, Chem_Load__c, Chem_Load_2__c, Chem_Load_3__c, Chem_Load_4__c, ...product } = record.Product__r;
             record.Product__r = product;
@@ -165,7 +198,8 @@ export default class ProductIntelligence extends LightningElement {
         for (const line of lines) {
             line.chemicalRateBasis = this.rateBasis(line);
             line.chemicalOriginalDisplay = line.chemicalRateDisplay;
-            line.chemicalOriginalFields = Object.fromEntries(Object.keys(mapChemicalFields([])).map(key => [key, line[key]]));
+            line.chemicalOriginalFields = Object.fromEntries(Object.keys(mapChemicalFields([])).map(key => [key, line[key] ?? null]));
+            line.chemicalRefreshRequested = false;
             line.flag = false;
         }
         this.displayProds = [...this.displayProds];
@@ -259,6 +293,9 @@ export default class ProductIntelligence extends LightningElement {
         return roundNum(data.reduce((num, sum)=> sum[field] +num,0),2)
     }
     setHeaders(data, allData){
+        this.bulkChanges.clear();
+        this.updateAll = false;
+        this.allAboveFloorPrice = false;
         this.headName= data.Product_Name__c;
         this.headRate= this.getUnitAverage(allData, "Rate2__c");
         this.headUOM= data.Unit_Area__c;
@@ -314,12 +351,14 @@ export default class ProductIntelligence extends LightningElement {
         }
     //track saves
     allRate(e){
-        this.headRate = e.detail.value; 
+        this.headRate = e.detail.value;
+        this.bulkChanges.add('rate'); 
         this.updateAll = true;
     }
     allUnitArea(e){
         const value = e.detail?.value ?? e.target.value;
         this.headUOM = value;
+        this.bulkChanges.add('unit');
         this.headLowVol = value === '100 Gal'? true: false; 
         this.headUnitStyle = value === '100 Gal' ? 'slds-col slds-size_2-of-12 lowVolume' : 'slds-col slds-size_2-of-12';
         this.updateAll = true;
@@ -327,6 +366,7 @@ export default class ProductIntelligence extends LightningElement {
 
     handleAllPrice(e){
         this.headUnitPrice = Number(e.detail.value);
+        this.bulkChanges.add('price');
         this.queueEdit('bulk-pricing',()=>{
             this.allAboveFloorPrice = this.headUnitPrice>=this.headFloor ? false:true; 
             this.headMargin = roundNum((1 - (this.headCost /this.headUnitPrice))*100, 2);
@@ -335,6 +375,7 @@ export default class ProductIntelligence extends LightningElement {
     }
     allMargin(e){
         this.headMargin = Number(e.detail.value);
+        this.bulkChanges.add('price');
         this.queueEdit('bulk-pricing',()=>{
             this.headUnitPrice = roundNum(this.headCost /(1- this.headMargin/100), 2)
             this.allAboveFloorPrice = this.headUnitPrice>=this.headFloor ? false:true; 
@@ -342,7 +383,9 @@ export default class ProductIntelligence extends LightningElement {
         this.updateAll = true; 
     }
     handleHeadLowVol(e){
-        this.headLowMix = Number(e.detail.value)
+        this.headLowMix = e.detail.value;
+        this.bulkChanges.add('spray');
+        this.updateAll = true;
 
     }
     handleSave(){
@@ -383,34 +426,57 @@ export default class ProductIntelligence extends LightningElement {
         this.saving = true;
         try {
             this.finishRateEdits();
-            if (this.headRate == null || this.headRate === '' || !Number.isFinite(Number(this.headRate)) || Number(this.headRate) < 0) throw new Error('Enter a valid bulk rate.');
-            if (this.headUOM === '100 Gal' && !(Number(this.headLowMix) > 0)) throw new Error('Enter gallons per 1,000 for the bulk update.');
+            if (!this.bulkChanges.size) throw new Error('Change a bulk field before updating all.');
+            if (this.displayProds.some(line => line.flag === true)) {
+                throw new Error('Save individual edits before applying a bulk update.');
+            }
+            const changes = this.bulkChanges;
+            if (changes.has('rate') && (this.headRate == null || this.headRate === '' || !Number.isFinite(Number(this.headRate)) || Number(this.headRate) < 0)) {
+                throw new Error('Enter a valid bulk rate.');
+            }
+            if (changes.has('price') && (!Number.isFinite(this.headUnitPrice) || this.headUnitPrice <= 0 || !Number.isFinite(this.headMargin))) {
+                throw new Error('Enter a valid bulk price and margin.');
+            }
             this.loaded = false;
             const staged = this.displayProds.map(original => {
-                const line = { ...original, Unit_Price__c: this.headUnitPrice, Margin__c: this.headMargin,
-                    Rate2__c: Number(this.headRate), Unit_Area__c: this.headUOM,
-                    isLowVol__c: this.headUOM === '100 Gal' };
+                const line = { ...original };
+                if (changes.has('price')) {
+                    line.Unit_Price__c = this.headUnitPrice;
+                    line.Margin__c = this.headMargin;
+                }
+                if (changes.has('rate')) line.Rate2__c = Number(this.headRate);
+                if (changes.has('unit')) line.Unit_Area__c = this.headUOM;
+                line.isLowVol__c = line.Unit_Area__c === '100 Gal';
+                if (line.isLowVol__c && (changes.has('spray') || (changes.has('unit') && original.Unit_Area__c !== '100 Gal'))) {
+                    line.Spray_Vol_M__c = Number(this.headLowMix);
+                }
+                if (line.isLowVol__c && !(Number(line.Spray_Vol_M__c) > 0)) {
+                    throw new Error('Enter gallons per 1,000 for ' + line.Product_Name__c + ' before saving.');
+                }
+                line.chemicalRefreshRequested = changes.has('rate') || changes.has('unit') || (line.isLowVol__c && changes.has('spray'));
+                const rateChanged = line.chemicalRefreshRequested || this.rateBasis(line) !== original.chemicalRateBasis;
                 const area = Number(line.Application__r?.Area__r?.Area_Sq_Feet__c ?? this.areaSizeM);
                 const percent = line.Apply_Percent__c ?? 100;
                 if (line.isLowVol__c) {
-                    line.Spray_Vol_M__c = Number(this.headLowMix);
                     const finished = lowVolume(line.Rate2__c, line.Product_Size__c, line.Spray_Vol_M__c, line.Unit_Price__c);
                     line.Cost_per_M__c = finished.singleThousand;
                     line.Cost_per_Acre__c = finished.singleAcre;
-                    line.Acres_Treated__c = finished.acresTreated;
-                    line.Units_Required__c = lvUnits(area, line.Spray_Vol_M__c, line.Product_Size__c, line.Rate2__c, percent);
+                    if (rateChanged) line.Acres_Treated__c = finished.acresTreated;
+                    if (rateChanged) line.Units_Required__c = lvUnits(area, line.Spray_Vol_M__c, line.Product_Size__c, line.Rate2__c, percent);
                 } else {
                     const costs = pricePerUnit(line.Unit_Price__c, line.Product_Size__c, line.Rate2__c, line.Unit_Area__c);
                     line.Cost_per_M__c = costs.perThousand;
                     line.Cost_per_Acre__c = costs.perAcre;
-                    line.Units_Required__c = unitsRequired(line.Unit_Area__c, line.Rate2__c, area, line.Product_Size__c, percent);
+                    if (rateChanged) line.Units_Required__c = unitsRequired(line.Unit_Area__c, line.Rate2__c, area, line.Product_Size__c, percent);
                 }
                 line.Total_Price__c = roundNum(line.Units_Required__c * line.Unit_Price__c, 2);
                 line.unitAreaStyles = line.isLowVol__c ? 'slds-col slds-size_2-of-12 lowVolume' : 'slds-col slds-size_2-of-12';
-                if (line.isFert) {
-                    const fert = line.Product__r.Product_Type__c === 'Dry' ? calcDryFert(line.Rate2__c, line) : calcLiqFert(line.Rate2__c, line);
-                    Object.assign(line, { N__c: fert.n, P__c: fert.p, K__c: fert.k });
-                } else Object.assign(line, { N__c: 0, P__c: 0, K__c: 0 });
+                if (rateChanged) {
+                    if (line.isFert) {
+                        const fert = line.Product__r.Product_Type__c === 'Dry' ? calcDryFert(line.Rate2__c, line) : calcLiqFert(line.Rate2__c, line);
+                        Object.assign(line, { N__c: fert.n, P__c: fert.p, K__c: fert.k });
+                    } else Object.assign(line, { N__c: 0, P__c: 0, K__c: 0 });
+                }
                 this.refreshChemicalRates(line);
                 return line;
             });
@@ -703,15 +769,35 @@ export default class ProductIntelligence extends LightningElement {
     }
 
     fixFloor(){
-        let floor = this.displayProds[0].Product__r.Floor_Price__c;
-        let margin = roundNum((1 - (this.displayProds[0].Product_Cost__c /this.displayProds[0].Product__r.Floor_Price__c))*100,2);
-        for(let i=0; i< this.displayProds.length; i++){
-            this.displayProds[i].Unit_Price__c = floor; 
-            this.displayProds[i].Margin__c = margin;
-            this.displayProds[i].goodPrice = true;
-            this.template.querySelector(`[data-margin="${this.displayProds[i].Id}"]`).style.color ="black";
-            this.template.querySelector(`[data-id="${this.displayProds[i].Id}"]`).style.color ="black";
+        if (this.saving || !this.displayProds.length) return;
+        this.flushEdits();
+        for (const line of this.displayProds) {
+            if (line.Product__r?.Agency_Pricing__c) continue;
+            const floor = Number(line.Product__r?.Floor_Price__c);
+            if (!(floor > 0)) continue;
+            line.Unit_Price__c = floor;
+            line.Margin__c = roundNum((1 - Number(line.Product_Cost__c) / floor) * 100, 2);
+            line.Total_Price__c = roundNum(line.Units_Required__c * floor, 2);
+            if (line.Unit_Area__c === '100 Gal') {
+                if (Number(line.Spray_Vol_M__c) > 0) {
+                    const costs = lowVolume(line.Rate2__c, line.Product_Size__c, line.Spray_Vol_M__c, floor);
+                    line.Cost_per_M__c = costs.singleThousand;
+                    line.Cost_per_Acre__c = costs.singleAcre;
+                }
+            } else {
+                const costs = pricePerUnit(floor, line.Product_Size__c, line.Rate2__c, line.Unit_Area__c);
+                line.Cost_per_M__c = costs.perThousand;
+                line.Cost_per_Acre__c = costs.perAcre;
+            }
+            line.goodPrice = true;
+            line.flag = true;
+            for (const selector of [`[data-margin="${line.Id}"]`, `[data-id="${line.Id}"]`]) {
+                const element = this.template.querySelector(selector);
+                if (element) element.style.color = 'black';
+            }
         }
-        this.aboveFloorPrice = false; 
+        this.aboveFloorPrice = this.displayProds.some(line => !line.Product__r?.Agency_Pricing__c &&
+            Number(line.Unit_Price__c) < Number(line.Product__r?.Floor_Price__c));
+        this.displayProds = [...this.displayProds];
     }
 }

@@ -113,8 +113,17 @@ public class appProduct {
                                         Product__r.Chem_Load__r.Chemical__c,Product__r.Chem_Load__r.AI_Per_LB__c,Product__r.Chem_Load_2__r.Id,Product__r.Chem_Load_2__r.Chemical_Name__c,
                                         Product__r.Chem_Load_2__r.Load__c,Product__r.Chem_Load_2__r.Chemical__c,Product__r.Chem_Load_2__r.AI_Per_LB__c,Product__r.Chem_Load_3__r.Id,
                                         Product__r.Chem_Load_3__r.Chemical_Name__c,Product__r.Chem_Load_3__r.Load__c,Product__r.Chem_Load_3__r.Chemical__c,Product__r.Chem_Load_3__r.AI_Per_LB__c,
-                                        Product__r.Chem_Load_4__r.Id,Product__r.Chem_Load_4__r.Chemical_Name__c,Product__r.Chem_Load_4__r.Load__c,Product__r.Chem_Load_4__r.Chemical__c,Product__r.Chem_Load_4__r.AI_Per_LB__c
-                                     from App_Product__c where Application__c =: app];
+                                        Product__r.Chem_Load_4__r.Id,Product__r.Chem_Load_4__r.Chemical_Name__c,Product__r.Chem_Load_4__r.Load__c,Product__r.Chem_Load_4__r.Chemical__c,
+                                        Product__r.Chem_Load_4__r.AI_Per_LB__c,
+                                        
+                                        Product__r.Chem_Load__r.Measurement_Basis__c,Product__r.Chem_Load__r.Acid_Equivalent__c,Product__r.Chem_Load__r.AE_Per_LB__c,Product__r.Chem_Load__r.AE_Per_Gallon__c,
+                                        Product__r.Chem_Load_2__r.Measurement_Basis__c, Product__r.Chem_Load_2__r.Acid_Equivalent__c,Product__r.Chem_Load_2__r.AE_Per_LB__c,Product__r.Chem_Load_2__r.AE_Per_Gallon__c,
+                                        Product__r.Chem_Load_3__r.Measurement_Basis__c,Product__r.Chem_Load_3__r.Acid_Equivalent__c,Product__r.Chem_Load_3__r.AE_Per_LB__c,Product__r.Chem_Load_3__r.AE_Per_Gallon__c,
+                                        Product__r.Chem_Load_4__r.Measurement_Basis__c,Product__r.Chem_Load_4__r.Acid_Equivalent__c,Product__r.Chem_Load_4__r.AE_Per_LB__c,Product__r.Chem_Load_4__r.AE_Per_Gallon__c,
+                                        A_E_lbs_acre__c,Second_A_E_lbs_acre__c,Third_A_E_lbs_acre__c,Fourth_A_E_lbs_acre__c,
+                                        Measurement_Basis__c,Second_Measurement_Basis__c,Third_Measurement_Basis__c, Fourth_Measurement_Basis__c
+                                        
+                                        from App_Product__c where Application__c =: app];
         
         return prods; 
     }

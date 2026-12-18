@@ -199,6 +199,12 @@ export default class AppSelectProd extends LightningElement {
             final = mergePricing(final, 'Product__c', pricing, 'Product2Id', 'Level_2_Margin__c');
             final = mergePricing(final, 'Product__c', pricing, 'Product2Id', 'Floor_Price__c');
             //console.log("FINAL: ", final)
+            final.forEach(item => {
+    console.log(
+        item.Product_Name__c,
+        JSON.stringify(getChemicalLoads(item.Product__r), null, 2)
+    );
+});
 
             this.prod = await final.map((item, index) => ({
                 rowLabel: 'Add',

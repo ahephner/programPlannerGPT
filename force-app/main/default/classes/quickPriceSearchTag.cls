@@ -103,19 +103,51 @@ public class quickPriceSearchTag {
                             Product__r.X1_Gallon_Weight__c,
                             Product__r.ERP_Name__c,
                             Product__r.Website_Label__c,
-
-                            // Active ingredient information
+                            
+                            // First active ingredient
+                            Product__r.Chem_Load__r.Id,
                             Product__r.Chem_Load__r.Chemical_Name__c,
+                            Product__r.Chem_Load__r.Chemical__c,
                             Product__r.Chem_Load__r.Load__c,
-
+                            Product__r.Chem_Load__r.AI_Per_LB__c,
+                            Product__r.Chem_Load__r.Measurement_Basis__c,
+                            Product__r.Chem_Load__r.Acid_Equivalent__c,
+                            Product__r.Chem_Load__r.AE_Per_LB__c,
+                            Product__r.Chem_Load__r.AE_Per_Gallon__c,
+                            
+                            // Second active ingredient
+                            Product__r.Chem_Load_2__r.Id,
                             Product__r.Chem_Load_2__r.Chemical_Name__c,
+                            Product__r.Chem_Load_2__r.Chemical__c,
                             Product__r.Chem_Load_2__r.Load__c,
-
+                            Product__r.Chem_Load_2__r.AI_Per_LB__c,
+                            Product__r.Chem_Load_2__r.Measurement_Basis__c,
+                            Product__r.Chem_Load_2__r.Acid_Equivalent__c,
+                            Product__r.Chem_Load_2__r.AE_Per_LB__c,
+                            Product__r.Chem_Load_2__r.AE_Per_Gallon__c,
+                            
+                            // Third active ingredient
+                            Product__r.Chem_Load_3__r.Id,
                             Product__r.Chem_Load_3__r.Chemical_Name__c,
+                            Product__r.Chem_Load_3__r.Chemical__c,
                             Product__r.Chem_Load_3__r.Load__c,
-
+                            Product__r.Chem_Load_3__r.AI_Per_LB__c,
+                            Product__r.Chem_Load_3__r.Measurement_Basis__c,
+                            Product__r.Chem_Load_3__r.Acid_Equivalent__c,
+                            Product__r.Chem_Load_3__r.AE_Per_LB__c,
+                            Product__r.Chem_Load_3__r.AE_Per_Gallon__c,
+                            
+                            // Fourth active ingredient
+                            Product__r.Chem_Load_4__r.Id,
                             Product__r.Chem_Load_4__r.Chemical_Name__c,
-                            Product__r.Chem_Load_4__r.Load__c
+                            Product__r.Chem_Load_4__r.Chemical__c,
+                            Product__r.Chem_Load_4__r.Load__c,
+                            Product__r.Chem_Load_4__r.AI_Per_LB__c,
+                            Product__r.Chem_Load_4__r.Measurement_Basis__c,
+                            Product__r.Chem_Load_4__r.Acid_Equivalent__c,
+                            Product__r.Chem_Load_4__r.AE_Per_LB__c,
+                            Product__r.Chem_Load_4__r.AE_Per_Gallon__c
+
 
                         FROM Tag__c
 

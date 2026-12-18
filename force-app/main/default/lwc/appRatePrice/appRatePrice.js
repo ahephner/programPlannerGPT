@@ -21,6 +21,11 @@ export default class AppRatePrice extends LightningElement {
             ...(this.invalidNumericKeys.has(`rate:${line.Id}`) ? { rate: '' } : {}),
             ...(this.invalidNumericKeys.has(`spray:${line.Id}`) ? { sprayVol: '' } : {})
         });
+        console.log(
+    'Calculated AI and AE:',
+    JSON.stringify(line.chemicalLoads, null, 2)
+);
+
         Object.assign(line, mapChemicalFields(line.chemicalLoads));
     }
 
