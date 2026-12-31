@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Average_Cost__c</fullName>
+    <description>Average Cost (Updated by GP) - Should be visible ONLY to admins and Purchasing Directors - Product Cost formula will take into account replacement cost .</description>
+    <inlineHelpText>Average Cost (Updated by GP)</inlineHelpText>
+    <label>Standard Cost</label>
+    <precision>11</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Currency</type>
+</CustomField>

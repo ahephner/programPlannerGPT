@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Chemical_Type__c</fullName>
+    <label>Chemical Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Fungicide</fullName>
+                <default>false</default>
+                <label>Fungicide</label>
+            </value>
+            <value>
+                <fullName>Insecticide</fullName>
+                <default>false</default>
+                <label>Insecticide</label>
+            </value>
+            <value>
+                <fullName>Herbicide</fullName>
+                <default>false</default>
+                <label>Herbicide</label>
+            </value>
+            <value>
+                <fullName>Growth Regulator</fullName>
+                <default>false</default>
+                <label>Growth Regulator</label>
+            </value>
+            <value>
+                <fullName>Algaecide</fullName>
+                <default>false</default>
+                <label>Algaecide</label>
+            </value>
+            <value>
+                <fullName>Wetting Agent</fullName>
+                <default>false</default>
+                <label>Wetting Agent</label>
+            </value>
+            <value>
+                <fullName>Dyes &amp; Colorants</fullName>
+                <default>false</default>
+                <label>Dyes &amp; Colorants</label>
+            </value>
+            <value>
+                <fullName>Spray Tank Additive</fullName>
+                <default>false</default>
+                <label>Spray Tank Additive</label>
+            </value>
+            <value>
+                <fullName>Animal Control</fullName>
+                <default>false</default>
+                <label>Animal Control</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

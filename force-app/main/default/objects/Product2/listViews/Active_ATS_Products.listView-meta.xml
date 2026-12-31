@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_ATS_Products</fullName>
+    <columns>Product_Status__c</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>ERP_Name__c</columns>
+    <columns>Web_Description_Rich_Text__c</columns>
+    <columns>PRODUCT2.DESCRIPTION</columns>
+    <columns>Primary_Category__c</columns>
+    <columns>Ship_Weight__c</columns>
+    <columns>Stock_Priority__c</columns>
+    <columns>Total_Product_Items__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Product_Status__c</field>
+        <operation>equals</operation>
+        <value>Stock,Exempt,Southern Stock,Northeast,MidWest</value>
+    </filters>
+    <filters>
+        <field>Product_Family__c</field>
+        <operation>contains</operation>
+    </filters>
+    <filters>
+        <field>PRODUCT2.CUSTOMER_PRODUCT_ID</field>
+        <operation>contains</operation>
+    </filters>
+    <filters>
+        <field>PRODUCT2.NAME</field>
+        <operation>contains</operation>
+    </filters>
+    <filters>
+        <field>PRODUCT2.ACTIVE</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>ERP_Name__c</field>
+        <operation>contains</operation>
+        <value>Sold</value>
+    </filters>
+    <label>Active Stock Products</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

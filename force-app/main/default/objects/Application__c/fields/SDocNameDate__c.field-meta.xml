@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SDocNameDate__c</fullName>
+    <description>Used for s-doc reports name of app and date in pretty format</description>
+    <externalId>false</externalId>
+    <formula>Name &amp; &apos; &apos; &amp; TEXT( MONTH( Date__c ) ) &amp; &quot;/&quot; &amp; TEXT( DAY( Date__c ) ) &amp; &quot;/&quot; &amp; TEXT( YEAR( Date__c ) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>SDocNameDate</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

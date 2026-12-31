@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mount_Type__c</fullName>
+    <label>Mount Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cone (1:10)</fullName>
+                <default>false</default>
+                <label>Cone (1:10)</label>
+            </value>
+            <value>
+                <fullName>Cone (1:4)</fullName>
+                <default>false</default>
+                <label>Cone (1:4)</label>
+            </value>
+            <value>
+                <fullName>Dimple</fullName>
+                <default>false</default>
+                <label>Dimple</label>
+            </value>
+            <value>
+                <fullName>Hook</fullName>
+                <default>false</default>
+                <label>Hook</label>
+            </value>
+            <value>
+                <fullName>Standard</fullName>
+                <default>false</default>
+                <label>Standard</label>
+            </value>
+            <value>
+                <fullName>Threaded</fullName>
+                <default>false</default>
+                <label>Threaded</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

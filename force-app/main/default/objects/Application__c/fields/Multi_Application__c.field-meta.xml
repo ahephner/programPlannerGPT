@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Multi_Application__c</fullName>
+    <description>Used for lwc multi-update. If parent or child app is true then this should be true as well. Will allow to update just this one vs all</description>
+    <formula>IF( Parent_Application__c = true ||  Child_Application__c = true, true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Multi Application</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

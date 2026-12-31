@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Current_Cost__c</fullName>
+    <description>Current Product Cost Imported from Salespad/GP (Current=Landed Cost from Last Receipt); Currently for reference only because it will be pulled in as the &quot;Line Item Cost&quot; by GP Salespad.  But it is not used anywhere for margins, sales analysis, etc.  Standard Cost is used for that.</description>
+    <inlineHelpText>MGMT EYES ONLY - Current Cost Imported from Salespad/GP (Current=Landed Cost from Last Receipt)</inlineHelpText>
+    <label>Current Cost</label>
+    <precision>11</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Currency</type>
+</CustomField>

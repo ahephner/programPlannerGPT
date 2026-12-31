@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Display_in_Sports_Field_Featured__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If checked, Product will display on webstore Featured Products for Sports Field Users.</description>
+    <inlineHelpText>If checked, Product will display on webstore Featured Products for Sports Field Users.</inlineHelpText>
+    <label>Display in Sports Field Featured</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturer__c</fullName>
+    <label>Manufacturer</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AAA</fullName>
+                <default>false</default>
+                <label>AAA</label>
+            </value>
+            <value>
+                <fullName>AgroChem</fullName>
+                <default>false</default>
+                <label>AgroChem</label>
+            </value>
+            <value>
+                <fullName>Albaugh</fullName>
+                <default>false</default>
+                <label>Albaugh</label>
+            </value>
+            <value>
+                <fullName>Alligare</fullName>
+                <default>false</default>
+                <label>Alligare</label>
+            </value>
+            <value>
+                <fullName>AMVAC</fullName>
+                <default>false</default>
+                <label>AMVAC</label>
+            </value>
+            <value>
+                <fullName>Andersons</fullName>
+                <default>false</default>
+                <label>Andersons</label>
+            </value>
+            <value>
+                <fullName>Aquatrols</fullName>
+                <default>false</default>
+                <label>Aquatrols</label>
+            </value>
+            <value>
+                <fullName>Arbor Jet</fullName>
+                <default>false</default>
+                <label>Arbor Jet</label>
+            </value>
+            <value>
+                <fullName>ArmorTech</fullName>
+                <default>false</default>
+                <label>ArmorTech</label>
+            </value>
+            <value>
+                <fullName>Axiom</fullName>
+                <default>false</default>
+                <label>Axiom</label>
+            </value>
+            <value>
+                <fullName>Barenbrug</fullName>
+                <default>false</default>
+                <label>Barenbrug</label>
+            </value>
+            <value>
+                <fullName>BASF</fullName>
+                <default>false</default>
+                <label>BASF</label>
+            </value>
+            <value>
+                <fullName>Bayer</fullName>
+                <default>false</default>
+                <label>Bayer</label>
+            </value>
+            <value>
+                <fullName>Belgard</fullName>
+                <default>false</default>
+                <label>Belgard</label>
+            </value>
+            <value>
+                <fullName>Birchmeier</fullName>
+                <default>false</default>
+                <label>Birchmeier</label>
+            </value>
+            <value>
+                <fullName>Brandt</fullName>
+                <default>false</default>
+                <label>Brandt</label>
+            </value>
+            <value>
+                <fullName>Brentwood</fullName>
+                <default>false</default>
+                <label>Brentwood</label>
+            </value>
+            <value>
+                <fullName>CCP</fullName>
+                <default>false</default>
+                <label>CCP</label>
+            </value>
+            <value>
+                <fullName>Chapin</fullName>
+                <default>false</default>
+                <label>Chapin</label>
+            </value>
+            <value>
+                <fullName>Container Mfg</fullName>
+                <default>false</default>
+                <label>Container Mfg</label>
+            </value>
+            <value>
+                <fullName>Corona Tools</fullName>
+                <default>false</default>
+                <label>Corona Tools</label>
+            </value>
+            <value>
+                <fullName>Corteva</fullName>
+                <default>false</default>
+                <label>Corteva</label>
+            </value>
+            <value>
+                <fullName>CoverSports</fullName>
+                <default>false</default>
+                <label>CoverSports</label>
+            </value>
+            <value>
+                <fullName>Curve-Rite</fullName>
+                <default>false</default>
+                <label>Curve-Rite</label>
+            </value>
+            <value>
+                <fullName>Doggett</fullName>
+                <default>false</default>
+                <label>Doggett</label>
+            </value>
+            <value>
+                <fullName>Drexel Chemical Co</fullName>
+                <default>false</default>
+                <label>Drexel Chemical Co</label>
+            </value>
+            <value>
+                <fullName>Dura Products</fullName>
+                <default>false</default>
+                <label>Dura Products</label>
+            </value>
+            <value>
+                <fullName>E.C. Grow</fullName>
+                <default>false</default>
+                <label>E.C. Grow</label>
+            </value>
+            <value>
+                <fullName>Earth Way</fullName>
+                <default>false</default>
+                <label>Earth Way</label>
+            </value>
+            <value>
+                <fullName>Envu</fullName>
+                <default>false</default>
+                <label>Envu</label>
+            </value>
+            <value>
+                <fullName>Erin</fullName>
+                <default>false</default>
+                <label>Erin</label>
+            </value>
+            <value>
+                <fullName>ET Ag</fullName>
+                <default>false</default>
+                <label>ET Ag</label>
+            </value>
+            <value>
+                <fullName>Evergreen</fullName>
+                <default>false</default>
+                <label>Evergreen</label>
+            </value>
+            <value>
+                <fullName>Ferti Fertilizer</fullName>
+                <default>false</default>
+                <label>Ferti Fertilizer</label>
+            </value>
+            <value>
+                <fullName>Flow Zone</fullName>
+                <default>false</default>
+                <label>Flow Zone</label>
+            </value>
+            <value>
+                <fullName>FMC</fullName>
+                <default>false</default>
+                <label>FMC</label>
+            </value>
+            <value>
+                <fullName>FoliarPak</fullName>
+                <default>false</default>
+                <label>FoliarPak</label>
+            </value>
+            <value>
+                <fullName>Foliar-Pak</fullName>
+                <default>false</default>
+                <label>Foliar-Pak</label>
+            </value>
+            <value>
+                <fullName>Garden Mark</fullName>
+                <default>false</default>
+                <label>Garden Mark</label>
+            </value>
+            <value>
+                <fullName>Gilmour</fullName>
+                <default>false</default>
+                <label>Gilmour</label>
+            </value>
+            <value>
+                <fullName>GNC</fullName>
+                <default>false</default>
+                <label>GNC</label>
+            </value>
+            <value>
+                <fullName>Golfco</fullName>
+                <default>false</default>
+                <label>Golfco</label>
+            </value>
+            <value>
+                <fullName>Greene County Fertilizer</fullName>
+                <default>false</default>
+                <label>Greene County Fertilizer</label>
+            </value>
+            <value>
+                <fullName>GreenLeaf</fullName>
+                <default>false</default>
+                <label>GreenLeaf</label>
+            </value>
+            <value>
+                <fullName>GuruScapes</fullName>
+                <default>false</default>
+                <label>GuruScapes</label>
+            </value>
+            <value>
+                <fullName>Hall Farms</fullName>
+                <default>false</default>
+                <label>Hall Farms</label>
+            </value>
+            <value>
+                <fullName>Hannay</fullName>
+                <default>false</default>
+                <label>Hannay</label>
+            </value>
+            <value>
+                <fullName>Healthy Grow</fullName>
+                <default>false</default>
+                <label>Healthy Grow</label>
+            </value>
+            <value>
+                <fullName>House</fullName>
+                <default>false</default>
+                <label>House</label>
+            </value>
+            <value>
+                <fullName>Indiana Field Supplies</fullName>
+                <default>false</default>
+                <label>Indiana Field Supplies</label>
+            </value>
+            <value>
+                <fullName>Jacto</fullName>
+                <default>false</default>
+                <label>Jacto</label>
+            </value>
+            <value>
+                <fullName>JRM</fullName>
+                <default>false</default>
+                <label>JRM</label>
+            </value>
+            <value>
+                <fullName>Keystone</fullName>
+                <default>false</default>
+                <label>Keystone</label>
+            </value>
+            <value>
+                <fullName>Kocheck</fullName>
+                <default>false</default>
+                <label>Kocheck</label>
+            </value>
+            <value>
+                <fullName>Kondek</fullName>
+                <default>false</default>
+                <label>Kondek</label>
+            </value>
+            <value>
+                <fullName>Krylon</fullName>
+                <default>false</default>
+                <label>Krylon</label>
+            </value>
+            <value>
+                <fullName>Lawn and Garden Products, Inc</fullName>
+                <default>false</default>
+                <label>Lawn and Garden Products, Inc</label>
+            </value>
+            <value>
+                <fullName>Lebanon</fullName>
+                <default>false</default>
+                <label>Lebanon</label>
+            </value>
+            <value>
+                <fullName>Linemark International</fullName>
+                <default>false</default>
+                <label>Linemark International</label>
+            </value>
+            <value>
+                <fullName>Matrix</fullName>
+                <default>false</default>
+                <label>Matrix</label>
+            </value>
+            <value>
+                <fullName>Midwest Rake</fullName>
+                <default>false</default>
+                <label>Midwest Rake</label>
+            </value>
+            <value>
+                <fullName>Morral Companies</fullName>
+                <default>false</default>
+                <label>Morral Companies</label>
+            </value>
+            <value>
+                <fullName>Nature Safe</fullName>
+                <default>false</default>
+                <label>Nature Safe</label>
+            </value>
+            <value>
+                <fullName>Nufarm</fullName>
+                <default>false</default>
+                <label>Nufarm</label>
+            </value>
+            <value>
+                <fullName>Oakley Fertilizer</fullName>
+                <default>false</default>
+                <label>Oakley Fertilizer</label>
+            </value>
+            <value>
+                <fullName>Oberfields</fullName>
+                <default>false</default>
+                <label>Oberfields</label>
+            </value>
+            <value>
+                <fullName>Ocean Organics</fullName>
+                <default>false</default>
+                <label>Ocean Organics</label>
+            </value>
+            <value>
+                <fullName>ORS</fullName>
+                <default>false</default>
+                <label>ORS</label>
+            </value>
+            <value>
+                <fullName>Par Aide</fullName>
+                <default>false</default>
+                <label>Par Aide</label>
+            </value>
+            <value>
+                <fullName>PBI-Gordon</fullName>
+                <default>false</default>
+                <label>PBI-Gordon</label>
+            </value>
+            <value>
+                <fullName>PEM</fullName>
+                <default>false</default>
+                <label>PEM</label>
+            </value>
+            <value>
+                <fullName>Precision Laboratories</fullName>
+                <default>false</default>
+                <label>Precision Laboratories</label>
+            </value>
+            <value>
+                <fullName>Profile Products</fullName>
+                <default>false</default>
+                <label>Profile Products</label>
+            </value>
+            <value>
+                <fullName>Prokoz</fullName>
+                <default>false</default>
+                <label>Prokoz</label>
+            </value>
+            <value>
+                <fullName>Pros Choice</fullName>
+                <default>false</default>
+                <label>Pros Choice</label>
+            </value>
+            <value>
+                <fullName>PS Ag</fullName>
+                <default>false</default>
+                <label>PS Ag</label>
+            </value>
+            <value>
+                <fullName>PureSeed</fullName>
+                <default>false</default>
+                <label>PureSeed</label>
+            </value>
+            <value>
+                <fullName>Pyramex</fullName>
+                <default>false</default>
+                <label>Pyramex</label>
+            </value>
+            <value>
+                <fullName>Quali-Pro</fullName>
+                <default>false</default>
+                <label>Quali-Pro</label>
+            </value>
+            <value>
+                <fullName>Quest Products</fullName>
+                <default>false</default>
+                <label>Quest Products</label>
+            </value>
+            <value>
+                <fullName>Rockwell Labs</fullName>
+                <default>false</default>
+                <label>Rockwell Labs</label>
+            </value>
+            <value>
+                <fullName>Rozell</fullName>
+                <default>false</default>
+                <label>Rozell</label>
+            </value>
+            <value>
+                <fullName>Scotts</fullName>
+                <default>false</default>
+                <label>Scotts</label>
+            </value>
+            <value>
+                <fullName>SDI</fullName>
+                <default>false</default>
+                <label>SDI</label>
+            </value>
+            <value>
+                <fullName>SePRO</fullName>
+                <default>false</default>
+                <label>SePRO</label>
+            </value>
+            <value>
+                <fullName>Seymour of Sycamore</fullName>
+                <default>false</default>
+                <label>Seymour of Sycamore</label>
+            </value>
+            <value>
+                <fullName>Sipcam</fullName>
+                <default>false</default>
+                <label>Sipcam</label>
+            </value>
+            <value>
+                <fullName>Spectrum Technologies</fullName>
+                <default>false</default>
+                <label>Spectrum Technologies</label>
+            </value>
+            <value>
+                <fullName>Spring Valley</fullName>
+                <default>false</default>
+                <label>Spring Valley</label>
+            </value>
+            <value>
+                <fullName>Spyker</fullName>
+                <default>false</default>
+                <label>Spyker</label>
+            </value>
+            <value>
+                <fullName>SRW Products</fullName>
+                <default>false</default>
+                <label>SRW Products</label>
+            </value>
+            <value>
+                <fullName>Standard Golf</fullName>
+                <default>false</default>
+                <label>Standard Golf</label>
+            </value>
+            <value>
+                <fullName>Steel Green</fullName>
+                <default>false</default>
+                <label>Steel Green</label>
+            </value>
+            <value>
+                <fullName>Techniseal</fullName>
+                <default>false</default>
+                <label>Techniseal</label>
+            </value>
+            <value>
+                <fullName>Techo</fullName>
+                <default>false</default>
+                <label>Techo</label>
+            </value>
+            <value>
+                <fullName>Tide Intl</fullName>
+                <default>false</default>
+                <label>Tide Intl</label>
+            </value>
+            <value>
+                <fullName>Trigon</fullName>
+                <default>false</default>
+                <label>Trigon</label>
+            </value>
+            <value>
+                <fullName>Turf Care Supply</fullName>
+                <default>false</default>
+                <label>Turf Care Supply</label>
+            </value>
+            <value>
+                <fullName>Turf Max</fullName>
+                <default>false</default>
+                <label>Turf Max</label>
+            </value>
+            <value>
+                <fullName>Underhill</fullName>
+                <default>false</default>
+                <label>Underhill</label>
+            </value>
+            <value>
+                <fullName>Unilock</fullName>
+                <default>false</default>
+                <label>Unilock</label>
+            </value>
+            <value>
+                <fullName>UPL</fullName>
+                <default>false</default>
+                <label>UPL</label>
+            </value>
+            <value>
+                <fullName>Westheffer</fullName>
+                <default>false</default>
+                <label>Westheffer</label>
+            </value>
+            <value>
+                <fullName>Wolverine Tools</fullName>
+                <default>false</default>
+                <label>Wolverine Tools</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

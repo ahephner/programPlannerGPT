@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>App_Prod_Total_Cost_Per_M__c</fullName>
+    <label>App Prod Total Cost Per M</label>
+    <summarizedField>App_Product__c.Cost_per_M__c</summarizedField>
+    <summaryForeignKey>App_Product__c.Application__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

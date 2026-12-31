@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>List_Margin_Calculated__c</fullName>
+    <description>The calculated margin using List Price and current Cost on the Product</description>
+    <formula>IF( UnitPrice &gt; 0,(1 - ( Product_Cost__c / UnitPrice )),0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Current Cost Margin is Calculated with LPP/List Price and Today’s Product Cost</inlineHelpText>
+    <label>CC Margin</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Boost__c</fullName>
+    <label>Score Boost</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Full Increase</fullName>
+                <default>false</default>
+                <label>Full Increase</label>
+            </value>
+            <value>
+                <fullName>1/2 Increase</fullName>
+                <default>false</default>
+                <label>1/2 Increase</label>
+            </value>
+            <value>
+                <fullName>1/2 Decrease</fullName>
+                <default>false</default>
+                <label>1/2 Decrease</label>
+            </value>
+            <value>
+                <fullName>Full Decrease</fullName>
+                <default>false</default>
+                <label>Full Decrease</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

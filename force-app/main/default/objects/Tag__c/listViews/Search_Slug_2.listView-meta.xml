@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Search_Slug_2</fullName>
+    <columns>NAME</columns>
+    <columns>Product__c</columns>
+    <columns>Product_Code__c</columns>
+    <columns>Search_Slug_2__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Search_Slug_2__c</field>
+        <operation>contains</operation>
+        <value>manual</value>
+    </filters>
+    <filters>
+        <field>Search_Slug_2__c</field>
+        <operation>notContain</operation>
+        <value>WHITE,WHEEL</value>
+    </filters>
+    <label>Search Slug 2</label>
+</ListView>

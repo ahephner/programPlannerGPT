@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Floor_Type__c</fullName>
+    <description>The floor type of the item from ERP/Salespad (Agency, Market Floor, ATS/Internal Floor) or Default if there is no Floor set in our ERP</description>
+    <inlineHelpText>The floor type of the item from ERP/Salespad (Agency, Market Floor, ATS/Internal Floor) or Default if there is no Floor set in our ERP</inlineHelpText>
+    <label>Floor Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agency</fullName>
+                <color>#FFFFFF</color>
+                <default>false</default>
+                <label>Agency</label>
+            </value>
+            <value>
+                <fullName>MRP</fullName>
+                <default>false</default>
+                <label>MRP</label>
+            </value>
+            <value>
+                <fullName>MSRP</fullName>
+                <default>false</default>
+                <label>MSRP</label>
+            </value>
+            <value>
+                <fullName>Floor</fullName>
+                <color>#FFFFFF</color>
+                <default>false</default>
+                <label>Floor</label>
+            </value>
+            <value>
+                <fullName>ATS</fullName>
+                <color>#FFFFFF</color>
+                <default>false</default>
+                <label>ATS</label>
+            </value>
+            <value>
+                <fullName>Default</fullName>
+                <default>false</default>
+                <label>Default</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

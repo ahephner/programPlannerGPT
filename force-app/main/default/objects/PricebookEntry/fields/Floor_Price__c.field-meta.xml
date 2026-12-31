@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Floor_Price__c</fullName>
+    <description>Minimum Price allowed when Quoting - will default either from Salespad Floor Price, or calculated from Salesforce Minimum Margin % (when greater than manufacturer floor)</description>
+    <formula>MAX(
+  (IF( (Min_Margin__c &gt; 0 &amp;&amp; Min_Margin__c &lt; 100),(Product_Cost__c  / (1 - Min_Margin__c)),Product2.Floor_Price__c)),
+  (IF(  Floor_Type_SP__c = &apos;Floor&apos; &amp;&amp;  Floor_Price_SP__c &gt; 0, Floor_Price_SP__c,0))
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Minimum Price allowed when Quoting</inlineHelpText>
+    <label>Floor Price</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Add_to_tank__c</fullName>
+    <externalId>false</externalId>
+    <formula>if(ISPICKVAL(Application__r.Spray_Vol_Meas__c, &quot;100 Gal&quot;),
+Rate2__c/100 * (Application__r.Tank_Size__c/Application__r.Spray_Vol__c ),
+
+if(ISPICKVAL(Application__r.Spray_Vol_Meas__c ,&quot;Acre&quot;) &amp;&amp; CONTAINS( TEXT(Unit_Area__c),&quot;Acre&quot;) &amp;&amp; ISPICKVAL(Product__r.Product_Type__c ,&quot;Liquid&quot;),   Rate2__c * (Application__r.Tank_Size__c/Application__r.Spray_Vol__c ), 
+
+if(ISPICKVAL(Application__r.Spray_Vol_Meas__c ,&quot;Acre&quot;) &amp;&amp; CONTAINS( TEXT(Unit_Area__c),&quot;M&quot;)&amp;&amp; ISPICKVAL(Product__r.Product_Type__c ,&quot;Liquid&quot;), 
+(Rate2__c *43.56) * (Application__r.Tank_Size__c/Application__r.Spray_Vol__c ),
+
+if(ISPICKVAL(Application__r.Spray_Vol_Meas__c ,&quot;M&quot;) &amp;&amp; CONTAINS( TEXT(Unit_Area__c),&quot;Acre&quot;)&amp;&amp; ISPICKVAL(Product__r.Product_Type__c ,&quot;Liquid&quot;), 
+(Rate2__c /43.56) * (Application__r.Tank_Size__c/Application__r.Spray_Vol__c ),
+
+if(ISPICKVAL(Application__r.Spray_Vol_Meas__c ,&quot;M&quot;) &amp;&amp; CONTAINS( TEXT(Unit_Area__c),&quot;M&quot;)&amp;&amp; ISPICKVAL(Product__r.Product_Type__c ,&quot;Liquid&quot;),
+Rate2__c * (Application__r.Tank_Size__c/Application__r.Spray_Vol__c ),0)))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Add to tank</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

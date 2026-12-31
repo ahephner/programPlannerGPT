@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valley_Green_Products</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>PRODUCT2.DESCRIPTION</columns>
+    <columns>Product_Status__c</columns>
+    <columns>UOM__c</columns>
+    <columns>Size__c</columns>
+    <columns>Floor_Price__c</columns>
+    <columns>Floor_Price_SP__c</columns>
+    <columns>GP_Item_Category__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PRODUCT2.ACTIVE</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>PRODUCT2.EXTERNAL_ID</field>
+        <operation>startsWith</operation>
+    </filters>
+    <filters>
+        <field>CREATEDBY_USER.ALIAS</field>
+        <operation>equals</operation>
+        <value>vinte</value>
+    </filters>
+    <filters>
+        <field>Valley_Green__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Valley Green Products</label>
+    <sharedTo>
+        <group>IT_Department</group>
+    </sharedTo>
+</ListView>

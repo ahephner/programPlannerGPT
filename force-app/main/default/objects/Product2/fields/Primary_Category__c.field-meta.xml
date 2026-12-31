@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Category__c</fullName>
+    <inlineHelpText>The primary category for this product (will match with Website categories)</inlineHelpText>
+    <label>Primary Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Web_Category</valueSetName>
+    </valueSet>
+</CustomField>

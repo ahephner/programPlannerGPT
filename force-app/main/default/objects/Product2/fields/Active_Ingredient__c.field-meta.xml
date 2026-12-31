@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Ingredient__c</fullName>
+    <description>Currently using &quot;Product Description&quot; for this, but that is long text and will eventually be used for Commerce, so we should switch to syncing this field with the SalesPad Active Ingredient(s) field that purchasing Maintains</description>
+    <externalId>false</externalId>
+    <label>Active Ingredient</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

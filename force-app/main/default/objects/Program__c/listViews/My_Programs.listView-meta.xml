@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Programs</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Year__c</columns>
+    <columns>LAST_ACTIVITY</columns>
+    <columns>Like_count__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Share_Program__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>My Programs - Shared</label>
+</ListView>

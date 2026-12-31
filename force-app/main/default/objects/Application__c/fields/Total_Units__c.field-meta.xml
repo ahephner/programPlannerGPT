@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Units__c</fullName>
+    <inlineHelpText>Total # of Units Required (all products for this application)</inlineHelpText>
+    <label>Total Units</label>
+    <summarizedField>Application_Product__c.Units_Required__c</summarizedField>
+    <summaryForeignKey>Application_Product__c.Application__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

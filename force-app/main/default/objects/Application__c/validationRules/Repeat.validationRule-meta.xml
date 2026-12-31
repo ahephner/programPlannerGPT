@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Repeat</fullName>
+    <active>true</active>
+    <description>Wont allow reps to save an app that has #&gt; 0 in numberof apps or weeks apert</description>
+    <errorConditionFormula>AND( 
+ISNEW(), 
+OR( 
+Number_of_Apps__c &gt; 0, 
+Weeks_Apart__c &gt; 0 
+), 
+Repeat__c = false 
+)</errorConditionFormula>
+    <errorMessage>To repeat an application you must select Repeat!</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Area_Cost_Per_Acre__c</fullName>
+    <label>Area Cost Per Acre</label>
+    <summarizedField>Application__c.App_Product_TotalCost_Per_Acre__c</summarizedField>
+    <summaryForeignKey>Application__c.Area__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

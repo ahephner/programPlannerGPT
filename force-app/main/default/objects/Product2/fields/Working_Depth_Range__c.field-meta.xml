@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Working_Depth_Range__c</fullName>
+    <label>Working Depth Range</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Under 6&quot;</fullName>
+                <default>false</default>
+                <label>Under 6&quot;</label>
+            </value>
+            <value>
+                <fullName>6&quot; – 7.99&quot;</fullName>
+                <default>false</default>
+                <label>6&quot; – 7.99&quot;</label>
+            </value>
+            <value>
+                <fullName>8&quot; – 9.99&quot;</fullName>
+                <default>false</default>
+                <label>8&quot; – 9.99&quot;</label>
+            </value>
+            <value>
+                <fullName>10&quot; and up</fullName>
+                <default>false</default>
+                <label>10&quot; and up</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

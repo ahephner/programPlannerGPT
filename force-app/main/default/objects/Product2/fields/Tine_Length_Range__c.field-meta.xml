@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tine_Length_Range__c</fullName>
+    <label>Tine Length Range</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Under 5&quot;</fullName>
+                <default>false</default>
+                <label>Under 5&quot;</label>
+            </value>
+            <value>
+                <fullName>5&quot; – 6.99&quot;</fullName>
+                <default>false</default>
+                <label>5&quot; – 6.99&quot;</label>
+            </value>
+            <value>
+                <fullName>7&quot; – 9.99&quot;</fullName>
+                <default>false</default>
+                <label>7&quot; – 9.99&quot;</label>
+            </value>
+            <value>
+                <fullName>10&quot; – 12.99&quot;</fullName>
+                <default>false</default>
+                <label>10&quot; – 12.99&quot;</label>
+            </value>
+            <value>
+                <fullName>13&quot; and up</fullName>
+                <default>false</default>
+                <label>13&quot; and up</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

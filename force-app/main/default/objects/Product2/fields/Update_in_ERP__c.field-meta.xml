@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Update_in_ERP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates we need to update information in the ERP / Such as fields maintained in Salesforce for Commerce (Website Name)</description>
+    <inlineHelpText>Indicates we need to update information in the ERP / Such as fields maintained in Salesforce for Commerce (Website Name)</inlineHelpText>
+    <label>Update in ERP</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

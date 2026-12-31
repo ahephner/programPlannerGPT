@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mount_Diameter__c</fullName>
+    <description>JRM Mount Diameter</description>
+    <label>Mount Diameter</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1/2&quot;</fullName>
+                <default>false</default>
+                <label>1/2&quot;</label>
+            </value>
+            <value>
+                <fullName>1/4&quot;</fullName>
+                <default>false</default>
+                <label>1/4&quot;</label>
+            </value>
+            <value>
+                <fullName>1/5&quot;</fullName>
+                <default>false</default>
+                <label>1/5&quot;</label>
+            </value>
+            <value>
+                <fullName>12mm</fullName>
+                <default>false</default>
+                <label>12mm</label>
+            </value>
+            <value>
+                <fullName>12mm | 18mm</fullName>
+                <default>false</default>
+                <label>12mm | 18mm</label>
+            </value>
+            <value>
+                <fullName>12mm | 18mm | 3/4&quot; | 7/8&quot;</fullName>
+                <default>false</default>
+                <label>12mm | 18mm | 3/4&quot; | 7/8&quot;</label>
+            </value>
+            <value>
+                <fullName>18mm</fullName>
+                <default>false</default>
+                <label>18mm</label>
+            </value>
+            <value>
+                <fullName>18mm | 24mm</fullName>
+                <default>false</default>
+                <label>18mm | 24mm</label>
+            </value>
+            <value>
+                <fullName>18mm | 3/4&quot; | 7/8&quot;</fullName>
+                <default>false</default>
+                <label>18mm | 3/4&quot; | 7/8&quot;</label>
+            </value>
+            <value>
+                <fullName>24mm</fullName>
+                <default>false</default>
+                <label>24mm</label>
+            </value>
+            <value>
+                <fullName>3/4&quot;</fullName>
+                <default>false</default>
+                <label>3/4&quot;</label>
+            </value>
+            <value>
+                <fullName>3/8&quot;</fullName>
+                <default>false</default>
+                <label>3/8&quot;</label>
+            </value>
+            <value>
+                <fullName>5/16&quot;</fullName>
+                <default>false</default>
+                <label>5/16&quot;</label>
+            </value>
+            <value>
+                <fullName>5mm</fullName>
+                <default>false</default>
+                <label>5mm</label>
+            </value>
+            <value>
+                <fullName>7/8&quot;</fullName>
+                <default>false</default>
+                <label>7/8&quot;</label>
+            </value>
+            <value>
+                <fullName>8mm</fullName>
+                <default>false</default>
+                <label>8mm</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

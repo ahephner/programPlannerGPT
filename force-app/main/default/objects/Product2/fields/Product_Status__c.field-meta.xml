@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Status__c</fullName>
+    <description>ERP Managed - Set by Purchasing/Parts Manager/SGM Manager/Salt Manager in Salespad and syncs from there.  Flows in place when this Status Changes (for Marketing and Pricing)</description>
+    <label>Product Status</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>true</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Stock</fullName>
+                <default>false</default>
+                <label>Stock</label>
+            </value>
+            <value>
+                <fullName>Close-Out</fullName>
+                <default>false</default>
+                <label>Close-Out</label>
+            </value>
+            <value>
+                <fullName>Limited</fullName>
+                <default>false</default>
+                <label>Limited</label>
+            </value>
+            <value>
+                <fullName>Exempt</fullName>
+                <default>false</default>
+                <label>Exempt</label>
+            </value>
+            <value>
+                <fullName>Southern Stock</fullName>
+                <default>false</default>
+                <label>Southern Stock</label>
+            </value>
+            <value>
+                <fullName>Northeast</fullName>
+                <default>false</default>
+                <label>Northeast</label>
+            </value>
+            <value>
+                <fullName>Vendor</fullName>
+                <default>false</default>
+                <label>Vendor</label>
+            </value>
+            <value>
+                <fullName>Non-Stock</fullName>
+                <default>false</default>
+                <label>Non-Stock</label>
+            </value>
+            <value>
+                <fullName>Commerce Parent</fullName>
+                <default>false</default>
+                <label>Commerce Parent</label>
+            </value>
+            <value>
+                <fullName>MidWest</fullName>
+                <default>false</default>
+                <label>MidWest</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Featured_Products</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>Display_in_Featured_Products__c</columns>
+    <columns>Product_Image__c</columns>
+    <columns>PRODUCT2.DISPLAY_URL</columns>
+    <columns>Content_Key__c</columns>
+    <columns>Available_for_Shop_ATS_Purchase__c</columns>
+    <columns>PRODUCT2.PRODUCT_CLASS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Display_in_Featured_Products__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Store Featured Products - General</label>
+</ListView>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllProducts</fullName>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>Primary_Category__c</columns>
+    <columns>Product_Status__c</columns>
+    <columns>PRODUCT2.ACTIVE</columns>
+    <columns>Product_Family__c</columns>
+    <columns>Restricted_States__c</columns>
+    <columns>Product_Category__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Product_Family__c</field>
+        <operation>contains</operation>
+        <value>JRM</value>
+    </filters>
+    <label>All Products</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

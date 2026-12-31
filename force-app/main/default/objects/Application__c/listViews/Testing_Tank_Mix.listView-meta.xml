@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Testing_Tank_Mix</fullName>
+    <columns>Customer_Name__c</columns>
+    <columns>NAME</columns>
+    <columns>Tank_Size__c</columns>
+    <columns>Spray_Vol__c</columns>
+    <columns>Spray_Vol_Meas__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>12/1/2024 12:00 AM</value>
+    </filters>
+    <label>Testing Tank Mix</label>
+</ListView>

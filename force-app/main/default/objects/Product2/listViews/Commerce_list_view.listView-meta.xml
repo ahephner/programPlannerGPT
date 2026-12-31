@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commerce_list_view</fullName>
+    <booleanFilter>(1 OR 2) AND 3</booleanFilter>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>PRODUCT2.PRODUCT_CLASS</columns>
+    <columns>Product_Family__c</columns>
+    <columns>Custom_Product__c</columns>
+    <columns>Shipping_Surcharge__c</columns>
+    <columns>Available_for_Shop_ATS_Purchase__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Available_for_Shop_ATS_Purchase__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Product_Status__c</field>
+        <operation>equals</operation>
+        <value>Stock</value>
+    </filters>
+    <filters>
+        <field>Product_Family__c</field>
+        <operation>notEqual</operation>
+        <value>,AAA,AgroChem,CCP,Chapin,Container Mfg,Corona Tools,GNC,Jacto,JRM,Kocheck,Kondek</value>
+    </filters>
+    <label>Commerce List View - All Stock and Avail</label>
+    <sharedTo>
+        <role>IT_Manager</role>
+        <role>Marketing_Manager</role>
+    </sharedTo>
+</ListView>

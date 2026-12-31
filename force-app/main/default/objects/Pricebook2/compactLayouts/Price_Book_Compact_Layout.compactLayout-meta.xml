@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Book_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>IsActive</fields>
+    <fields>Priority__c</fields>
+    <fields>Corporate_Pricebook__c</fields>
+    <fields>National_Price_Book__c</fields>
+    <label>Price Book Compact Layout</label>
+</CompactLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturer_Floor__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates if this item has a Manufacturer Floor in place (sourced from the ERP, if the Floor Type is &quot;Floor).</description>
+    <label>Manufacturer Floor?</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

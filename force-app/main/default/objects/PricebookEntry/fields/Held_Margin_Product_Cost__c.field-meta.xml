@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Held_Margin_Product_Cost__c</fullName>
+    <description>The product cost that is used to figure list price with list margin</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The product cost that is used to figure list price with list margin</inlineHelpText>
+    <label>Held Margin Product Cost</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>true</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PrevID__c</fullName>
+    <description>This is for the clone program apex. It is needed to query applications tagged to areas.</description>
+    <externalId>false</externalId>
+    <label>PrevID</label>
+    <length>250</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

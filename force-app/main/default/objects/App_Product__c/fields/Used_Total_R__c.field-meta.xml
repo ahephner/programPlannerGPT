@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Used_Total_R__c</fullName>
+    <externalId>false</externalId>
+    <formula>BLANKVALUE(
+ IF( ISPICKVAL(Product__r.Product_Type__c, &apos;Dry&apos;),   TEXT(Total_Used_f__c) &amp;&apos; LB&apos;, TEXT(Total_Used_f__c)  &amp;&apos; oz&apos; ) , &apos;err&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Used Total</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

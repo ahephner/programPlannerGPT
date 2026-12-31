@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Modified_by_Counter__c</fullName>
+    <description>If the price book entry wasn&apos;t modified by the integration user or the owner of the price book, assume it was Counter</description>
+    <formula>AND(LastModifiedById &lt;&gt; &apos;0056T000007eFU7&apos;,LastModifiedById &lt;&gt;  Price_Book_Owner__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Last Modified by Counter?</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

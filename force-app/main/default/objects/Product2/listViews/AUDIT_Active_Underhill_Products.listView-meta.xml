@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AUDIT_Active_Underhill_Products</fullName>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>Ship_Weight__c</columns>
+    <columns>Product_Status__c</columns>
+    <columns>Registered_States__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Product_Family__c</field>
+        <operation>equals</operation>
+        <value>Underhill</value>
+    </filters>
+    <filters>
+        <field>PRODUCT2.ACTIVE</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Ship_Weight__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Registered_States__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>AUDIT: Active Underhill Products</label>
+    <sharedTo>
+        <group>Commerce</group>
+        <group>IT_Department</group>
+    </sharedTo>
+</ListView>

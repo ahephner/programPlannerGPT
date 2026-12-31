@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NW_ATS_Score__c</fullName>
+    <externalId>false</externalId>
+    <formula>(
+
+IF(ISNULL( Product_Profitability__c ), 0, Product_Profitability__c) +
+IF(ISNULL( Inventory_Score__c ), 0, Inventory_Score__c ) +
+IF(ISNULL( Program_Score__c ), 0, Program_Score__c ) +
+IF(ISNULL( Focus_Product__c ), 0, Focus_Product__c )
+/
+(IF(ISNULL(Product__r.Profitability_Score__c ),0,1)+
+IF(ISNULL(Product__r.Inventory_Score__c),0,1) +
+IF(ISNULL(Product__r.Program_Score__c ),0,1) +
+IF(ISNULL(Focus_Product__c ),0,1))
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Non weighted ATS Score. For comparison</inlineHelpText>
+    <label>NW ATS Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

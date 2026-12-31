@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Floor_Violation_Approved__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Only editable by managers and admins, will allow floor violation to remain in place and not be overridden by Floor Price Engine (added Fall 2025)</description>
+    <inlineHelpText>Only editable by managers and admins, will allow floor violation to remain in place and not be overridden by Floor Price Engine (added Fall 2025)</inlineHelpText>
+    <label>Floor Violation Approved</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
