@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Early_Order__c</fullName>
+    <description>Indicates if this Product is on the Company-Wide Early Order Price Book</description>
+    <formula>Product2.Early_Order__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Indicates if this Product is on the Company-Wide Early Order Price Book</inlineHelpText>
+    <label>Early Order?</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

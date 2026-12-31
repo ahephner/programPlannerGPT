@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HazMat_Shipping_Papers__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Flag which indicates that HazMat Shipping Papers are required for this item, for Truck Deliveries (will autoprint in Salespad when added to Resources and Reports such as Pick Ticket are printed)</description>
+    <label>HazMat Shipping Papers?</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

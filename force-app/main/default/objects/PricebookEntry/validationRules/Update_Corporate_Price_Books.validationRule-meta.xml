@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Update_Corporate_Price_Books</fullName>
+    <active>true</active>
+    <description>Only admins</description>
+    <errorConditionFormula>Pricebook2.Corporate_Pricebook__c = True &amp;&amp; $Profile.Name &lt;&gt; &apos;System Administrator&apos; &amp;&amp; $Profile.Name &lt;&gt; &apos;Minimum Access - API Only Integrations&apos;</errorConditionFormula>
+    <errorMessage>Please email IT to request a change!</errorMessage>
+</ValidationRule>

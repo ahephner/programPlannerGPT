@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>List_Price_SP__c</fullName>
+    <description>Visible to Admins Only - For Reference - Llst/Default Price $ from Salespad - if this is $0 then the list price was instead built as a recommendation and a higher Level 2 will override on Opportunities</description>
+    <inlineHelpText>Visible to Admins Only - For Reference - Llst/Default Price $ from Salespad - if this is $0 then the list price was instead built as a recommendation and a higher Level 2 will override on Opportunities</inlineHelpText>
+    <label>List Price (ERP)</label>
+    <precision>11</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>true</trackHistory>
+    <type>Currency</type>
+</CustomField>

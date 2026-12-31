@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Cost__c</fullName>
+    <description>The product cost used for margin calculations and sales analysis; Standard/FIFO cost from ERP unless there is a special purchasing override</description>
+    <formula>IF( Override_Cost__c &gt; 0, Override_Cost__c, Average_Cost__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Product Cost</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

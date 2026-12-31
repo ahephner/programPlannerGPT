@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_Needing_Web_Description</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>Product_Status__c</columns>
+    <columns>Web_Description_Rich_Text__c</columns>
+    <columns>Product_Family__c</columns>
+    <columns>Vend_Item_Num__c</columns>
+    <columns>Vend_Item_Desc__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PRODUCT2.DESCRIPTION</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>Valley_Green__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>PRODUCT2.PRODUCT_CLASS</field>
+        <operation>equals</operation>
+        <value>ST</value>
+    </filters>
+    <filters>
+        <field>PRODUCT2.ACTIVE</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Product_Status__c</field>
+        <operation>equals</operation>
+        <value>Stock,Exempt,Southern Stock</value>
+    </filters>
+    <label>Needing Web Description - Blank</label>
+    <sharedTo>
+        <group>IT_Department</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Area_Compact</fullName>
+    <fields>Name</fields>
+    <fields>Program__c</fields>
+    <fields>Area_Acres__c</fields>
+    <fields>Area_Sq_Feet__c</fields>
+    <fields>Area_N_Total__c</fields>
+    <fields>Area_P_Total__c</fields>
+    <fields>Area_K_Total__c</fields>
+    <fields>Type__c</fields>
+    <fields>Date__c</fields>
+    <label>Area Compact</label>
+</CompactLayout>

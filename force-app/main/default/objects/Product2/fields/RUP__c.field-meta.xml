@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RUP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If the product is Restricted Use. Used in CPQ logic please do not change API name. A formula on the price book entry looks to this. Maintained by GP/Salespad</description>
+    <label>RUP</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

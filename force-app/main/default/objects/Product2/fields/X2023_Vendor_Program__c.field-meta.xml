@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X2023_Vendor_Program__c</fullName>
+    <label>2023 Vendor Program</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AMGuard</fullName>
+                <default>false</default>
+                <label>AMGuard</label>
+            </value>
+            <value>
+                <fullName>Armortech</fullName>
+                <default>false</default>
+                <label>Armortech</label>
+            </value>
+            <value>
+                <fullName>ATS Seed</fullName>
+                <default>false</default>
+                <label>ATS Seed</label>
+            </value>
+            <value>
+                <fullName>BASF</fullName>
+                <default>false</default>
+                <label>BASF</label>
+            </value>
+            <value>
+                <fullName>Corteva</fullName>
+                <default>false</default>
+                <label>Corteva</label>
+            </value>
+            <value>
+                <fullName>ENVU</fullName>
+                <default>false</default>
+                <label>ENVU</label>
+            </value>
+            <value>
+                <fullName>FMC</fullName>
+                <default>false</default>
+                <label>FMC</label>
+            </value>
+            <value>
+                <fullName>Foliar Pak</fullName>
+                <default>false</default>
+                <label>Foliar Pak</label>
+            </value>
+            <value>
+                <fullName>Nufarm</fullName>
+                <default>false</default>
+                <label>Nufarm</label>
+            </value>
+            <value>
+                <fullName>PBI Gordon</fullName>
+                <default>false</default>
+                <label>PBI Gordon</label>
+            </value>
+            <value>
+                <fullName>Precision Laboratories</fullName>
+                <default>false</default>
+                <label>Precision Laboratories</label>
+            </value>
+            <value>
+                <fullName>SePRO</fullName>
+                <default>false</default>
+                <label>SePRO</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

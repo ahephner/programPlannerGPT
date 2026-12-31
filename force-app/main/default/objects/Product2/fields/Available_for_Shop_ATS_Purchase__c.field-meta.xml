@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Available_for_Shop_ATS_Purchase__c</fullName>
+    <description>Determines if pricing shows on Shop ATS; Current logic is Active Item, Not a Custom Product, and Family Brand is Par Aide, Standard Golf, Krylon, Seymour of Sycamore or Erin.  Last updated 12/15/24</description>
+    <formula>IF( AND( IsActive = true,Custom_Product__c = false, OR(ISPICKVAL( Product_Family__c ,&quot;Par Aide&quot;), ISPICKVAL(Product_Family__c, &quot;Standard Golf&quot;),ISPICKVAL( Product_Family__c ,&quot;Seymour of Sycamore&quot;),ISPICKVAL( Product_Family__c ,&quot;Krylon&quot;),ISPICKVAL( Product_Family__c ,&quot;Erin&quot;))),true,false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Phase 1 (Golf Accessories) - used to determine if pricing shows on Shop ATS</inlineHelpText>
+    <label>Available for Shop ATS (Deprecated)</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

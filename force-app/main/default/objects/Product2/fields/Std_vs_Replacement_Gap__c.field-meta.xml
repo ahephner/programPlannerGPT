@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Std_vs_Replacement_Gap__c</fullName>
+    <description>MGMT ONLY: Gap between current Standard Cost and Replacement Cost (both from BC)</description>
+    <formula>IF(Override_Cost__c &gt; 0,
+      ABS(Average_Cost__c - Override_Cost__c) / Override_Cost__c,
+      NULL)</formula>
+    <inlineHelpText>MGMT ONLY: Gap between current Standard Cost and Replacement Cost (both from BC)</inlineHelpText>
+    <label>Std vs Replacement Gap</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

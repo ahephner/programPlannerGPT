@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Species__c</fullName>
+    <description>Seed Species - used on Barenbrug Seed Store</description>
+    <label>Species</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Kentucky Bluegrass</fullName>
+                <default>false</default>
+                <label>Kentucky Bluegrass</label>
+            </value>
+            <value>
+                <fullName>Ryegrass</fullName>
+                <default>false</default>
+                <label>Ryegrass</label>
+            </value>
+            <value>
+                <fullName>Tall Fescue</fullName>
+                <default>false</default>
+                <label>Tall Fescue</label>
+            </value>
+            <value>
+                <fullName>Specialty Mixtures</fullName>
+                <default>false</default>
+                <label>Specialty Mixtures</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

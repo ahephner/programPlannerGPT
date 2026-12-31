@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Promos</fullName>
+    <columns>NAME</columns>
+    <columns>Label_Category__c</columns>
+    <columns>Expiration_Date__c</columns>
+    <columns>Category__c</columns>
+    <columns>Focus_Product_Group__c</columns>
+    <columns>Focus_Product_Category__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+    </filters>
+    <filters>
+        <field>Label_Category__c</field>
+        <operation>equals</operation>
+        <value>Promotional</value>
+    </filters>
+    <label>Promos</label>
+</ListView>

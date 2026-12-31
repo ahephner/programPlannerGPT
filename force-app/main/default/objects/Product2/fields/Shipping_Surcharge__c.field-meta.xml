@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shipping_Surcharge__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>If greater than $0 this item has a shipping surcharge (weight or dimensions)</description>
+    <inlineHelpText>If greater than $0 this item has a shipping surcharge (weight or dimensions)</inlineHelpText>
+    <label>Shipping Surcharge</label>
+    <precision>11</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

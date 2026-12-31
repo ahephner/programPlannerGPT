@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stock_Priority__c</fullName>
+    <description>For Boost and Bury Search Results - Higher Number for Stock Items</description>
+    <externalId>false</externalId>
+    <formula>CASE( TEXT(Product_Status__c) , &quot;Stock&quot;, 4, &quot;Southern Stock&quot;, 3,&quot;MidWest&quot;,3,&quot;Northeast&quot;,3,&quot;Exempt&quot;,2,&quot;Limited&quot;,2,&quot;Vendor&quot;,2,&quot;Close-Out&quot;,1,0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>For Boost and Bury Search Results - Higher Number for Stock Items</inlineHelpText>
+    <label>Stock Priority</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

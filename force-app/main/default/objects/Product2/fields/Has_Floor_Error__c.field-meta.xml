@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_Floor_Error__c</fullName>
+    <description>Formula managed by IT to account for various scenarios we need to track (such as Manufacturer Floor in place but different than Selling Floor)</description>
+    <formula>OR(
+(AND(  UPPER(TEXT(Floor_Type__c)) = &quot;FLOOR&quot; , Floor_Price_SP__c &lt;&gt;  Floor_Price__c )),
+(AND(  UPPER(TEXT(Floor_Type__c)) = &quot;ATS&quot; , Floor_Price_SP__c &gt; 0, Floor_Price_SP__c &lt;&gt;  Floor_Price__c ))
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Indicates there is an Issue (such as Manufacturer Floor in place but different than Selling Floor)</inlineHelpText>
+    <label>Has Floor Error?</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

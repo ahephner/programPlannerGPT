@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Use__c</fullName>
+    <label>Product Use</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Industrial Vegetation Management (IVM)</fullName>
+                <default>false</default>
+                <label>Industrial Vegetation Management (IVM)</label>
+            </value>
+            <value>
+                <fullName>Tree &amp; Ornamental</fullName>
+                <default>false</default>
+                <label>Tree &amp; Ornamental</label>
+            </value>
+            <value>
+                <fullName>Turfgrass</fullName>
+                <default>false</default>
+                <label>Turfgrass</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

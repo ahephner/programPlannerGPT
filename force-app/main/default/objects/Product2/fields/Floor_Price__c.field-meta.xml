@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Floor_Price__c</fullName>
+    <description>The floor price of the item (Can be Agency, Market Floor, Internal Floor)</description>
+    <inlineHelpText>The floor price of the item (Can be Agency, Market Floor, Internal Floor)</inlineHelpText>
+    <label>Floor Price</label>
+    <precision>14</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

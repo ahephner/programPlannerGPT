@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cost_Has_Decreased__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>used in account based price book flow to check if the current cost is lower than when product was last purchased.</description>
+    <label>Cost Has Decreased</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

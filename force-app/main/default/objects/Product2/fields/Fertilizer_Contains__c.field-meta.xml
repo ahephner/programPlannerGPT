@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fertilizer_Contains__c</fullName>
+    <label>Fertilizer Contains</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Fungicide</fullName>
+                <default>false</default>
+                <label>Fungicide</label>
+            </value>
+            <value>
+                <fullName>Insecticide</fullName>
+                <default>false</default>
+                <label>Insecticide</label>
+            </value>
+            <value>
+                <fullName>Pre-Emergent Herbicide</fullName>
+                <default>false</default>
+                <label>Pre-Emergent Herbicide</label>
+            </value>
+            <value>
+                <fullName>Weed and Feed</fullName>
+                <default>false</default>
+                <label>Weed and Feed</label>
+            </value>
+            <value>
+                <fullName>Organic-Based</fullName>
+                <default>false</default>
+                <label>Organic-Based</label>
+            </value>
+            <value>
+                <fullName>Armament</fullName>
+                <default>false</default>
+                <label>Armament</label>
+            </value>
+            <value>
+                <fullName>Amino Acids</fullName>
+                <default>false</default>
+                <label>Amino Acids</label>
+            </value>
+            <value>
+                <fullName>Wetting Agent</fullName>
+                <default>false</default>
+                <label>Wetting Agent</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

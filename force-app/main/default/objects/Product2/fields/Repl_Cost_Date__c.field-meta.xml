@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Repl_Cost_Date__c</fullName>
+    <description>DRAFT: Using this to see if we can report on sales before and after the change (quantities) - for Finance Team</description>
+    <inlineHelpText>DRAFT: Added New in Aug 2024</inlineHelpText>
+    <label>Repl. Cost Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

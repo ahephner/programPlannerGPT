@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bayer</fullName>
+    <columns>NAME</columns>
+    <columns>Search_Slug_2__c</columns>
+    <columns>ATS_Score__c</columns>
+    <columns>W_Product_Profitability__c</columns>
+    <columns>W_Program_Score__c</columns>
+    <columns>W_Focus_Product__c</columns>
+    <columns>W_Inventory_Score__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Product_Code__c</field>
+        <operation>startsWith</operation>
+        <value>BY</value>
+    </filters>
+    <label>Bayer</label>
+</ListView>

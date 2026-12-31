@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expired_Price_Books</fullName>
+    <columns>PRICEBOOK2.NAME</columns>
+    <columns>PRICEBOOK2.DESCRIPTION</columns>
+    <columns>PRICEBOOK2.LAST_UPDATE</columns>
+    <columns>PRICEBOOK2.IS_ACTIVE</columns>
+    <columns>Corporate_Pricebook__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>Owner__c</columns>
+    <columns>PRICEBOOK2.VALIDFROM</columns>
+    <columns>PRICEBOOK2.VALIDTO</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PRICEBOOK2.VALIDTO</field>
+        <operation>lessThan</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>Expired Price Books</label>
+    <sharedTo>
+        <group>IT_Department</group>
+    </sharedTo>
+</ListView>

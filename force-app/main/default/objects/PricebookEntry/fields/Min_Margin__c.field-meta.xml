@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Min_Margin__c</fullName>
+    <description>Minimum Margin allowed when Quoting (will override Salespad Floor Price $)</description>
+    <inlineHelpText>Minimum Margin allowed when Quoting (if manually changing, please also change the Floor Price, otherwise it will not change until the next Product Update)</inlineHelpText>
+    <label>Min. Margin %</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackHistory>true</trackHistory>
+    <type>Percent</type>
+</CustomField>

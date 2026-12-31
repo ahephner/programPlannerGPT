@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ATS_Score__c</fullName>
+    <description>**Update Previous Formula 5/8/24**
+
+IF(ISNULL(  W_Product_Profitability__c ), 0, W_Product_Profitability__c ) +
+IF(ISNULL(  W_Inventory_Score__c ), 0, W_Inventory_Score__c ) +
+IF(ISNULL(  W_Program_Score__c ), 0, W_Program_Score__c ) +
+IF(ISNULL(  W_Focus_Product__c ), 0, W_Focus_Product__c )+
+IF(AND(
+    !ISPICKVAL(Product__r.Score_Boost__c,&apos;&apos; ),
+    Product__r.Boost_End_Date__c &gt;= Today(),
+    ISPICKVAL(Tag_Status__c, &quot;Active&quot;)
+), CASE(TEXT(Product__r.Score_Boost__c),
+        &quot;Full Increase&quot;, 1,
+        &quot;1/2 Increase&quot;, 0.5,
+        &quot;Full Decrease&quot;, -1,
+        &quot;1/2 Decrease&quot;, -0.5,
+         0
+    ),0
+)</description>
+    <externalId>false</externalId>
+    <formula>IF(ISNULL(  W_Product_Profitability__c ), 0, W_Product_Profitability__c ) +
+IF(ISNULL(  W_Inventory_Score__c ), 0, W_Inventory_Score__c ) +
+IF(ISNULL(  W_Program_Score__c ), 0, W_Program_Score__c ) +
+IF(AND(
+    !ISPICKVAL(Product__r.Score_Boost__c,&apos;&apos; ),
+    Product__r.Boost_End_Date__c &gt;= Today(),
+    ISPICKVAL(Tag_Status__c, &quot;Active&quot;)
+), CASE(TEXT(Product__r.Score_Boost__c),
+        &quot;Full Increase&quot;, 1,
+        &quot;1/2 Increase&quot;, 0.5,
+        &quot;Full Decrease&quot;, -1,
+        &quot;1/2 Decrease&quot;, -0.5,
+         0
+    ),0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>ATS Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

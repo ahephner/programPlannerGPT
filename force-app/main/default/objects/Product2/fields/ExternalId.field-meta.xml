@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ExternalId</fullName>
+    <description>Standard Text Field. Do Not Use this one - use the ExternalID Field that is actually a unique identifier if needed.</description>
+    <inlineHelpText>Standard Text Field. Do Not Use this one - use the ExternalID Field that is actually a unique identifier if needed.</inlineHelpText>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+</CustomField>

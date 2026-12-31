@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Admin_Winter_Store_Products</fullName>
+    <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>Average_Cost__c</columns>
+    <columns>Size__c</columns>
+    <columns>Total_Product_Items__c</columns>
+    <columns>Product_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PRODUCT2.CUSTOMER_PRODUCT_ID</field>
+        <operation>notContain</operation>
+        <value>BB14</value>
+    </filters>
+    <filters>
+        <field>Has_Commerce_Variation__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>PRODUCT2.PRODUCT_CLASS</field>
+        <operation>equals</operation>
+        <value>VP</value>
+    </filters>
+    <label>Admin - Winter Store Products</label>
+    <sharedTo>
+        <group>IT_Department</group>
+    </sharedTo>
+</ListView>

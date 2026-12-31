@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MSRP__c</fullName>
+    <description>Trying to Determine True MSRP Products (and added Floor Type in Nov 2025!)</description>
+    <formula>OR(TEXT( Floor_Type__c ) = &quot;MSRP&quot;,TEXT( Floor_Type__c ) = &quot;MRP&quot;,
+(
+AND( Agency_Pricing__c = False, Floor_Price_SP__c &gt; 0,Floor_Price_SP__c =  List_Price_SP__c, Floor_Price_SP__c =  Default_Price_SP__c  )
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>MSRP?</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

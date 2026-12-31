@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Print_Program</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Print Program</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>{!URLFOR(&apos;/apex/SDOC__SDCreate1&apos;, null,[id= Program__c.Id, Object=&apos;Program__c&apos;,doclist=&apos;a5LVH00000027ev2AA&apos;+&apos;,a5LVH0000004tab2AA&apos;+&apos;,a5LVH00000026pJ2AQ&apos;+&apos;,a5LVH0000004xhR2AQ&apos;])}</url>
+</WebLink>

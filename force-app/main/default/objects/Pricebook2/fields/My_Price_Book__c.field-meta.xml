@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Price_Book__c</fullName>
+    <description>Removed CreatedById =  $User.Id || on 11/12/25</description>
+    <formula>IF( Owner__c = $User.Id ||  Associate_Owner_1__c = $User.Id  || Associate_Owner_2__c = $User.Id, TRUE, FALSE)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>My Price Book</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

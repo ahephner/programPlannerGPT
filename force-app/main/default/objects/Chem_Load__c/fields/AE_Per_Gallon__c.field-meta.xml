@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AE_Per_Gallon__c</fullName>
+    <description>This is the manufacturer-declared pounds of acid equivalent per gallon.
+
+I would not make this a formula. If the label explicitly provides this value, I want to preserve it exactly as published. Using Slack integration to set</description>
+    <externalId>false</externalId>
+    <label>AE Per Gallon</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>4</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

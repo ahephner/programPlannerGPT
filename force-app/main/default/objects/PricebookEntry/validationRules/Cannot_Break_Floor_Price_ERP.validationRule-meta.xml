@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Break_Floor_Price_ERP</fullName>
+    <active>true</active>
+    <description>If there is a floor price greater than 0 on this product in the ERP, you cannot make a price book entry lower than floor without approval</description>
+    <errorConditionFormula>AND(Floor_Violation_Approved__c = False,  Floor_Price_SP__c &gt; 0,  Floor_Price_SP__c &gt;  UnitPrice, ISPICKVAL(Product2.Floor_Type__c,&quot;Floor&quot;))</errorConditionFormula>
+    <errorMessage>You cannot make the List Price lower than the Floor Price without Approval, please speak to your Sales Manager.</errorMessage>
+</ValidationRule>

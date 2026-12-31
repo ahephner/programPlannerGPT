@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Store_Available_to_Buy_Now</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>Product_Family__c</columns>
+    <columns>Market__c</columns>
+    <columns>Available_for_Shop_ATS_Purchase__c</columns>
+    <columns>PRODUCT2.PRODUCT_CLASS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Display_in_Available_to_Buy_Now__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Store - Available to Buy Now</label>
+</ListView>

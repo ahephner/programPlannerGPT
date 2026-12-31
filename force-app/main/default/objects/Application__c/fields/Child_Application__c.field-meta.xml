@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Child_Application__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If this is part of a series of applications this would not be the first application. Need for multi-update</description>
+    <label>Child Application</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

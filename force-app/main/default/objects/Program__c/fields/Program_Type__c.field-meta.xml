@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program_Type__c</fullName>
+    <label>Program Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Basic Ornamental</fullName>
+                <default>false</default>
+                <label>Basic Ornamental</label>
+            </value>
+            <value>
+                <fullName>High Volume Spray</fullName>
+                <default>false</default>
+                <label>High Volume Spray</label>
+            </value>
+            <value>
+                <fullName>Low Volume Spray</fullName>
+                <default>false</default>
+                <label>Low Volume Spray</label>
+            </value>
+            <value>
+                <fullName>Cool Season</fullName>
+                <default>false</default>
+                <label>Cool Season</label>
+            </value>
+            <value>
+                <fullName>Warm Season</fullName>
+                <default>false</default>
+                <label>Warm Season</label>
+            </value>
+            <value>
+                <fullName>Speciality</fullName>
+                <default>false</default>
+                <label>Speciality</label>
+            </value>
+            <value>
+                <fullName>Lawn Care</fullName>
+                <default>false</default>
+                <label>Lawn Care</label>
+            </value>
+            <value>
+                <fullName>Golf &amp; Sports FIeld</fullName>
+                <default>false</default>
+                <label>Golf &amp; Sports FIeld</label>
+            </value>
+            <value>
+                <fullName>Salt Damage</fullName>
+                <default>false</default>
+                <label>Salt Damage</label>
+            </value>
+            <value>
+                <fullName>Disease</fullName>
+                <default>false</default>
+                <label>Disease</label>
+            </value>
+            <value>
+                <fullName>Liquid Fungicide/Herbicide</fullName>
+                <default>false</default>
+                <label>Liquid Fungicide/Herbicide</label>
+            </value>
+            <value>
+                <fullName>Liquid Pre-Emerge &amp; Grub</fullName>
+                <default>false</default>
+                <label>Liquid Pre-Emerge &amp; Grub</label>
+            </value>
+            <value>
+                <fullName>Wetting Agent</fullName>
+                <default>false</default>
+                <label>Wetting Agent</label>
+            </value>
+            <value>
+                <fullName>High Ph</fullName>
+                <default>false</default>
+                <label>High Ph</label>
+            </value>
+            <value>
+                <fullName>Gator Bags</fullName>
+                <default>false</default>
+                <label>Gator Bags</label>
+            </value>
+            <value>
+                <fullName>EOP</fullName>
+                <default>false</default>
+                <label>EOP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

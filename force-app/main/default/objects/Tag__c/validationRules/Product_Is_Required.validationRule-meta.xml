@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Is_Required</fullName>
+    <active>false</active>
+    <description>Admin: Cannot get this to work so Inactive for now</description>
+    <errorConditionFormula>ISNULL(Product__c)</errorConditionFormula>
+    <errorDisplayField>Product__c</errorDisplayField>
+    <errorMessage>Product is Required</errorMessage>
+</ValidationRule>

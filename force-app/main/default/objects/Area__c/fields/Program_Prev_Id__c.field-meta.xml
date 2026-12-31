@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program_Prev_Id__c</fullName>
+    <description>Used in the Program Clone apex. To track original program id for potential later use where matching or cloning is required</description>
+    <externalId>false</externalId>
+    <label>Program Prev Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

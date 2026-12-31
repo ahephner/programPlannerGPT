@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Product_Items__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>The total number of quantity on hand for Product Items (Inventory) related to this product; previously maintained by a flow but now updated with same value as Total GP Inventory; renamed Total Inventory 3/1/25</description>
+    <externalId>false</externalId>
+    <label>Total Inventory</label>
+    <precision>11</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Multiple__c</fullName>
+    <description>Syncs with Salespad; Maintained by Purchasing</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Syncs with Salespad; Maintained by Purchasing (Not yet visible to non purchasing or admins)</inlineHelpText>
+    <label>Order Multiple</label>
+    <precision>9</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

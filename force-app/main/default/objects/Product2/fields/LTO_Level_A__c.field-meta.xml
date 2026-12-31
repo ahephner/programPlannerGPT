@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LTO_Level_A__c</fullName>
+    <description>Displays ATS LTO Level A Margin (from ATS Price Books Chart) for each Sub Category (Fertilizer Only for Now)</description>
+    <formula>CASE(
+  Subcategory__c,
+  &quot;Herbicide - Premium&quot;,
+  0.3,
+  &quot;Herbicide - Commodity&quot;,
+  0.26,
+  &quot;Fungicide&quot;,
+  0.55,
+  &quot;Insecticide&quot;,
+  0.3,
+  &quot;Arbor&quot;,
+  0.4,
+  &quot;Granular Pre-emergents&quot;,
+  0.27,
+  &quot;Granular Nutrients&quot;,
+  0.27,
+  &quot;Granular&quot;,
+  0.27,
+  &quot;Foliar &amp; Soluble&quot;,
+  0.44,
+  &quot;Greene County&quot;,
+  0.5,
+  &quot;Micronutrients&quot;,
+  0.55,
+  0.3
+)</formula>
+    <inlineHelpText>Displays ATS LTO Level A Margin (from ATS Price Books Chart) for each Sub Category (Fertilizer Only for Now)</inlineHelpText>
+    <label>LTO Level A</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

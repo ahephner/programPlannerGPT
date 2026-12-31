@@ -24,7 +24,7 @@ const unitsRequired = (uOFM, rate, areaS, unitS, spotTreat = 100) => {
   if(rate/unitS === 1){
     let round = uOFM.includes('Acre')?(((rate/43.56)*(treatedArea/1000)))/unitS : ((rate*(treatedArea/1000))/unitS);
     //req = round-Math.floor(round) !=0 && (round - Math.floor(round)) >= 0.25 ? Math.floor(round) + 1 : Math.floor(round);
-    roundHundred = uOFM.includes('Acre') ? (((treatedArea/43.56)*(treatedArea/1000))/unitS) : ((rate*(treatedArea/1000))/unitS);
+    roundHundred = round;
     
   }else{
     //req = uOFM.includes('Acre') ? Math.ceil((((rate/43.56)*(areaS/1000)))/unitS) : Math.ceil(((rate*(areaS/1000))/unitS));
@@ -533,70 +533,26 @@ const calculateChemicalRates = (product, options = {}) => {
 
 // Flatten the calculated chemical array into App_Product__c snapshot fields.
 // Empty slots are cleared explicitly; an invalid calculation is not a zero rate.
-// Flatten the calculated chemical array into App_Product__c snapshot fields.
-// Empty slots are cleared explicitly; an invalid calculation is not a zero rate.
 const mapChemicalFields = (chemicalLoads = []) => {
-    const fieldMap = [
-        [
-            'A_I_Chemical__c',
-            'A_I_Name__c',
-            'A_I_lbs_acre__c',
-            'A_E_lbs_acre__c',
-            'Measurement_Basis__c'
-        ],
-        [
-            'Second_A_I_Chemical__c',
-            'Second_A_I__c',
-            'Second_A_I_lbs_acre__c',
-            'Second_A_E_lbs_acre__c',
-            'Second_Measurement_Basis__c'
-        ],
-        [
-            'Third_A_I_Chemical__c',
-            'Third_A_I__c',
-            'Third_A_I_lbs_acre__c',
-            'Third_A_E_lbs_acre__c',
-            'Third_Measurement_Basis__c'
-        ],
-        [
-            'Fourth_A_I_Chemical__c',
-            'Fourth_A_I__c',
-            'Fourth_A_I_lbs_acre__c',
-            'Fourth_A_E_lbs_acre__c',
-            'Fourth_Measurement_Basis__c'
-        ]
-    ];
+  const fieldMap = [
+    ['A_I_Chemical__c', 'A_I_Name__c', 'A_I_lbs_acre__c'],
+    ['Second_A_I_Chemical__c', 'Second_A_I__c', 'Second_A_I_lbs_acre__c'],
+    ['Third_A_I_Chemical__c', 'Third_A_I__c', 'Third_A_I_lbs_acre__c'],
+    ['Fourth_A_I_Chemical__c', 'Fourth_A_I__c', 'Fourth_A_I_lbs_acre__c']
+  ];
 
-    return Object.fromEntries(
-        fieldMap.flatMap(
-            ([idField, nameField, aiField, aeField, basisField], index) => {
-
-                const chem = chemicalLoads?.[index];
-
-                const basis = chem?.measurementBasis || 'AI';
-
-                return [
-                    [idField, chem?.chemicalId ?? null],
-
-                    [nameField, chem?.chemicalName ?? null],
-
-                    [aiField, chem?.calculationValid === true &&
-                        Number.isFinite(chem.aiPerAcre) &&
-                        chem.aiPerAcre >= 0
-                        ? chem.aiPerAcre : null],
-
-                    [aeField, chem?.aeCalculationValid === true &&
-                        Number.isFinite(chem.aePerAcre) &&
-                        chem.aePerAcre >= 0
-                        ? chem.aePerAcre : null],
-
-                    [basisField, chem?.chemicalId &&
-                        (basis === 'AI' || basis === 'AE')
-                        ? basis : null]
-                ];
-            }
-        )
-    );
+  return Object.fromEntries(
+    fieldMap.flatMap(([idField, nameField, rateField], index) => {
+      const chem = chemicalLoads?.[index];
+      return [
+        [idField, chem?.chemicalId ?? null],
+        [nameField, chem?.chemicalName ?? null],
+        [rateField, chem?.calculationValid === true &&
+          Number.isFinite(chem.aiPerAcre) && chem.aiPerAcre >= 0
+          ? chem.aiPerAcre : null]
+      ];
+    })
+  );
 };
 
 export{hold,

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Haz_Mat_Shipping_Updates_MGMT</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>HazMat_Product_ID__c</columns>
+    <columns>Hazmat_Product_Description__c</columns>
+    <columns>HazMat_Class__c</columns>
+    <columns>HazMat_Package_Group__c</columns>
+    <columns>HazMat_Special_Instructions__c</columns>
+    <columns>HazMat_Shipping_Papers__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PRODUCT2.ACTIVE</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>PRODUCT2.SKU</field>
+        <operation>startsWith</operation>
+        <value>KRY,SEY</value>
+    </filters>
+    <filters>
+        <field>HazMat_Shipping_Papers__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>Haz Mat Shipping Updates (MGMT)</label>
+    <sharedTo>
+        <group>IT_Department</group>
+        <group>Regional_Managers</group>
+    </sharedTo>
+</ListView>

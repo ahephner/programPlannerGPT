@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Size__c</fullName>
+    <description>The volume or weight of the product (ounces for liquids and pounds for dry). Used for calculations along with rate to determine amount of product needed (Programs and Opportunities)</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The volume or weight of the product (ounces for liquids and pounds for dry)</inlineHelpText>
+    <label>Size</label>
+    <precision>12</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

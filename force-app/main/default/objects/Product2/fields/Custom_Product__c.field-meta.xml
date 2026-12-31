@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Custom_Product__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Determines if product is custom. If checked Add to Cart button disabled and Price shows only for quote message.</description>
+    <inlineHelpText>If checked Add to Cart button disabled and Price shows only for quote message.</inlineHelpText>
+    <label>Custom Product</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

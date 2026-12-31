@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Margin__c</fullName>
+    <description>Calculates the Margin from the last time the Product was purchased, using Fields updated from GP using SmartConnect</description>
+    <formula>IF ( Last_Purchase_Price__c &gt; 0,((Last_Purchase_Price__c -  Last_Product_Cost__c) /  Last_Purchase_Price__c),0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Last Margin % (Deprecated BC)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

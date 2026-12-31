@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_is_Stock__c</fullName>
+    <formula>OR (
+  ISPICKVAL (Product_Status__c, &quot;MidWest&quot;),
+  ISPICKVAL (Product_Status__c, &quot;stock&quot;),
+  ISPICKVAL (Product_Status__c, &quot;Northeast&quot;),
+  ISPICKVAL (Product_Status__c, &quot;Southern Stock&quot;),
+ISPICKVAL (Product_Status__c, &quot;Exempt&quot;)
+)</formula>
+    <label>Status is Stock</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

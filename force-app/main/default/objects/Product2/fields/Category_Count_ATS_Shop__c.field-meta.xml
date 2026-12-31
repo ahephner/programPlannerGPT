@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category_Count_ATS_Shop__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Used for Analytics and Auditing of Products categorized for Commerce Stores; Maintained by Flow Triggers on Product Category Product Object</description>
+    <externalId>false</externalId>
+    <label>Category Count - ATS Shop</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

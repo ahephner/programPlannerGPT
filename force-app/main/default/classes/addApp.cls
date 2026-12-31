@@ -357,70 +357,183 @@ public with sharing class addApp {
         return mess; 
     }
 
-    @AuraEnabled
-    public static void multiInsert(id appId, integer occurance, integer daysBetween){
-        list<Application__c> appsToInsert = new list<application__c>();
-        list<App_Product__c> prodsToInsert = new list<App_Product__c>();
-        integer appNumber = 1; 
-       
-        //get orginial app
-        application__c app = [select id, area__c, name,
-                           	date__c from application__c 
-                           	where id =:appId];
-        
-        list<App_Product__c> ogProd = [select id, product__c, rate2__c, Application__c,
-                                               Unit_Area__c,Unit_Price__c,margin__c, units_required__c, 
-                                       		   N__c, P__c, K__c, Note__c, Cost_per_Acre__c,Cost_per_M__c,isLowVol__c, Spray_Vol_M__c
-                                       from App_Product__c where Application__c =: appId];
-      
-        for(integer i = 1; i<= occurance; i++){
-            integer days = daysBetween * i;
-            application__c clonedApp = app.clone(false); 
-            clonedApp.prev_app_id__c = appId; 
-            clonedApp.date__c = app.date__c.addDays(days); 
-            clonedApp.clone__c = True; 
-            clonedApp.Parent_Application__c = false;
-            clonedApp.Child_Application__c = true; 
-            appNumber += 1; 
-            clonedApp.name = app.name +' '+ appNumber;  
-            
-            appsToInsert.add(clonedApp); 
-
-		}
-        try{
-            Database.SaveResult[] srList = Database.insert(appsToInsert, false);
-            system.debug('apps inserted '+srList); 
-            for(Database.SaveResult sr :srList){
-                id newApp = sr.getId();
-                system.debug('id '+newApp);
-				
-                for(App_Product__c ap: ogProd){
-                    App_Product__c x = new App_Product__c();
-                    x.Application__c = newApp;
-                    x.Product__c = ap.Product__c;
-                    x.Rate2__c = ap.Rate2__c;
-                    x.Unit_Area__c = ap.Unit_Area__c;
-                    x.Unit_Price__c = ap.Unit_Price__c;
-                    x.Margin__c = ap.Margin__c;
-                    x.Cost_per_Acre__c = ap.Cost_per_Acre__c;
-                    x.Cost_per_M__c = ap.Cost_per_M__c;
-                    x.Units_Required__c = ap.Units_Required__c;
-                    x.N__c = ap.N__c;
-                    x.P__c = ap.P__c;
-                    x.K__c = ap.K__c;
-                    x.isLowVol__c = ap.isLowVol__c;
-                    x.Spray_Vol_M__c = ap.Spray_Vol_M__c; 
-                    x.Note__c = ap.Note__c;
-                    prodsToInsert.add(x);
-                }
-            }
-            system.debug('prodsToInsert '+ prodsToInsert);
-            Database.SaveResult[] products = Database.insert(prodsToInsert, false); 
-        }catch(exception e){
-            system.debug(e.getMessage());
-        }
- 			//return null; 
+@AuraEnabled
+public static void multiInsert(
+    Id appId,
+    Integer occurance,
+    Integer daysBetween
+) {
+    if (occurance == 0) {
+        return;
     }
+
+    if (appId == null ||
+        occurance == null || occurance < 0 ||
+        daysBetween == null || daysBetween <= 0) {
+
+        throw new AuraHandledException(
+            'Invalid repeating application parameters.'
+        );
+    }
+
+    Savepoint sp = Database.setSavepoint();
+
+    try {
+
+        List<Application__c> appsToInsert =
+            new List<Application__c>();
+
+        List<App_Product__c> prodsToInsert =
+            new List<App_Product__c>();
+
+        // Retrieve original application
+        Application__c app = [
+            SELECT Id,
+                   Area__c,
+                   Name,
+                   Date__c,
+                   Note__c,
+                   Type__c,
+                   Direct_Ship__c,
+                   Tank_Size__c,
+                   Spray_Vol__c,
+                   Spray_Vol_Meas__c,
+                   Finished_Spray_Gallons__c
+            FROM Application__c
+            WHERE Id = :appId
+        ];
+
+        // Retrieve original application products
+        List<App_Product__c> ogProd = [
+            SELECT Id,
+                   Product__c,
+                   Rate2__c,
+                   Application__c,
+                   Unit_Area__c,
+                   Unit_Price__c,
+                   Unit_Cost__c,
+                   Margin__c,
+                   Units_Required__c,
+                   N__c,
+                   P__c,
+                   K__c,
+                   Note__c,
+                   Note_Other__c,
+                   Cost_per_Acre__c,
+                   Cost_per_M__c,
+                   Cost_per_100__c,
+                   Cost_per_Gallon__c,
+                   isLowVol__c,
+                   Spray_Vol_M__c,
+                   Acres_Treated__c,
+                   Apply_Percent__c,
+                   Manual_Charge_Size__c,
+                   Total_Price_LWC__c,
+                   altPriceBookName__c,
+                   altPriceBookId__c,
+                   altPriceBookEntryId__c,
+
+                   // First active ingredient
+                   A_I_Chemical__c,
+                   A_I_Name__c,
+                   A_I_lbs_acre__c,
+                   A_E_lbs_acre__c,
+                   Measurement_Basis__c,
+
+                   // Second active ingredient
+                   Second_A_I_Chemical__c,
+                   Second_A_I__c,
+                   Second_A_I_lbs_acre__c,
+                   Second_A_E_lbs_acre__c,
+                   Second_Measurement_Basis__c,
+
+                   // Third active ingredient
+                   Third_A_I_Chemical__c,
+                   Third_A_I__c,
+                   Third_A_I_lbs_acre__c,
+                   Third_A_E_lbs_acre__c,
+                   Third_Measurement_Basis__c,
+
+                   // Fourth active ingredient
+                   Fourth_A_I_Chemical__c,
+                   Fourth_A_I__c,
+                   Fourth_A_I_lbs_acre__c,
+                   Fourth_A_E_lbs_acre__c,
+                   Fourth_Measurement_Basis__c
+
+            FROM App_Product__c
+            WHERE Application__c = :appId
+        ];
+
+        if (ogProd.isEmpty()) {
+            AuraHandledException err = new AuraHandledException(
+                'The original application has no products to clone.'
+            );
+            err.setMessage(
+                'The original application has no products to clone.'
+            );
+            throw err;
+        }
+
+        // Build additional application headers
+        for (Integer i = 1; i <= occurance; i++) {
+
+            Application__c clonedApp = app.clone(false);
+
+            clonedApp.Prev_App_Id__c = appId;
+            clonedApp.Date__c =
+                app.Date__c.addDays(daysBetween * i);
+
+            clonedApp.Clone__c = true;
+            clonedApp.Parent_Application__c = false;
+            clonedApp.Child_Application__c = true;
+
+            clonedApp.Name = app.Name + ' ' + (i + 1);
+
+            appsToInsert.add(clonedApp);
+        }
+
+        // Insert all additional application headers
+        insert appsToInsert;
+
+        // Clone products for each additional application
+        for (Application__c newApp : appsToInsert) {
+
+            for (App_Product__c ap : ogProd) {
+
+                App_Product__c clonedProd = ap.clone(false);
+
+                clonedProd.Application__c = newApp.Id;
+
+                clonedProd.Apply_Percent__c =
+                    ap.Apply_Percent__c != null
+                    ? ap.Apply_Percent__c
+                    : 100;
+
+                prodsToInsert.add(clonedProd);
+            }
+        }
+
+        // Insert all cloned products
+        if (!prodsToInsert.isEmpty()) {
+            insert prodsToInsert;
+        }
+
+    } catch (Exception e) {
+
+        Database.rollback(sp);
+
+        System.debug(
+            LoggingLevel.ERROR,
+            e.getMessage()
+        );
+
+        throw new AuraHandledException(
+            'Unable to create repeating applications: ' +
+            e.getMessage()
+        );
+    }
+}
     
     @AuraEnabled
     public static string multiUpdateProd(List<String> prodIds,Date appDate, string parentId, string currentRecId, boolean parentAp, string updateType,string area, string program ){

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Chem_Load_3__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Chem Load 3</label>
+    <referenceTo>Chem_Load__c</referenceTo>
+    <relationshipLabel>Products (Chem Load 3)</relationshipLabel>
+    <relationshipName>Products2</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

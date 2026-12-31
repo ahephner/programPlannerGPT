@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Container_Type__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(CONTAINS(ProductCode, &quot;-CS&quot;),&quot;Box&quot;,
+IF(ISPICKVAL(Product_Type__c, &quot;Dry&quot;),&quot;Bag&quot;,
+IF(ISPICKVAL(Product_Type__c, &quot;Liquid&quot;) &amp;&amp; Ship_Weight__c &lt; 150,&quot;Jug&quot;,
+IF(ISPICKVAL(Product_Type__c, &quot;Liquid&quot;) &amp;&amp; Ship_Weight__c &gt; 650, &quot;Tote Bin&quot;,&quot;Drum&quot;))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Container Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

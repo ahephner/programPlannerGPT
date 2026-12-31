@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Per_Bag__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(Measurement_Basis__c,&quot;AI&quot;), Size__c * Load__c, 0)</formula>
+    <label>AI Per Bag</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>4</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

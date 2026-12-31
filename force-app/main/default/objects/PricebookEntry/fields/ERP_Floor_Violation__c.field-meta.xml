@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ERP_Floor_Violation__c</fullName>
+    <description>Indicates Price Book Entry List Price is less than Floor Price defined in ERP</description>
+    <formula>AND( Floor_Price_SP__c &gt; 0,Floor_Price_SP__c &gt;  UnitPrice )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Indicates Price Book Entry List Price is less than Floor Price defined in ERP</inlineHelpText>
+    <label>ERP Floor Violation</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

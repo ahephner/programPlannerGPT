@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>W_Inventory_Score__c</fullName>
+    <description>Inventory Score * 0.2</description>
+    <externalId>false</externalId>
+    <formula>IF(WD__c = Date(1899,12,31), 0,
+IF((Today()- WD__c) &lt;=180, 0, 
+IF((Today()- WD__c)&gt;=181 &amp;&amp; (Today()- WD__c) &lt;=270,0.4,
+IF((Today()- WD__c)&gt;=271 &amp;&amp; (Today()- WD__c) &lt;=360,0.8,
+IF((Today()- WD__c)&gt;=361 &amp;&amp; (Today()- WD__c) &lt;=450,1.2, 
+IF((Today()- WD__c)&gt;=451 &amp;&amp; (Today()- WD__c) &lt;=540,1.6, 
+IF((Today()- WD__c)&gt;=541,2,0)))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Inventory Score * 0.2</inlineHelpText>
+    <label>W Inventory Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

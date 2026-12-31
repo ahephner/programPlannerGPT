@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hold_Margin_Has_Held_Margin_Cost</fullName>
+    <active>false</active>
+    <errorConditionFormula>Hold_Margin__c = TRUE  &amp;&amp; ISBLANK( Held_Margin_Product_Cost__c )</errorConditionFormula>
+    <errorMessage>In order to Hold Margin, there must be a held margin product cost to figure the new price.</errorMessage>
+</ValidationRule>

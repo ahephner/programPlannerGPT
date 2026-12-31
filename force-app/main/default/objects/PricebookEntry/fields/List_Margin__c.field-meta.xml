@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>List_Margin__c</fullName>
+    <description>Used for Pricing Engine, if Hold Margin is selected we will use this in the formula (unless cost has decreased and then we will hold price)</description>
+    <inlineHelpText>Last Margin Sold or Set by Rep (Hold Margin will use this unless the cost decreases, and last paid price will be held.  See CC Margin % for real time margin using LPP)</inlineHelpText>
+    <label>LPP Margin %</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackHistory>true</trackHistory>
+    <type>Percent</type>
+</CustomField>

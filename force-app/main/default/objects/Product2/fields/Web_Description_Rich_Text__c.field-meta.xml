@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Web_Description_Rich_Text__c</fullName>
+    <description>Rich Text to allow for Formatting, Seperate Lines and HTML for Web (will be combined into Product Description along with other fields we want to be searchable in OMS)</description>
+    <label>Website Description</label>
+    <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Html</type>
+    <visibleLines>50</visibleLines>
+</CustomField>

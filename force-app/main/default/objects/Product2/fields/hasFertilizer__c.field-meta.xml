@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>hasFertilizer__c</fullName>
+    <description>Check if the product would likely contain fertilizer</description>
+    <formula>OR(
+    ISPICKVAL(Primary_Category__c, &quot;Fertilizer&quot;),
+    ISPICKVAL(Primary_Category__c, &quot;FOLIAR-PAK&quot;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>hasFertilizer</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

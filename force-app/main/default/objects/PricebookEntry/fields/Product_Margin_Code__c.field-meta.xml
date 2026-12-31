@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Margin_Code__c</fullName>
+    <description>Reference field from the product that indicates if it is a non-margin item (such as shipping)</description>
+    <externalId>false</externalId>
+    <formula>Product2.Margin_Code__c</formula>
+    <inlineHelpText>Reference field from the product that indicates if it is a non-margin item (such as shipping)</inlineHelpText>
+    <label>Product Margin Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Not_created_by_AJ_Brad</fullName>
+    <columns>NAME</columns>
+    <columns>Tag_Status__c</columns>
+    <columns>Search_Label__c</columns>
+    <columns>Search_Slug_2__c</columns>
+    <columns>Product__c</columns>
+    <columns>Product_Name__c</columns>
+    <columns>Product_Family__c</columns>
+    <columns>Primary_Category__c</columns>
+    <columns>ATS_Score__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATEDBY_USER</field>
+        <operation>notEqual</operation>
+        <value>AJ Hephner</value>
+    </filters>
+    <filters>
+        <field>CREATEDBY_USER</field>
+        <operation>notEqual</operation>
+        <value>Brad Shelley</value>
+    </filters>
+    <label>Not created by  AJ/Brad</label>
+    <sharedTo>
+        <group>IT_Department</group>
+    </sharedTo>
+</ListView>

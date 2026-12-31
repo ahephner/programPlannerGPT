@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>National_Price_Book_Entry__c</fullName>
+    <formula>Pricebook2.National_Price_Book__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>National Price Book Entry</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

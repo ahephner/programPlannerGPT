@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Replaced_By__c</fullName>
+    <description>If this item has been indicated as Replaced by another item in Salespad, this field should have the SKU of the new recommended item; Will alert eCommerce</description>
+    <externalId>false</externalId>
+    <label>Replaced By</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Use_List_Price__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This is the field that managers/purchasing can select to make it so that the internal CPQ opportunities use the standard price book entry and skip the other price book searches.</description>
+    <inlineHelpText>Click this box to make this List Price default when building an opportunity.</inlineHelpText>
+    <label>Use List Price</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
